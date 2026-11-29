@@ -24,7 +24,7 @@
         <template v-for="recent in recentPrivate">
           <user-view
             v-if="recent.character"
-            :key="recent.character"
+            :key="`recent-${recent.character}`"
             :character="getCharacter(recent.character)"
             :isMarkerShown="shouldShowMarker"
           ></user-view>
@@ -33,7 +33,7 @@
       <div v-show="selectedTab === '1'" class="recent-conversations">
         <channel-view
           v-for="recent in recentChannels"
-          :key="recent.channel"
+          :key="`recent-${recent.channel}`"
           :id="recent.channel"
           :text="recent.name"
         ></channel-view>

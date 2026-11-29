@@ -21,7 +21,7 @@
         >
           <div
             v-for="(result, index) in filteredResults"
-            :key="result.key"
+            :key="`result-${result.key}`"
             class="quick-jump-result list-group-item list-group-item-action d-flex align-items-center gap-3 px-3 py-2"
             :class="{ active: index === selectedIndex }"
             @click="selectResult(result)"
