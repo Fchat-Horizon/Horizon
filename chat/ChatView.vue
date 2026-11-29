@@ -141,8 +141,8 @@
             @click.prevent="showQuickJump()"
             :title="l('quickJump.action')"
             class="btn btn-link"
-            ><span class="fas fa-fw fa-up-down"></span
-          ></a>
+            ><span class="fas fa-fw fa-up-down"></span>
+          </a>
         </div>
         <div class="list-group conversation-nav" ref="privateConversations">
           <a
@@ -1222,9 +1222,6 @@
 
   .list-group.conversation-nav {
     //padding-top: 8px;
-    .fas.active {
-      color: var(--bs-success);
-    }
 
     .badge {
       display: inline-flex;
@@ -1272,16 +1269,6 @@
           --bs-badge-padding-x: 0.45em;
           --bs-badge-padding-y: 0.25em;
           --bs-badge-font-size: 0.75em;
-        }
-      }
-      .leave,
-      .ads {
-        &:hover,
-        &:focus {
-          color: var(--bs-link-hover-color);
-          &.active {
-            color: var(--bs-success-text-emphasis);
-          }
         }
       }
       .fas {

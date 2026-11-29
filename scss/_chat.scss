@@ -626,7 +626,9 @@ $bookmark-color: #66cc33 !default;
 }
 
 .pin-toggle,
-.btn.pin-toggle {
+.btn.pin-toggle,
+.conversation-nav .leave,
+.conversation-nav .ads {
   color: inherit;
   opacity: 0.5;
   cursor: pointer;
@@ -648,7 +650,8 @@ $bookmark-color: #66cc33 !default;
     color: var(--bs-link-color);
   }
 
-  &.pinned {
+  &.pinned,
+  &.ads.active {
     color: var(--bs-success);
     opacity: 1;
 

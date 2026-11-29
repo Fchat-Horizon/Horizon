@@ -60,6 +60,7 @@
             class="list-group-item list-group-item-action item-channel"
             ><span class="name">Penthouse</span>
             <span class="conversation-actions"
+              ><span aria-label="Toggle ads" class="fas fa-ad ads"></span
               ><span
                 aria-label="Pin this tab"
                 class="pin pin-toggle fas fa-thumbtack"
@@ -74,6 +75,7 @@
             class="list-group-item list-group-item-action item-channel"
             ><span class="name">Penthouse</span>
             <span class="conversation-actions"
+              ><span aria-label="Toggle ads" class="fas fa-ad ads active"></span
               ><span
                 aria-label="Pin this tab"
                 class="pin pin-toggle fas fa-thumbtack pinned"
@@ -117,6 +119,7 @@
             class="list-group-item list-group-item-action item-channel list-group-item-warning"
             ><span class="name">Penthouse</span>
             <span class="conversation-actions"
+              ><span aria-label="Toggle ads" class="fas fa-ad ads active"></span
               ><span
                 aria-label="Pin this tab"
                 class="pin pin-toggle fas fa-thumbtack pinned"
