@@ -154,18 +154,10 @@ export default function (
   characters: Character.State
 ): Interfaces.State {
   state = new State(connection);
-  let rejoin: string[] = [];
-  connection.onEvent('connecting', isReconnect => {
-    if (isReconnect) {
-      for (const id of Object.keys(state.joinedMap))
-        if (rejoin.indexOf(id) === -1) rejoin.push(id); // Merge state with rejoin list in case previous reconnect did not succeed in joining.
-    } else rejoin = [];
+  // Rejoining after a reconnect is driven by chat/conversations.ts.
+  connection.onEvent('connecting', () => {
     state.joinedChannels = [];
     state.joinedMap = emptyMap();
-  });
-  connection.onEvent('connected', () => {
-    // keep `rejoin` until the server confirms each join
-    if (rejoin.length > 0) queuedJoin(rejoin.slice());
   });
   connection.onEvent('closed', () => {
     clearInterval(joinTimer);
@@ -199,7 +191,6 @@ export default function (
     const item = state.getChannelItem(data.channel);
     if (data.character.identity === connection.character) {
       const id = data.channel.toLowerCase();
-      rejoin = rejoin.filter(c => c !== id); //Delete channel from rejoin list.
       if (state.joinedMap[id] !== undefined) return;
       const channel = (state.joinedMap[id] = new Channel(
         id,

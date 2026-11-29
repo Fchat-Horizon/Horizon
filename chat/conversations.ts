@@ -37,6 +37,7 @@ const CONVERSATION_CACHE_UPDATE_FREQ_IN_MS = 1000;
  * @constant
  * How long the startup auto-join must be quiet (no new channel join arriving)
  * before pinned channels that never joined are treated as removed and pruned.
+ * The reconnect rejoin uses the same settle window before releasing its list.
  * The timer resets on every successful join, so a slow connection that delivers
  * joins gradually keeps deferring the cleanup until the joins actually stop.
  * Sits at the client's ping stale threshold (the pin timeout in
@@ -44,7 +45,7 @@ const CONVERSATION_CACHE_UPDATE_FREQ_IN_MS = 1000;
  * arriving is demonstrably alive, so the channels that still have not joined
  * are gone for good rather than merely slow.
  */
-const PINNED_CLEANUP_SETTLE_IN_MS = 90000;
+const JOIN_SETTLE_IN_MS = 90000;
 
 function createMessage(
   this: any,
@@ -820,8 +821,12 @@ class State implements Interfaces.State {
   settings!: { [key: string]: Interfaces.Settings };
   modes!: { [key: string]: Channel.Mode | undefined };
   channelGroups: Interfaces.ChannelGroup[] = [];
-  pinnedCleanupTimer?: ReturnType<typeof setTimeout>;
-  pinnedCleanupArmed = false;
+  joinSettleTimer?: ReturnType<typeof setTimeout>;
+  joinSettleArmed = false;
+  /**
+   * Channels the current auto-join expects to be in.
+   */
+  rejoin: string[] = [];
 
   get channelGroupAssignments(): { [channelId: string]: string } {
     const map: { [id: string]: string } = emptyMap();
@@ -888,27 +893,29 @@ class State implements Interfaces.State {
   }
 
   /**
-   * Arms (or, if already armed, restarts) the settle timer that prunes pinned
-   * channels which failed to join. Called once after the startup auto-join and
-   * again on every successful join, so the prune only runs once joins have
-   * stopped arriving — never while a slow connection is still delivering them.
+   * Arms (or, if already armed, restarts) the settle timer for an auto-join
+   * burst (startup or reconnect). Called once after the join is queued and
+   * again on every successful join, so it only runs once joins have stopped
+   * arriving — never while a slow connection is still delivering them. It
+   * then prunes grouped channels that failed to join and releases the list.
    */
-  schedulePinnedCleanup(): void {
-    if (!this.pinnedCleanupArmed) return;
-    clearTimeout(this.pinnedCleanupTimer);
-    this.pinnedCleanupTimer = setTimeout(() => {
-      this.pinnedCleanupArmed = false;
+  scheduleJoinSettle(): void {
+    if (!this.joinSettleArmed) return;
+    clearTimeout(this.joinSettleTimer);
+    this.joinSettleTimer = setTimeout(() => {
+      this.joinSettleArmed = false;
       this.pruneRemovedChannels();
-    }, PINNED_CLEANUP_SETTLE_IN_MS);
+      this.rejoin = [];
+    }, JOIN_SETTLE_IN_MS);
   }
 
   /**
-   * Removes pinned/grouped channels that could not be joined on startup. FServ
-   * does not report failed joins, so once the startup join burst has settled,
-   * any grouped channel that never produced a live conversation is treated as
-   * removed server-side. Mirrors the pre-grouping behavior where the pinned
-   * list was re-derived from live conversations, and additionally tells the
-   * user which channels were dropped.
+   * Removes pinned/grouped channels that could not be joined. FServ does not
+   * report failed joins, so once the startup or reconnect join burst has
+   * settled, any grouped channel that never produced a live conversation is
+   * treated as removed server-side. Mirrors the pre-grouping behavior where
+   * the pinned list was re-derived from live conversations, and additionally
+   * tells the user which channels were dropped.
    */
   pruneRemovedChannels(): void {
     if (!core.connection.isOpen) return;
@@ -1344,8 +1351,15 @@ export default function (this: any): Interfaces.State {
   });
   const connection = core.connection;
   connection.onEvent('connecting', async isReconnect => {
-    state.pinnedCleanupArmed = false;
-    clearTimeout(state.pinnedCleanupTimer);
+    state.joinSettleArmed = false;
+    clearTimeout(state.joinSettleTimer);
+    if (isReconnect) {
+      // An unsettled list from an interrupted reconnect is kept; merge in
+      // the channels joined since so neither set is lost.
+      for (const conv of state.channelConversations)
+        if (state.rejoin.indexOf(conv.channel.id) === -1)
+          state.rejoin.push(conv.channel.id);
+    } else state.rejoin = [];
     state.channelConversations = [];
     state.channelMap = emptyMap();
     if (!isReconnect) {
@@ -1362,19 +1376,22 @@ export default function (this: any): Interfaces.State {
   connection.onEvent('connected', isReconnect => {
     state.navigationHistory = [state.selectedConversation];
     state.navigationHistoryIndex = 0;
-    if (isReconnect) return;
-    for (const item of state.pinned.private)
-      state.getPrivate(core.characters.get(item));
-    queuedJoin(state.pinned.channels.slice());
+    if (!isReconnect) {
+      for (const item of state.pinned.private)
+        state.getPrivate(core.characters.get(item));
+      state.rejoin = state.pinned.channels.slice();
+    }
+    if (state.rejoin.length === 0) return;
+    queuedJoin(state.rejoin.slice());
     // Arm the settle timer; it restarts on every join (see the join handler
     // below) and only fires once joins have stopped arriving, then prunes any
-    // pinned channels that never joined (removed server-side).
-    state.pinnedCleanupArmed = true;
-    state.schedulePinnedCleanup();
+    // grouped channels that never joined (removed server-side).
+    state.joinSettleArmed = true;
+    state.scheduleJoinSettle();
   });
   connection.onEvent('closed', () => {
-    state.pinnedCleanupArmed = false;
-    clearTimeout(state.pinnedCleanupTimer);
+    state.joinSettleArmed = false;
+    clearTimeout(state.joinSettleTimer);
     state.navigationHistory = [];
     state.navigationHistoryIndex = 0;
   });
@@ -1387,7 +1404,7 @@ export default function (this: any): Interfaces.State {
         void state.savePinned();
         // A pinned channel joined: defer the dead-channel cleanup until the
         // join burst goes quiet, so slow connections aren't pruned mid-join.
-        state.schedulePinnedCleanup();
+        state.scheduleJoinSettle();
         const index = state.recentChannels.findIndex(
           c => c.channel === channel.id
         );
