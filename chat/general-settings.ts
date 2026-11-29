@@ -38,6 +38,7 @@ export interface GeneralSettings {
   hwAcceleration: boolean;
   reducedMotion: boolean;
   horizonHighContrast: boolean;
+  horizonHighContrastMatcher: boolean;
   horizonColorblindMode: ColorblindMode;
   risingCacheExpiryDays: number;
   horizonCacheMemoryCount: number;

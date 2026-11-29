@@ -200,6 +200,39 @@ $selection-color: color-contrast($primary);
   }
 }
 
+.horizonHighContrastMatcher {
+  $perfectPink: tint-color($pink, 35%);
+  --scorePerfectMatchBg: #{$perfectPink};
+  --scorePerfectMatchFg: #{color-contrast($perfectPink)};
+  --scorePerfectMatchBorder: #{shade-color($perfectPink, 20%)};
+  --scoreMatchBg: #{$info};
+  --scoreMatchFg: #{color-contrast($info)};
+  --scoreMatchBorder: #{shade-color($info, 20%)};
+  --scoreWeakMatchBg: #{$success};
+  --scoreWeakMatchFg: #{color-contrast($success)};
+  --scoreWeakMatchBorder: #{shade-color($success, 20%)};
+  --scoreWeakMismatchBg: #{$warning};
+  --scoreWeakMismatchFg: #{color-contrast($warning)};
+  --scoreWeakMismatchBorder: #{shade-color($warning, 20%)};
+  --scoreMismatchBg: #{$danger};
+  --scoreMismatchFg: #{color-contrast($danger)};
+  --scoreMismatchBorder: #{shade-color($danger, 20%)};
+
+  --scoreMatchBgFaint: #{color-mix(in srgb, $info 40%, transparent)};
+  --scoreWeakMatchBgFaint: #{color-mix(in srgb, $success 40%, transparent)};
+  --scoreWeakMismatchBgFaint: #{color-mix(in srgb, $warning 40%, transparent)};
+  --scoreMismatchBgFaint: #{color-mix(in srgb, $danger 40%, transparent)};
+  --scoreFadedPerfectMatchBg: #{color-mix(
+      in srgb,
+      $perfectPink 40%,
+      transparent
+    )};
+  --scoreFadedMatchBg: var(--scoreMatchBgFaint);
+  --scoreFadedWeakMatchBg: var(--scoreWeakMatchBgFaint);
+  --scoreFadedWeakMismatchBg: var(--scoreWeakMismatchBgFaint);
+  --scoreFadedMismatchBg: var(--scoreMismatchBgFaint);
+}
+
 .horizonHighContrast {
   --bs-border-color: var(--bs-body-color);
   --bs-border-color-translucent: var(--bs-border-color);

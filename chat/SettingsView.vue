@@ -985,6 +985,34 @@
                   ></settings-checkbox>
                 </div>
 
+                <div
+                  class="d-flex p-2 justify-content-between align-items-start"
+                >
+                  <div class="w-50">
+                    <label
+                      class="control-label"
+                      for="horizonHighContrastMatcher"
+                    >
+                      {{ l('settings.horizonHighContrastMatcher') }}
+                    </label>
+                    <div
+                      v-if="highContrastMatcherLocked"
+                      class="form-text text-muted"
+                    >
+                      {{ l('settings.horizonHighContrastMatcher.locked') }}
+                    </div>
+                  </div>
+                  <settings-checkbox
+                    :value="
+                      highContrastMatcherLocked ||
+                      generalSettings.horizonHighContrastMatcher
+                    "
+                    @input="generalSettings.horizonHighContrastMatcher = $event"
+                    :disabled="highContrastMatcherLocked"
+                    name="horizonHighContrastMatcher"
+                  ></settings-checkbox>
+                </div>
+
                 <div class="mb-3 p-2">
                   <label class="control-label" for="horizonColorblindMode">
                     {{ l('settings.colorblindMode') }}
@@ -2645,6 +2673,13 @@
       };
     },
     computed: {
+      highContrastMatcherLocked(): boolean {
+        const mode = this.generalSettings.horizonColorblindMode;
+        return (
+          !!this.generalSettings.horizonHighContrast ||
+          (mode !== undefined && mode !== 'none')
+        );
+      },
       currentCharacter(): string {
         return core.connection.character;
       },

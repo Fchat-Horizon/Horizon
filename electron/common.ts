@@ -54,6 +54,7 @@ export class GeneralSettings implements GeneralSettingsInterface {
   hwAcceleration = true;
   reducedMotion = false;
   horizonHighContrast = false;
+  horizonHighContrastMatcher = false;
   horizonColorblindMode: ColorblindMode = 'none';
   risingCacheExpiryDays = 30;
   horizonCacheMemoryCount = 350;

@@ -1182,6 +1182,23 @@
     }
   }
 
+  .horizonHighContrastMatcher
+    .character-kinks-block
+    .highlighting
+    .character-kink {
+    &.comparison-yes:not(.highlighted) {
+      background-color: var(--scoreFadedWeakMatchBg);
+    }
+
+    &.comparison-maybe:not(.highlighted) {
+      background-color: var(--scoreFadedWeakMismatchBg);
+    }
+
+    &.comparison-no:not(.highlighted) {
+      background-color: var(--scoreFadedMismatchBg);
+    }
+  }
+
   .character-kinks-block .character-kink .popover-header {
     color: var(--bs-body-color);
   }
