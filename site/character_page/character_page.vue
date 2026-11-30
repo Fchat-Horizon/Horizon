@@ -244,6 +244,8 @@
 
   import { safeAnyAscii } from './safe-ascii';
   import Vue from 'vue';
+  import { Keys } from '../../keys';
+  import { getKey } from '../../chat/common';
   import log from 'electron-log'; //tslint:disable-line:match-default-export-name
 
   import { StandardBBCodeParser } from '../../bbcode/standard';
@@ -326,7 +328,8 @@
         images: null as CharacterImage[] | null,
         l: l,
         selfCharacter: undefined as Character | undefined,
-        characterMatch: undefined as MatchReport | undefined
+        characterMatch: undefined as MatchReport | undefined,
+        keydownHandler: undefined as ((e: KeyboardEvent) => void) | undefined
       };
     },
     computed: {
@@ -400,11 +403,48 @@
       // console.log('Beforemount');
     },
     async mounted(): Promise<void> {
+      // Catch before conversation below a character page captures our key event
+      window.addEventListener(
+        'keydown',
+        (this.keydownHandler = (e: KeyboardEvent) => this.onKeyDown(e)),
+        true
+      );
+
       await this.load(false);
 
       // console.log('mounted');
     },
+    beforeDestroy(): void {
+      if (this.keydownHandler)
+        window.removeEventListener('keydown', this.keydownHandler, true);
+    },
     methods: {
+      onKeyDown(e: KeyboardEvent): void {
+        // Ctrl + F
+        if (
+          getKey(e) !== Keys.KeyF ||
+          !(e.ctrlKey || e.metaKey) ||
+          e.shiftKey ||
+          e.altKey
+        )
+          return;
+
+        // Only catch Ctrl+F if the character modal is open
+        const el = <HTMLElement>this.$el;
+        if (!el.closest('.profile-viewer') || el.offsetParent === null) return;
+
+        e.preventDefault();
+        e.stopPropagation();
+
+        this.tab = '0';
+        this.$nextTick(() => {
+          const kinks = <{ searchInput?: HTMLInputElement } | undefined>(
+            this.$refs['tab0']
+          );
+          kinks?.searchInput?.focus();
+          kinks?.searchInput?.select();
+        });
+      },
       shouldShowMatch(): boolean {
         return core.state.settings.risingAdScore;
       },
