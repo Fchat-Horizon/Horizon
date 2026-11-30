@@ -76,13 +76,12 @@
             label: l('settings.tabs.profiles'),
             iconClass: 'fas fa-id-card'
           },
-          { id: 'profiles.hiddenAds', label: l('settings.tabs.hideAds') },
           { id: 'profiles.matching', label: l('settings.matching') },
           {
             id: 'profiles.smartFilters',
             label: l('settings.tabs.smartFilters')
           },
-          { id: 'profiles.viewer', label: l('settings.profile.viewer') },
+          { id: 'profiles.hiddenAds', label: l('settings.tabs.hideAds') },
           {
             id: 'profiles.ignoredList',
             label: l('settings.profile.ignoredList')
@@ -105,7 +104,10 @@
             selectedTab !== 'app.notifications' &&
             selectedTab !== 'app.behavior' &&
             selectedTab !== 'app.accessibility' &&
-            selectedTab !== 'app.advanced'
+            selectedTab !== 'app.advanced' &&
+            selectedTab !== 'import.main' &&
+            selectedTab !== 'profiles.hiddenAds' &&
+            selectedTab !== 'profiles.ignoredList'
           "
         >
           <tabs
@@ -129,22 +131,14 @@
               but we also don't fill this menu dynamically yet so this will have to do for now.
           -->
           <template v-if="selectedTab !== 'profiles.smartFilters'">
-            <div class="warning" v-if="settingsMode === '0'">
-              <h5>{{ l('warning.info') }}</h5>
-              <div>
-                {{ l('settings.mode.global') }}
-              </div>
-            </div>
-
-            <div class="warning" v-else>
-              <h5>{{ l('warning.info') }}</h5>
-              <div>
-                {{
-                  l('settings.mode.character', {
-                    characterName: currentCharacter || ''
-                  })
-                }}
-              </div>
+            <div class="alert alert-secondary">
+              {{
+                settingsMode === '0'
+                  ? l('settings.mode.global')
+                  : l('settings.mode.character', {
+                      characterName: currentCharacter || ''
+                    })
+              }}
             </div>
           </template>
         </div>
@@ -190,7 +184,7 @@
               {{ l('settings.spellcheck.language') }}
             </h5>
 
-            <div class="mb-3">
+            <div class="mb-3 p-2">
               <label class="control-label" for="displayLanguage">
                 {{ l('settings.displayLanguage') }}
                 <select
@@ -214,7 +208,7 @@
             </div>
 
             <!--On MacOS, Electron uses the OS' native spell checker as of version 35.2.0 -->
-            <div class="mb-3" v-if="spellcheckLanguages.length > 0">
+            <div class="mb-3 p-2" v-if="spellcheckLanguages.length > 0">
               <label
                 class="control-label"
                 for="spellCheckLang"
@@ -365,7 +359,7 @@
                 ></settings-checkbox>
               </div>
             </div>
-            <div class="mb-3" v-if="!generalSettings.themeSync">
+            <div class="mb-3 p-2" v-if="!generalSettings.themeSync">
               <label class="control-label" for="theme" style="width: 24ch">
                 {{ l('settings.theme.app') }}
                 <filterable-select
@@ -380,42 +374,45 @@
                 </filterable-select>
               </label>
             </div>
-            <div class="mb-3" v-else>
-              <label
-                class="control-label"
-                for="themeSyncLight"
-                style="width: 24ch"
-              >
-                {{ l('settings.theme.app.light') }}
-                <filterable-select
-                  v-model="generalSettings.themeSyncLight"
-                  :options="availableThemes"
-                  :placeholder="l('filter')"
-                  :title="l('settings.theme')"
+            <div class="mb-3 p-2 d-flex flex-wrap gap-3" v-else>
+              <div>
+                <label
+                  class="control-label"
+                  for="themeSyncLight"
+                  style="width: 24ch"
                 >
-                  <template v-slot="s">
-                    {{ capitalizeThemeName(s.option) }}
-                  </template>
-                </filterable-select>
-              </label>
-
-              <label
-                class="control-label"
-                for="themeSyncDark"
-                style="width: 24ch"
-              >
-                {{ l('settings.theme.app.dark') }}
-                <filterable-select
-                  v-model="generalSettings.themeSyncDark"
-                  :options="availableThemes"
-                  :placeholder="l('filter')"
-                  :title="l('settings.theme')"
+                  {{ l('settings.theme.app.light') }}
+                  <filterable-select
+                    v-model="generalSettings.themeSyncLight"
+                    :options="availableThemes"
+                    :placeholder="l('filter')"
+                    :title="l('settings.theme')"
+                  >
+                    <template v-slot="s">
+                      {{ capitalizeThemeName(s.option) }}
+                    </template>
+                  </filterable-select>
+                </label>
+              </div>
+              <div>
+                <label
+                  class="control-label"
+                  for="themeSyncDark"
+                  style="width: 24ch"
                 >
-                  <template v-slot="s">
-                    {{ capitalizeThemeName(s.option) }}
-                  </template>
-                </filterable-select>
-              </label>
+                  {{ l('settings.theme.app.dark') }}
+                  <filterable-select
+                    v-model="generalSettings.themeSyncDark"
+                    :options="availableThemes"
+                    :placeholder="l('filter')"
+                    :title="l('settings.theme')"
+                  >
+                    <template v-slot="s">
+                      {{ capitalizeThemeName(s.option) }}
+                    </template>
+                  </filterable-select>
+                </label>
+              </div>
             </div>
 
             <h5>
@@ -482,7 +479,7 @@
             style="height: 100%; width: 100%"
           >
             <h5>{{ l('settings.sounds') }}</h5>
-            <div class="form-group">
+            <div class="form-group p-2">
               <label class="control-label" for="soundTheme" style="width: 24ch">
                 {{ l('settings.soundTheme') }}
                 <filterable-select
@@ -678,7 +675,7 @@
           </div>
 
           <div v-show="selectedTab === 'app.behavior'">
-            <h5>{{ l('user.profile') }}</h5>
+            <h5>{{ l('settings.profile.viewer') }}</h5>
             <div class="mb-3">
               <div class="d-flex p-2 justify-content-between align-items-start">
                 <div class="w-50">
@@ -692,7 +689,7 @@
                 ></settings-checkbox>
               </div>
             </div>
-            <div class="mb-3" v-if="generalSettings.profileViewer">
+            <div class="mb-3 p-2" v-if="generalSettings.profileViewer">
               <label class="control-label" for="profileViewerGalleryType">
                 {{ l('settings.profileViewerGalleryType') }}
                 <select
@@ -763,7 +760,7 @@
               </div>
             </div>
 
-            <div class="mb-3">
+            <div class="mb-3" v-if="generalSettings.profileViewer">
               <div class="d-flex p-2 justify-content-between align-items-start">
                 <div class="w-50">
                   <label class="control-label" for="horizonForceAsciiProfiles">
@@ -775,14 +772,44 @@
                 </div>
                 <settings-checkbox
                   v-model="generalSettings.horizonForceAsciiProfiles"
-                  :disabled="!generalSettings.profileViewer"
                   name="horizonForceAsciiProfiles"
                 ></settings-checkbox>
               </div>
             </div>
 
+            <div class="mb-3" v-if="generalSettings.profileViewer">
+              <div class="d-flex p-2 justify-content-between align-items-start">
+                <div class="w-50">
+                  <label class="control-label" for="risingAutoCompareKinks">
+                    {{ l('settings.profile.autoCompareKinks') }}
+                  </label>
+                </div>
+                <settings-checkbox
+                  v-model="generalSettings.risingAutoCompareKinks"
+                  name="risingAutoCompareKinks"
+                ></settings-checkbox>
+              </div>
+            </div>
+
+            <div class="mb-3" v-if="generalSettings.profileViewer">
+              <div class="d-flex p-2 justify-content-between align-items-start">
+                <div class="w-50">
+                  <label
+                    class="control-label"
+                    for="risingAutoExpandCustomKinks"
+                  >
+                    {{ l('settings.profile.autoExpandCustoms') }}
+                  </label>
+                </div>
+                <settings-checkbox
+                  v-model="generalSettings.risingAutoExpandCustomKinks"
+                  name="risingAutoExpandCustomKinks"
+                ></settings-checkbox>
+              </div>
+            </div>
+
             <h5>{{ l('settings.behavior.chat') }}</h5>
-            <div class="mb-3">
+            <div class="mb-3 p-2">
               <label class="control-label label-full" for="logDir">
                 {{ l('settings.logDir') }}
 
@@ -957,6 +984,45 @@
                     name="horizonHighContrast"
                   ></settings-checkbox>
                 </div>
+
+                <div class="mb-3 p-2">
+                  <label class="control-label" for="horizonColorblindMode">
+                    {{ l('settings.colorblindMode') }}
+                    <select
+                      id="horizonColorblindMode"
+                      class="form-select"
+                      v-model="generalSettings.horizonColorblindMode"
+                    >
+                      <option value="none">
+                        {{ l('settings.colorblindMode.none') }}
+                      </option>
+                      <option value="protanopia">
+                        {{ l('settings.colorblindMode.protanopia') }}
+                      </option>
+                      <!-- <option value="protanomaly">
+                        {{ l('settings.colorblindMode.protanomaly') }}
+                      </option> -->
+                      <option value="deuteranopia">
+                        {{ l('settings.colorblindMode.deuteranopia') }}
+                      </option>
+                      <!-- <option value="deuteranomaly">
+                        {{ l('settings.colorblindMode.deuteranomaly') }}
+                      </option> -->
+                      <option value="tritanopia">
+                        {{ l('settings.colorblindMode.tritanopia') }}
+                      </option>
+                      <!-- <option value="tritanomaly">
+                        {{ l('settings.colorblindMode.tritanomaly') }}
+                      </option> -->
+                      <option value="achromatopsia">
+                        {{ l('settings.colorblindMode.achromatopsia') }}
+                      </option>
+                      <!-- <option value="achromatomaly">
+                        {{ l('settings.colorblindMode.achromatomaly') }}
+                      </option> -->
+                    </select>
+                  </label>
+                </div>
               </div>
             </div>
           </div>
@@ -982,7 +1048,7 @@
                 ></settings-checkbox>
               </div>
             </div>
-            <div class="mb-3">
+            <div class="mb-3 p-2">
               <!--We do this one slightly differently because we
                 cannot and will not make ElectronLogger.LogType reactive -->
               <label class="control-label" for="systemLogLevel">
@@ -1021,7 +1087,7 @@
               {{ l('settings.cache') }}
             </h5>
 
-            <div class="mb-3">
+            <div class="mb-3 p-2">
               <label class="control-label" for="cacheExpiryDays">
                 {{ l('settings.cache.expiryDays') }}</label
               >
@@ -1042,7 +1108,7 @@
                 l('settings.cache.expiryDays.description')
               }}</small>
             </div>
-            <div class="mb-3">
+            <div class="mb-3 p-2">
               <label class="control-label" for="cacheMemoryCount">
                 {{ l('settings.cache.memoryCount') }}
               </label>
@@ -1073,7 +1139,7 @@
               <p>{{ l('settings.macLinkBug3') }}</p>
             </div>
 
-            <label class="control-label label-full" for="browserPath">
+            <label class="control-label label-full p-2" for="browserPath">
               {{ l('settings.browserOptionPath') }}
 
               <div class="input-group">
@@ -1096,7 +1162,7 @@
                 </button></div
             ></label>
 
-            <label class="control-label label-full" for="browserArgs">
+            <label class="control-label label-full p-2" for="browserArgs">
               {{ l('settings.browserOptionArguments') }}
               <div class="input-group">
                 <input
@@ -1145,9 +1211,9 @@
                   <label class="control-label" for="alwaysOpenIncognito">
                     {{ l('settings.alwaysOpenIncognito') }}
                   </label>
-                  <small class="form-text text-muted">{{
-                    l('settings.alwaysOpenIncognito.help')
-                  }}</small>
+                  <div class="form-text text-muted">
+                    {{ l('settings.alwaysOpenIncognito.help') }}
+                  </div>
                 </div>
                 <settings-checkbox
                   v-model="generalSettings.horizonAlwaysOpenIncognito"
@@ -1220,184 +1286,122 @@
             <div class="mb-3 p-2">
               <settings-array
                 id="disallowedTags"
-                v-model="settings.disallowedTags"
                 :placeholder="
                   l('settings.disallowedTags.placeholder', { tagName: 'eicon' })
                 "
                 :globalValue="settings.disallowedTags"
                 :overrideValue="characterOverrides.disallowedTags"
+                :excludedValue="globalExclusions.disallowedTags ?? []"
                 :usingGlobal="isUsingGlobal()"
                 @update:globalValue="settings.disallowedTags = $event"
                 @update:overrideValue="
                   $set(characterOverrides, 'disallowedTags', $event)
                 "
+                @update:excludedValue="
+                  $set(globalExclusions, 'disallowedTags', $event)
+                "
                 :name="l('settings.disallowedTags')"
               />
             </div>
 
-            <div class="mb-3">
-              <div class="d-flex p-2 justify-content-between align-items-start">
-                <div class="w-50">
-                  <label class="control-label" for="animatedEicons">
-                    {{ l('settings.animatedEicons') }}
-                  </label>
-                </div>
-                <settings-override
-                  :globalValue="settings.animatedEicons"
-                  :overrideValue="characterOverrides.animatedEicons"
-                  :usingGlobal="isUsingGlobal()"
-                  name="animatedEicons"
-                  @update:globalValue="settings.animatedEicons = $event"
-                  @update:overrideValue="
-                    $set(characterOverrides, 'animatedEicons', $event)
-                  "
-                />
-              </div>
-            </div>
-            <div class="mb-3">
-              <div class="d-flex p-2 justify-content-between align-items-start">
-                <div class="w-50">
-                  <label class="control-label" for="smoothMosaics">
-                    {{ l('settings.smoothMosaics') }}
-                  </label>
-                </div>
-                <settings-override
-                  :globalValue="settings.smoothMosaics"
-                  :overrideValue="characterOverrides.smoothMosaics"
-                  :usingGlobal="isUsingGlobal()"
-                  name="smoothMosaics"
-                  @update:globalValue="settings.smoothMosaics = $event"
-                  @update:overrideValue="
-                    $set(characterOverrides, 'smoothMosaics', $event)
-                  "
-                />
-              </div>
-            </div>
+            <settings-override
+              :label="l('settings.animatedEicons')"
+              :globalValue="settings.animatedEicons"
+              :overrideValue="characterOverrides.animatedEicons"
+              :usingGlobal="isUsingGlobal()"
+              name="animatedEicons"
+              @update:globalValue="settings.animatedEicons = $event"
+              @update:overrideValue="
+                $set(characterOverrides, 'animatedEicons', $event)
+              "
+            />
+            <settings-override
+              :label="l('settings.smoothMosaics')"
+              :globalValue="settings.smoothMosaics"
+              :overrideValue="characterOverrides.smoothMosaics"
+              :usingGlobal="isUsingGlobal()"
+              name="smoothMosaics"
+              @update:globalValue="settings.smoothMosaics = $event"
+              @update:overrideValue="
+                $set(characterOverrides, 'smoothMosaics', $event)
+              "
+            />
           </div>
 
           <div v-show="selectedTab === 'chat.textBox'">
             <h5>{{ l('settings.chat.textBox') }}</h5>
 
-            <div class="mb-3">
-              <div class="d-flex p-2 justify-content-between align-items-start">
-                <div class="w-50">
-                  <label class="control-label" for="bbCodeBar">
-                    {{ l('settings.bbCodeBar') }}
-                  </label>
-                </div>
-                <settings-override
-                  :globalValue="settings.bbCodeBar"
-                  :overrideValue="characterOverrides.bbCodeBar"
-                  :usingGlobal="isUsingGlobal()"
-                  name="bbCodeBar"
-                  @update:globalValue="settings.bbCodeBar = $event"
-                  @update:overrideValue="
-                    $set(characterOverrides, 'bbCodeBar', $event)
-                  "
-                />
-              </div>
-            </div>
+            <settings-override
+              :label="l('settings.bbCodeBar')"
+              :globalValue="settings.bbCodeBar"
+              :overrideValue="characterOverrides.bbCodeBar"
+              :usingGlobal="isUsingGlobal()"
+              name="bbCodeBar"
+              @update:globalValue="settings.bbCodeBar = $event"
+              @update:overrideValue="
+                $set(characterOverrides, 'bbCodeBar', $event)
+              "
+            />
 
-            <div class="mb-3">
-              <div class="d-flex p-2 justify-content-between align-items-start">
-                <div class="w-50">
-                  <label class="control-label" for="enterSend">
-                    {{ l('settings.enterSend') }}
-                  </label>
-                </div>
-                <settings-override
-                  :globalValue="settings.enterSend"
-                  :overrideValue="characterOverrides.enterSend"
-                  :usingGlobal="isUsingGlobal()"
-                  name="enterSend"
-                  @update:globalValue="settings.enterSend = $event"
-                  @update:overrideValue="
-                    $set(characterOverrides, 'enterSend', $event)
-                  "
-                />
-              </div>
-            </div>
+            <settings-override
+              :label="l('settings.enterSend')"
+              :globalValue="settings.enterSend"
+              :overrideValue="characterOverrides.enterSend"
+              :usingGlobal="isUsingGlobal()"
+              name="enterSend"
+              @update:globalValue="settings.enterSend = $event"
+              @update:overrideValue="
+                $set(characterOverrides, 'enterSend', $event)
+              "
+            />
 
-            <div class="mb-3">
-              <div class="d-flex p-2 justify-content-between align-items-start">
-                <div class="w-50">
-                  <label class="control-label" for="horizonUseColorPicker">
-                    {{ l('settings.horizonUseColorPicker') }}
-                  </label>
-                </div>
-                <settings-override
-                  :globalValue="settings.horizonUseColorPicker"
-                  :overrideValue="characterOverrides.horizonUseColorPicker"
-                  :usingGlobal="isUsingGlobal()"
-                  name="horizonUseColorPicker"
-                  @update:globalValue="settings.horizonUseColorPicker = $event"
-                  @update:overrideValue="
-                    $set(characterOverrides, 'horizonUseColorPicker', $event)
-                  "
-                  :disabled="!settings.bbCodeBar"
-                />
-              </div>
-            </div>
+            <settings-override
+              :label="l('settings.horizonUseColorPicker')"
+              :globalValue="settings.horizonUseColorPicker"
+              :overrideValue="characterOverrides.horizonUseColorPicker"
+              :usingGlobal="isUsingGlobal()"
+              name="horizonUseColorPicker"
+              @update:globalValue="settings.horizonUseColorPicker = $event"
+              @update:overrideValue="
+                $set(characterOverrides, 'horizonUseColorPicker', $event)
+              "
+              :disabled="!settings.bbCodeBar"
+            />
 
-            <div class="mb-3">
-              <div class="d-flex p-2 justify-content-between align-items-start">
-                <div class="w-50">
-                  <label
-                    class="control-label"
-                    for="risingShowPortraitNearInput"
-                  >
-                    {{ l('settings.showPortraitNearInput') }}
-                  </label>
-                </div>
-                <settings-override
-                  :globalValue="settings.risingShowPortraitNearInput"
-                  :overrideValue="
-                    characterOverrides.risingShowPortraitNearInput
-                  "
-                  :usingGlobal="isUsingGlobal()"
-                  name="risingShowPortraitNearInput"
-                  @update:globalValue="
-                    settings.risingShowPortraitNearInput = $event
-                  "
-                  @update:overrideValue="
-                    $set(
-                      characterOverrides,
-                      'risingShowPortraitNearInput',
-                      $event
-                    )
-                  "
-                />
-              </div>
-            </div>
+            <settings-override
+              :label="l('settings.showPortraitNearInput')"
+              :globalValue="settings.risingShowPortraitNearInput"
+              :overrideValue="characterOverrides.risingShowPortraitNearInput"
+              :usingGlobal="isUsingGlobal()"
+              name="risingShowPortraitNearInput"
+              @update:globalValue="
+                settings.risingShowPortraitNearInput = $event
+              "
+              @update:overrideValue="
+                $set(characterOverrides, 'risingShowPortraitNearInput', $event)
+              "
+            />
           </div>
 
           <div v-show="selectedTab === 'chat.behavior'">
             <h5>{{ l('settings.chat.behavior') }}</h5>
 
-            <div class="mb-3">
-              <div class="d-flex p-2 justify-content-between align-items-start">
-                <div class="w-50">
-                  <label class="control-label" for="clickOpensMessage">
-                    {{ l('settings.clickOpensMessage') }}
-                  </label>
-                </div>
-                <settings-override
-                  :globalValue="settings.clickOpensMessage"
-                  :overrideValue="characterOverrides.clickOpensMessage"
-                  :usingGlobal="isUsingGlobal()"
-                  name="clickOpensMessage"
-                  @update:globalValue="settings.clickOpensMessage = $event"
-                  @update:overrideValue="
-                    $set(characterOverrides, 'clickOpensMessage', $event)
-                  "
-                />
-              </div>
-            </div>
+            <settings-override
+              :label="l('settings.clickOpensMessage')"
+              :globalValue="settings.clickOpensMessage"
+              :overrideValue="characterOverrides.clickOpensMessage"
+              :usingGlobal="isUsingGlobal()"
+              name="clickOpensMessage"
+              @update:globalValue="settings.clickOpensMessage = $event"
+              @update:overrideValue="
+                $set(characterOverrides, 'clickOpensMessage', $event)
+              "
+            />
             <div class="mb-3 p-2">
               <label class="control-label" for="idleTimer">{{
                 l('settings.idleTimer')
               }}</label>
-              <settings-input
+              <settings-number
                 id="idleTimer"
                 type="number"
                 :globalValue="settings.idleTimer"
@@ -1409,225 +1413,137 @@
                 "
               />
             </div>
-            <div class="mb-3">
-              <div class="d-flex p-2 justify-content-between align-items-start">
-                <div class="w-50">
-                  <label class="control-label" for="showNeedsReply">
-                    {{ l('settings.showNeedsReply') }}
-                  </label>
-                </div>
-                <settings-override
-                  :globalValue="settings.showNeedsReply"
-                  :overrideValue="characterOverrides.showNeedsReply"
-                  :usingGlobal="isUsingGlobal()"
-                  name="showNeedsReply"
-                  @update:globalValue="settings.showNeedsReply = $event"
-                  @update:overrideValue="
-                    $set(characterOverrides, 'showNeedsReply', $event)
-                  "
-                />
-              </div>
-            </div>
-            <div class="mb-3">
-              <div class="d-flex p-2 justify-content-between align-items-start">
-                <div class="w-50">
-                  <label
-                    class="control-label"
-                    for="risingShowUnreadOfflineCount"
-                  >
-                    {{ l('settings.risingShowUnreadOfflineCount') }}
-                  </label>
-                </div>
-                <settings-override
-                  :globalValue="settings.risingShowUnreadOfflineCount"
-                  :overrideValue="
-                    characterOverrides.risingShowUnreadOfflineCount
-                  "
-                  :usingGlobal="isUsingGlobal()"
-                  name="risingShowUnreadOfflineCount"
-                  @update:globalValue="
-                    settings.risingShowUnreadOfflineCount = $event
-                  "
-                  @update:overrideValue="
-                    $set(
-                      characterOverrides,
-                      'risingShowUnreadOfflineCount',
-                      $event
-                    )
-                  "
-                />
-              </div>
-            </div>
+            <settings-override
+              :label="l('settings.showNeedsReply')"
+              :globalValue="settings.showNeedsReply"
+              :overrideValue="characterOverrides.showNeedsReply"
+              :usingGlobal="isUsingGlobal()"
+              name="showNeedsReply"
+              @update:globalValue="settings.showNeedsReply = $event"
+              @update:overrideValue="
+                $set(characterOverrides, 'showNeedsReply', $event)
+              "
+            />
+            <settings-override
+              :label="l('settings.risingShowUnreadOfflineCount')"
+              :globalValue="settings.risingShowUnreadOfflineCount"
+              :overrideValue="characterOverrides.risingShowUnreadOfflineCount"
+              :usingGlobal="isUsingGlobal()"
+              name="risingShowUnreadOfflineCount"
+              @update:globalValue="
+                settings.risingShowUnreadOfflineCount = $event
+              "
+              @update:overrideValue="
+                $set(characterOverrides, 'risingShowUnreadOfflineCount', $event)
+              "
+            />
 
-            <div class="mb-3">
-              <div class="d-flex p-2 justify-content-between align-items-start">
-                <div class="w-50">
-                  <label class="control-label" for="colorBookmarks">
-                    {{ l('settings.colorBookmarks') }}
-                  </label>
-                </div>
-                <settings-override
-                  :globalValue="settings.colorBookmarks"
-                  :overrideValue="characterOverrides.colorBookmarks"
-                  :usingGlobal="isUsingGlobal()"
-                  name="colorBookmarks"
-                  @update:globalValue="settings.colorBookmarks = $event"
-                  @update:overrideValue="
-                    $set(characterOverrides, 'colorBookmarks', $event)
-                  "
-                />
-              </div>
-            </div>
+            <settings-override
+              :label="l('settings.colorBookmarks')"
+              :globalValue="settings.colorBookmarks"
+              :overrideValue="characterOverrides.colorBookmarks"
+              :usingGlobal="isUsingGlobal()"
+              name="colorBookmarks"
+              @update:globalValue="settings.colorBookmarks = $event"
+              @update:overrideValue="
+                $set(characterOverrides, 'colorBookmarks', $event)
+              "
+            />
 
-            <div class="mb-3">
-              <div class="d-flex p-2 justify-content-between align-items-start">
-                <div class="w-50">
-                  <label class="control-label" for="showPerCharacterFriends">
-                    {{ l('settings.showPerCharacterFriends') }}
-                  </label>
-                </div>
-                <settings-override
-                  :globalValue="settings.showPerCharacterFriends"
-                  :overrideValue="characterOverrides.showPerCharacterFriends"
-                  :usingGlobal="isUsingGlobal()"
-                  name="showPerCharacterFriends"
-                  @update:globalValue="
-                    settings.showPerCharacterFriends = $event
-                  "
-                  @update:overrideValue="
-                    $set(characterOverrides, 'showPerCharacterFriends', $event)
-                  "
-                />
-              </div>
-            </div>
+            <settings-override
+              :label="l('settings.showPerCharacterFriends')"
+              :globalValue="settings.showPerCharacterFriends"
+              :overrideValue="characterOverrides.showPerCharacterFriends"
+              :usingGlobal="isUsingGlobal()"
+              name="showPerCharacterFriends"
+              @update:globalValue="settings.showPerCharacterFriends = $event"
+              @update:overrideValue="
+                $set(characterOverrides, 'showPerCharacterFriends', $event)
+              "
+            />
 
-            <div class="mb-3">
-              <div class="d-flex p-2 justify-content-between align-items-start">
-                <div class="w-50">
-                  <label class="control-label" for="hideNonCharacterFriends">
-                    {{ l('settings.hideNonCharacterFriends') }}
-                  </label>
-                </div>
-                <settings-override
-                  :globalValue="settings.hideNonCharacterFriends"
-                  :overrideValue="characterOverrides.hideNonCharacterFriends"
-                  :usingGlobal="isUsingGlobal()"
-                  name="hideNonCharacterFriends"
-                  @update:globalValue="
-                    settings.hideNonCharacterFriends = $event
-                  "
-                  @update:overrideValue="
-                    $set(characterOverrides, 'hideNonCharacterFriends', $event)
-                  "
-                />
-              </div>
-            </div>
-            <div class="mb-3">
-              <div class="d-flex p-2 justify-content-between align-items-start">
-                <div class="w-50">
-                  <label
-                    class="control-label"
-                    for="horizonPersistentMemberFilters"
-                  >
-                    {{ l('settings.horizon.persistentMemberFilters') }}
-                  </label>
-                  <div class="form-text text-muted">
-                    {{ l('settings.horizon.persistentMemberFilters.help') }}
-                  </div>
-                </div>
-                <settings-override
-                  :globalValue="settings.horizonPersistentMemberFilters"
-                  :overrideValue="
-                    characterOverrides.horizonPersistentMemberFilters
-                  "
-                  :usingGlobal="isUsingGlobal()"
-                  name="horizonPersistentMemberFilters"
-                  @update:globalValue="
-                    settings.horizonPersistentMemberFilters = $event
-                  "
-                  @update:overrideValue="
-                    $set(
-                      characterOverrides,
-                      'horizonPersistentMemberFilters',
-                      $event
-                    )
-                  "
-                />
-              </div>
-            </div>
+            <settings-override
+              :label="l('settings.hideNonCharacterFriends')"
+              :globalValue="settings.hideNonCharacterFriends"
+              :overrideValue="characterOverrides.hideNonCharacterFriends"
+              :usingGlobal="isUsingGlobal()"
+              name="hideNonCharacterFriends"
+              :disabled="!effectiveShowPerCharacterFriends"
+              @update:globalValue="settings.hideNonCharacterFriends = $event"
+              @update:overrideValue="
+                $set(characterOverrides, 'hideNonCharacterFriends', $event)
+              "
+            />
+            <settings-override
+              :label="l('settings.horizon.persistentMemberFilters')"
+              :description="l('settings.horizon.persistentMemberFilters.help')"
+              :globalValue="settings.horizonPersistentMemberFilters"
+              :overrideValue="characterOverrides.horizonPersistentMemberFilters"
+              :usingGlobal="isUsingGlobal()"
+              name="horizonPersistentMemberFilters"
+              @update:globalValue="
+                settings.horizonPersistentMemberFilters = $event
+              "
+              @update:overrideValue="
+                $set(
+                  characterOverrides,
+                  'horizonPersistentMemberFilters',
+                  $event
+                )
+              "
+            />
           </div>
 
           <div v-show="selectedTab === 'chat.logging'">
             <h5>{{ l('settings.chat.logging') }}</h5>
 
-            <div class="mb-3">
-              <div class="d-flex p-2 justify-content-between align-items-start">
-                <div class="w-50">
-                  <label class="control-label" for="logMessages">
-                    {{ l('settings.logMessages') }}
-                  </label>
-                </div>
-                <settings-override
-                  :globalValue="settings.logMessages"
-                  :overrideValue="characterOverrides.logMessages"
-                  :usingGlobal="isUsingGlobal()"
-                  name="logMessages"
-                  @update:globalValue="settings.logMessages = $event"
-                  @update:overrideValue="
-                    $set(characterOverrides, 'logMessages', $event)
-                  "
-                />
-              </div>
-            </div>
-            <div class="mb-3">
-              <div class="d-flex p-2 justify-content-between align-items-start">
-                <div class="w-50">
-                  <label class="control-label" for="logAds">
-                    {{ l('settings.logAds') }}
-                  </label>
-                </div>
-                <settings-override
-                  :globalValue="settings.logAds"
-                  :overrideValue="characterOverrides.logAds"
-                  :usingGlobal="isUsingGlobal()"
-                  name="logAds"
-                  @update:globalValue="settings.logAds = $event"
-                  @update:overrideValue="
-                    $set(characterOverrides, 'logAds', $event)
-                  "
-                />
-              </div>
-            </div>
+            <settings-override
+              :label="l('settings.logMessages')"
+              :globalValue="settings.logMessages"
+              :overrideValue="characterOverrides.logMessages"
+              :usingGlobal="isUsingGlobal()"
+              name="logMessages"
+              @update:globalValue="settings.logMessages = $event"
+              @update:overrideValue="
+                $set(characterOverrides, 'logMessages', $event)
+              "
+            />
+            <settings-override
+              :label="l('settings.logChannels')"
+              :globalValue="settings.horizonLogChannels"
+              :overrideValue="characterOverrides.horizonLogChannels"
+              :usingGlobal="isUsingGlobal()"
+              name="horizonLogChannels"
+              @update:globalValue="settings.horizonLogChannels = $event"
+              @update:overrideValue="
+                $set(characterOverrides, 'horizonLogChannels', $event)
+              "
+            />
+            <settings-override
+              :label="l('settings.logAds')"
+              :globalValue="settings.logAds"
+              :overrideValue="characterOverrides.logAds"
+              :usingGlobal="isUsingGlobal()"
+              name="logAds"
+              @update:globalValue="settings.logAds = $event"
+              @update:overrideValue="$set(characterOverrides, 'logAds', $event)"
+            />
           </div>
 
           <div v-show="selectedTab === 'chat.draftMessages'">
             <h5>{{ l('settings.horizonDraftMessages') }}</h5>
 
-            <div class="mb-3">
-              <div class="d-flex p-2 justify-content-between align-items-start">
-                <div class="w-50">
-                  <label class="control-label" for="horizonCacheDraftMessages">
-                    {{ l('settings.horizonCacheDraftMessages') }}
-                  </label>
-                </div>
-                <settings-override
-                  :globalValue="settings.horizonCacheDraftMessages"
-                  :overrideValue="characterOverrides.horizonCacheDraftMessages"
-                  :usingGlobal="isUsingGlobal()"
-                  name="horizonCacheDraftMessages"
-                  @update:globalValue="
-                    settings.horizonCacheDraftMessages = $event
-                  "
-                  @update:overrideValue="
-                    $set(
-                      characterOverrides,
-                      'horizonCacheDraftMessages',
-                      $event
-                    )
-                  "
-                />
-              </div>
-            </div>
+            <settings-override
+              :label="l('settings.horizonCacheDraftMessages')"
+              :globalValue="settings.horizonCacheDraftMessages"
+              :overrideValue="characterOverrides.horizonCacheDraftMessages"
+              :usingGlobal="isUsingGlobal()"
+              name="horizonCacheDraftMessages"
+              @update:globalValue="settings.horizonCacheDraftMessages = $event"
+              @update:overrideValue="
+                $set(characterOverrides, 'horizonCacheDraftMessages', $event)
+              "
+            />
 
             <div class="mb-3 p-2">
               <label
@@ -1636,7 +1552,7 @@
               >
                 {{ l('settings.horizonSaveDraftMessagesToDiskTimer') }}
               </label>
-              <settings-input
+              <settings-number
                 id="horizonSaveDraftMessagesToDiskTimer"
                 type="number"
                 :globalValue="settings.horizonSaveDraftMessagesToDiskTimer"
@@ -1661,45 +1577,29 @@
           <div v-show="selectedTab === 'chat.preview'">
             <h5>{{ l('settings.preview') }}</h5>
 
-            <div class="mb-3">
-              <div class="d-flex p-2 justify-content-between align-items-start">
-                <div class="w-50">
-                  <label class="control-label" for="risingLinkPreview">
-                    {{ l('settings.preview.link') }}
-                  </label>
-                </div>
-                <settings-override
-                  :globalValue="settings.risingLinkPreview"
-                  :overrideValue="characterOverrides.risingLinkPreview"
-                  :usingGlobal="isUsingGlobal()"
-                  name="risingLinkPreview"
-                  @update:globalValue="settings.risingLinkPreview = $event"
-                  @update:overrideValue="
-                    $set(characterOverrides, 'risingLinkPreview', $event)
-                  "
-                />
-              </div>
-            </div>
+            <settings-override
+              :label="l('settings.preview.link')"
+              :globalValue="settings.risingLinkPreview"
+              :overrideValue="characterOverrides.risingLinkPreview"
+              :usingGlobal="isUsingGlobal()"
+              name="risingLinkPreview"
+              @update:globalValue="settings.risingLinkPreview = $event"
+              @update:overrideValue="
+                $set(characterOverrides, 'risingLinkPreview', $event)
+              "
+            />
 
-            <div class="mb-3">
-              <div class="d-flex p-2 justify-content-between align-items-start">
-                <div class="w-50">
-                  <label class="control-label" for="risingCharacterPreview">
-                    {{ l('settings.preview.character') }}
-                  </label>
-                </div>
-                <settings-override
-                  :globalValue="settings.risingCharacterPreview"
-                  :overrideValue="characterOverrides.risingCharacterPreview"
-                  :usingGlobal="isUsingGlobal()"
-                  name="risingCharacterPreview"
-                  @update:globalValue="settings.risingCharacterPreview = $event"
-                  @update:overrideValue="
-                    $set(characterOverrides, 'risingCharacterPreview', $event)
-                  "
-                />
-              </div>
-            </div>
+            <settings-override
+              :label="l('settings.preview.character')"
+              :globalValue="settings.risingCharacterPreview"
+              :overrideValue="characterOverrides.risingCharacterPreview"
+              :usingGlobal="isUsingGlobal()"
+              name="risingCharacterPreview"
+              @update:globalValue="settings.risingCharacterPreview = $event"
+              @update:overrideValue="
+                $set(characterOverrides, 'risingCharacterPreview', $event)
+              "
+            />
           </div>
 
           <div v-show="selectedTab === 'appearance.layout'">
@@ -1709,7 +1609,7 @@
               <label class="control-label" for="fontSize">{{
                 l('settings.experimental', { name: l('settings.fontSize') })
               }}</label>
-              <settings-input
+              <settings-number
                 id="fontSize"
                 type="number"
                 :globalValue="settings.fontSize"
@@ -1724,93 +1624,62 @@
             <div class="mb-3 p-2">
               <label class="control-label" for="risingCharacterTheme">
                 {{ l('settings.overrideCharacterTheme') }}
-                <select
-                  id="risingCharacterTheme"
-                  class="form-select"
-                  v-model="characterOverrides.risingCharacterTheme"
-                  style="flex: 1; margin-right: 10px"
-                >
-                  <option :value="undefined">
-                    {{ l('settings.useDefaultTheme') }}
-                  </option>
-                  <option disabled>---</option>
-                  <option v-for="theme in availableThemes" :value="theme">
-                    {{ theme }}
-                  </option>
-                </select>
               </label>
+              <settings-select-override
+                id="risingCharacterTheme"
+                name="risingCharacterTheme"
+                :globalValue="settings.risingCharacterTheme || ''"
+                :overrideValue="characterOverrides.risingCharacterTheme"
+                :usingGlobal="isUsingGlobal()"
+                :options="risingCharacterThemeOptions"
+                :fallbackLabel="l('settings.override.useGlobal')"
+                @update:globalValue="setGlobalRisingCharacterTheme($event)"
+                @update:overrideValue="setCharacterRisingCharacterTheme($event)"
+              />
             </div>
 
-            <div class="mb-3">
-              <div class="d-flex p-2 justify-content-between align-items-start">
-                <div class="w-50">
-                  <label class="control-label" for="showAvatars">
-                    {{ l('settings.showAvatars') }}
-                  </label>
-                </div>
-                <settings-override
-                  :globalValue="settings.showAvatars"
-                  :overrideValue="characterOverrides.showAvatars"
-                  :usingGlobal="isUsingGlobal()"
-                  name="showAvatars"
-                  @update:globalValue="settings.showAvatars = $event"
-                  @update:overrideValue="
-                    $set(characterOverrides, 'showAvatars', $event)
-                  "
-                ></settings-override>
-              </div>
-            </div>
+            <settings-override
+              :label="l('settings.showAvatars')"
+              :globalValue="settings.showAvatars"
+              :overrideValue="characterOverrides.showAvatars"
+              :usingGlobal="isUsingGlobal()"
+              name="showAvatars"
+              @update:globalValue="settings.showAvatars = $event"
+              @update:overrideValue="
+                $set(characterOverrides, 'showAvatars', $event)
+              "
+            />
 
-            <div class="mb-3">
-              <div class="d-flex p-2 justify-content-between align-items-start">
-                <div class="w-50">
-                  <label
-                    class="control-label"
-                    for="risingShowHighQualityPortraits"
-                  >
-                    {{ l('settings.showHighQualityPortraits') }}
-                  </label>
-                </div>
-                <settings-override
-                  :globalValue="settings.risingShowHighQualityPortraits"
-                  :overrideValue="
-                    characterOverrides.risingShowHighQualityPortraits
-                  "
-                  :usingGlobal="isUsingGlobal()"
-                  name="risingShowHighQualityPortraits"
-                  @update:globalValue="
-                    settings.risingShowHighQualityPortraits = $event
-                  "
-                  @update:overrideValue="
-                    $set(
-                      characterOverrides,
-                      'risingShowHighQualityPortraits',
-                      $event
-                    )
-                  "
-                />
-              </div>
-            </div>
+            <settings-override
+              :label="l('settings.showHighQualityPortraits')"
+              :globalValue="settings.risingShowHighQualityPortraits"
+              :overrideValue="characterOverrides.risingShowHighQualityPortraits"
+              :usingGlobal="isUsingGlobal()"
+              name="risingShowHighQualityPortraits"
+              :disabled="!effectiveShowAvatars"
+              @update:globalValue="
+                settings.risingShowHighQualityPortraits = $event
+              "
+              @update:overrideValue="
+                $set(
+                  characterOverrides,
+                  'risingShowHighQualityPortraits',
+                  $event
+                )
+              "
+            />
 
-            <div class="mb-3">
-              <div class="d-flex p-2 justify-content-between align-items-start">
-                <div class="w-50">
-                  <label class="control-label" for="forceQuickConvoList">
-                    {{ l('settings.forceQuickConvoList') }}
-                  </label>
-                </div>
-                <settings-override
-                  :globalValue="settings.forceQuickConvoList"
-                  :overrideValue="characterOverrides.forceQuickConvoList"
-                  :usingGlobal="isUsingGlobal()"
-                  name="forceQuickConvoList"
-                  @update:globalValue="settings.forceQuickConvoList = $event"
-                  @update:overrideValue="
-                    $set(characterOverrides, 'forceQuickConvoList', $event)
-                  "
-                />
-              </div>
-            </div>
+            <settings-override
+              :label="l('settings.forceQuickConvoList')"
+              :globalValue="settings.forceQuickConvoList"
+              :overrideValue="characterOverrides.forceQuickConvoList"
+              :usingGlobal="isUsingGlobal()"
+              name="forceQuickConvoList"
+              @update:globalValue="settings.forceQuickConvoList = $event"
+              @update:overrideValue="
+                $set(characterOverrides, 'forceQuickConvoList', $event)
+              "
+            />
           </div>
 
           <div v-show="selectedTab === 'appearance.messages'">
@@ -1846,367 +1715,207 @@
                 l('settings.chatLayoutMode.modernDescription')
               }}</small>
             </div>
-            <div class="mb-3">
-              <div class="d-flex p-2 justify-content-between align-items-start">
-                <div class="w-50">
-                  <label class="control-label" for="messageGrouping">
-                    {{ l('settings.messageGrouping') }}
-                  </label>
-                  <div class="form-text text-muted">
-                    {{ l('settings.messageGrouping.description') }}
-                  </div>
-                </div>
-                <settings-override
-                  :globalValue="settings.messageGrouping"
-                  :overrideValue="characterOverrides.messageGrouping"
-                  :usingGlobal="isUsingGlobal()"
-                  name="messageGrouping"
-                  @update:globalValue="settings.messageGrouping = $event"
-                  @update:overrideValue="
-                    $set(characterOverrides, 'messageGrouping', $event)
-                  "
-                />
-              </div>
-            </div>
+            <settings-override
+              v-if="effectiveChatLayoutMode === 'modern'"
+              :label="l('settings.messageGrouping')"
+              :description="l('settings.messageGrouping.description')"
+              :globalValue="settings.messageGrouping"
+              :overrideValue="characterOverrides.messageGrouping"
+              :usingGlobal="isUsingGlobal()"
+              name="messageGrouping"
+              @update:globalValue="settings.messageGrouping = $event"
+              @update:overrideValue="
+                $set(characterOverrides, 'messageGrouping', $event)
+              "
+            />
 
-            <div class="mb-3">
-              <div class="d-flex p-2 justify-content-between align-items-start">
-                <div class="w-50">
-                  <label class="control-label" for="messageSeparators">
-                    {{ l('settings.messageSeparators') }}
-                  </label>
-                </div>
-                <settings-override
-                  :globalValue="settings.messageSeparators"
-                  :overrideValue="characterOverrides.messageSeparators"
-                  :usingGlobal="isUsingGlobal()"
-                  name="messageSeparators"
-                  @update:globalValue="settings.messageSeparators = $event"
-                  @update:overrideValue="
-                    $set(characterOverrides, 'messageSeparators', $event)
-                  "
-                />
-              </div>
-            </div>
-            <div class="mb-3">
-              <div class="d-flex p-2 justify-content-between align-items-start">
-                <div class="w-50">
-                  <label
-                    class="control-label"
-                    for="risingShowPortraitInMessage"
-                  >
-                    {{ l('settings.showPortraitInMessage') }}
-                  </label>
-                </div>
-                <settings-override
-                  :globalValue="settings.risingShowPortraitInMessage"
-                  :overrideValue="
-                    characterOverrides.risingShowPortraitInMessage
-                  "
-                  :usingGlobal="isUsingGlobal()"
-                  name="risingShowPortraitInMessage"
-                  @update:globalValue="
-                    settings.risingShowPortraitInMessage = $event
-                  "
-                  @update:overrideValue="
-                    $set(
-                      characterOverrides,
-                      'risingShowPortraitInMessage',
-                      $event
-                    )
-                  "
-                />
-              </div>
-            </div>
+            <settings-override
+              :label="l('settings.messageSeparators')"
+              :globalValue="settings.messageSeparators"
+              :overrideValue="characterOverrides.messageSeparators"
+              :usingGlobal="isUsingGlobal()"
+              name="messageSeparators"
+              @update:globalValue="settings.messageSeparators = $event"
+              @update:overrideValue="
+                $set(characterOverrides, 'messageSeparators', $event)
+              "
+            />
+            <settings-override
+              :globalValue="settings.risingShowPortraitInMessage"
+              :overrideValue="characterOverrides.risingShowPortraitInMessage"
+              :usingGlobal="isUsingGlobal()"
+              :label="l('settings.showPortraitInMessage')"
+              name="risingShowPortraitInMessage"
+              @update:globalValue="
+                settings.risingShowPortraitInMessage = $event
+              "
+              @update:overrideValue="
+                $set(characterOverrides, 'risingShowPortraitInMessage', $event)
+              "
+            />
 
-            <div class="mb-3">
-              <div class="d-flex p-2 justify-content-between align-items-start">
-                <div class="w-50">
-                  <label
-                    class="control-label"
-                    for="horizonMessagePortraitHighQuality"
-                  >
-                    {{ l('settings.messagePortraitHighQuality') }}
-                  </label>
-                </div>
-                <settings-override
-                  :globalValue="settings.horizonMessagePortraitHighQuality"
-                  :overrideValue="
-                    characterOverrides.horizonMessagePortraitHighQuality
-                  "
-                  :usingGlobal="isUsingGlobal()"
-                  name="horizonMessagePortraitHighQuality"
-                  @update:globalValue="
-                    settings.horizonMessagePortraitHighQuality = $event
-                  "
-                  @update:overrideValue="
-                    $set(
-                      characterOverrides,
-                      'horizonMessagePortraitHighQuality',
-                      $event
-                    )
-                  "
-                />
-              </div>
-            </div>
+            <settings-override
+              :globalValue="settings.horizonMessagePortraitHighQuality"
+              :overrideValue="
+                characterOverrides.horizonMessagePortraitHighQuality
+              "
+              :usingGlobal="isUsingGlobal()"
+              :label="l('settings.messagePortraitHighQuality')"
+              name="horizonMessagePortraitHighQuality"
+              @update:globalValue="
+                settings.horizonMessagePortraitHighQuality = $event
+              "
+              @update:overrideValue="
+                $set(
+                  characterOverrides,
+                  'horizonMessagePortraitHighQuality',
+                  $event
+                )
+              "
+            />
           </div>
 
           <div v-show="selectedTab === 'appearance.users'">
             <h5>{{ l('settings.appearance.users') }}</h5>
 
-            <div class="mb-3">
-              <div class="d-flex p-2 justify-content-between align-items-start">
-                <div class="w-50">
-                  <label
-                    class="control-label"
-                    for="horizonShowCustomCharacterColors"
-                  >
-                    {{ l('settings.showCustomCharacterColors') }}
-                  </label>
-                </div>
-                <settings-override
-                  :globalValue="settings.horizonShowCustomCharacterColors"
-                  :overrideValue="
-                    characterOverrides.horizonShowCustomCharacterColors
-                  "
-                  :usingGlobal="isUsingGlobal()"
-                  name="horizonShowCustomCharacterColors"
-                  @update:globalValue="
-                    settings.horizonShowCustomCharacterColors = $event
-                  "
-                  @update:overrideValue="
-                    $set(
-                      characterOverrides,
-                      'horizonShowCustomCharacterColors',
-                      $event
-                    )
-                  "
-                />
-              </div>
-            </div>
+            <settings-override
+              :globalValue="settings.horizonShowCustomCharacterColors"
+              :overrideValue="
+                characterOverrides.horizonShowCustomCharacterColors
+              "
+              :usingGlobal="isUsingGlobal()"
+              :label="l('settings.showCustomCharacterColors')"
+              name="horizonShowCustomCharacterColors"
+              @update:globalValue="
+                settings.horizonShowCustomCharacterColors = $event
+              "
+              @update:overrideValue="
+                $set(
+                  characterOverrides,
+                  'horizonShowCustomCharacterColors',
+                  $event
+                )
+              "
+            />
 
-            <div class="mb-3">
-              <div class="d-flex p-2 justify-content-between align-items-start">
-                <div class="w-50">
-                  <label class="control-label" for="risingColorblindMode">
-                    {{ l('settings.colorblindMode') }}
-                  </label>
-                </div>
-                <settings-override
-                  :globalValue="settings.risingColorblindMode"
-                  :overrideValue="characterOverrides.risingColorblindMode"
-                  :usingGlobal="isUsingGlobal()"
-                  name="risingColorblindMode"
-                  @update:globalValue="settings.risingColorblindMode = $event"
-                  @update:overrideValue="
-                    $set(characterOverrides, 'risingColorblindMode', $event)
-                  "
-                />
-              </div>
-            </div>
+            <settings-override
+              :globalValue="settings.horizonShowDeveloperBadges"
+              :overrideValue="characterOverrides.horizonShowDeveloperBadges"
+              :usingGlobal="isUsingGlobal()"
+              :label="l('settings.showDeveloperBadges')"
+              name="horizonShowDeveloperBadges"
+              @update:globalValue="settings.horizonShowDeveloperBadges = $event"
+              @update:overrideValue="
+                $set(characterOverrides, 'horizonShowDeveloperBadges', $event)
+              "
+            />
 
-            <div class="mb-3">
-              <div class="d-flex p-2 justify-content-between align-items-start">
-                <div class="w-50">
-                  <label class="control-label" for="horizonShowDeveloperBadges">
-                    {{ l('settings.showDeveloperBadges') }}
-                  </label>
-                </div>
-                <settings-override
-                  :globalValue="settings.horizonShowDeveloperBadges"
-                  :overrideValue="characterOverrides.horizonShowDeveloperBadges"
-                  :usingGlobal="isUsingGlobal()"
-                  name="horizonShowDeveloperBadges"
-                  @update:globalValue="
-                    settings.horizonShowDeveloperBadges = $event
-                  "
-                  @update:overrideValue="
-                    $set(
-                      characterOverrides,
-                      'horizonShowDeveloperBadges',
-                      $event
-                    )
-                  "
-                />
-              </div>
-            </div>
+            <settings-override
+              :globalValue="settings.horizonShowGenderMarker"
+              :overrideValue="characterOverrides.horizonShowGenderMarker"
+              :usingGlobal="isUsingGlobal()"
+              :label="l('settings.showGenderIcon')"
+              name="horizonShowGenderMarker"
+              @update:globalValue="settings.horizonShowGenderMarker = $event"
+              @update:overrideValue="
+                $set(characterOverrides, 'horizonShowGenderMarker', $event)
+              "
+            />
 
-            <div class="mb-3">
-              <div class="d-flex p-2 justify-content-between align-items-start">
-                <div class="w-50">
-                  <label class="control-label" for="horizonShowGenderMarker">
-                    {{ l('settings.showGenderIcon') }}
-                  </label>
-                </div>
-                <settings-override
-                  :globalValue="settings.horizonShowGenderMarker"
-                  :overrideValue="characterOverrides.horizonShowGenderMarker"
-                  :usingGlobal="isUsingGlobal()"
-                  name="horizonShowGenderMarker"
-                  @update:globalValue="
-                    settings.horizonShowGenderMarker = $event
-                  "
-                  @update:overrideValue="
-                    $set(characterOverrides, 'horizonShowGenderMarker', $event)
-                  "
-                />
-              </div>
-            </div>
+            <settings-override
+              :globalValue="settings.horizonGenderMarkerOrigColor"
+              :overrideValue="characterOverrides.horizonGenderMarkerOrigColor"
+              :usingGlobal="isUsingGlobal()"
+              :label="l('settings.genderIconUseOriginalColor')"
+              name="horizonGenderMarkerOrigColor"
+              @update:globalValue="
+                settings.horizonGenderMarkerOrigColor = $event
+              "
+              @update:overrideValue="
+                $set(characterOverrides, 'horizonGenderMarkerOrigColor', $event)
+              "
+              :disabled="!settings.horizonShowGenderMarker"
+            />
 
-            <div class="mb-3">
-              <div class="d-flex p-2 justify-content-between align-items-start">
-                <div class="w-50">
-                  <label
-                    class="control-label"
-                    for="horizonGenderMarkerOrigColor"
-                  >
-                    {{ l('settings.genderIconUseOriginalColor') }}
-                  </label>
-                </div>
-                <settings-override
-                  :globalValue="settings.horizonGenderMarkerOrigColor"
-                  :overrideValue="
-                    characterOverrides.horizonGenderMarkerOrigColor
-                  "
-                  :usingGlobal="isUsingGlobal()"
-                  name="horizonGenderMarkerOrigColor"
-                  @update:globalValue="
-                    settings.horizonGenderMarkerOrigColor = $event
-                  "
-                  @update:overrideValue="
-                    $set(
-                      characterOverrides,
-                      'horizonGenderMarkerOrigColor',
-                      $event
-                    )
-                  "
-                  :disabled="!settings.horizonShowGenderMarker"
-                />
-              </div>
-            </div>
-
-            <div class="mb-3">
-              <div class="d-flex p-2 justify-content-between align-items-start">
-                <div class="w-50">
-                  <label class="control-label" for="horizonChangeOfflineColor">
-                    {{ l('settings.changeOfflineColor') }}
-                  </label>
-                </div>
-                <settings-override
-                  :globalValue="settings.horizonChangeOfflineColor"
-                  :overrideValue="characterOverrides.horizonChangeOfflineColor"
-                  :usingGlobal="isUsingGlobal()"
-                  name="horizonChangeOfflineColor"
-                  @update:globalValue="
-                    settings.horizonChangeOfflineColor = $event
-                  "
-                  @update:overrideValue="
-                    $set(
-                      characterOverrides,
-                      'horizonChangeOfflineColor',
-                      $event
-                    )
-                  "
-                />
-              </div>
-            </div>
+            <settings-override
+              :globalValue="settings.horizonChangeOfflineColor"
+              :overrideValue="characterOverrides.horizonChangeOfflineColor"
+              :usingGlobal="isUsingGlobal()"
+              :label="l('settings.changeOfflineColor')"
+              name="horizonChangeOfflineColor"
+              @update:globalValue="settings.horizonChangeOfflineColor = $event"
+              @update:overrideValue="
+                $set(characterOverrides, 'horizonChangeOfflineColor', $event)
+              "
+            />
           </div>
 
           <div v-show="selectedTab === 'notifications.behavior'">
             <h5>{{ l('settings.chat.behavior') }}</h5>
 
-            <div class="mb-3">
-              <div class="d-flex p-2 justify-content-between align-items-start">
-                <div class="w-50">
-                  <label class="control-label" for="playSound">
-                    {{ l('settings.playSound') }}
-                  </label>
-                </div>
-                <settings-override
-                  :globalValue="settings.playSound"
-                  :overrideValue="characterOverrides.playSound"
-                  :usingGlobal="isUsingGlobal()"
-                  name="playSound"
-                  @update:globalValue="settings.playSound = $event"
-                  @update:overrideValue="
-                    $set(characterOverrides, 'playSound', $event)
-                  "
-                />
-              </div>
-            </div>
-            <div class="mb-3">
-              <div class="d-flex p-2 justify-content-between align-items-start">
-                <div class="w-50">
-                  <label class="control-label" for="alwaysNotify">
-                    {{ l('settings.alwaysNotify') }}
-                  </label>
-                </div>
-                <settings-override
-                  :globalValue="settings.alwaysNotify"
-                  :overrideValue="characterOverrides.alwaysNotify"
-                  :usingGlobal="isUsingGlobal()"
-                  name="alwaysNotify"
-                  @update:globalValue="settings.alwaysNotify = $event"
-                  @update:overrideValue="
-                    $set(characterOverrides, 'alwaysNotify', $event)
-                  "
-                  :disabled="!settings.playSound"
-                />
-              </div>
-            </div>
-            <div class="mb-3">
-              <div class="d-flex p-2 justify-content-between align-items-start">
-                <div class="w-50">
-                  <label class="control-label" for="notifications">
-                    {{ l('settings.notifications') }}
-                  </label>
-                </div>
-                <settings-override
-                  :globalValue="settings.notifications"
-                  :overrideValue="characterOverrides.notifications"
-                  :usingGlobal="isUsingGlobal()"
-                  name="notifications"
-                  @update:globalValue="settings.notifications = $event"
-                  @update:overrideValue="
-                    $set(characterOverrides, 'notifications', $event)
-                  "
-                />
-              </div>
-            </div>
+            <settings-override
+              :globalValue="settings.playSound"
+              :overrideValue="characterOverrides.playSound"
+              :usingGlobal="isUsingGlobal()"
+              :label="l('settings.playSound')"
+              name="playSound"
+              @update:globalValue="settings.playSound = $event"
+              @update:overrideValue="
+                $set(characterOverrides, 'playSound', $event)
+              "
+            />
+            <settings-override
+              :globalValue="settings.alwaysNotify"
+              :overrideValue="characterOverrides.alwaysNotify"
+              :usingGlobal="isUsingGlobal()"
+              :label="l('settings.alwaysNotify')"
+              name="alwaysNotify"
+              @update:globalValue="settings.alwaysNotify = $event"
+              @update:overrideValue="
+                $set(characterOverrides, 'alwaysNotify', $event)
+              "
+              :disabled="!settings.playSound"
+            />
+            <settings-override
+              :globalValue="settings.notifications"
+              :overrideValue="characterOverrides.notifications"
+              :usingGlobal="isUsingGlobal()"
+              :label="l('settings.notifications')"
+              name="notifications"
+              @update:globalValue="settings.notifications = $event"
+              @update:overrideValue="
+                $set(characterOverrides, 'notifications', $event)
+              "
+            />
           </div>
 
           <div v-show="selectedTab === 'notifications.pings'">
             <h5>{{ l('settings.notifications.pings') }}</h5>
 
-            <div class="mb-3">
-              <div class="d-flex p-2 justify-content-between align-items-start">
-                <div class="w-50">
-                  <label class="control-label" for="highlight">
-                    {{ l('settings.highlight') }}
-                  </label>
-                </div>
-                <settings-override
-                  :globalValue="settings.highlight"
-                  :overrideValue="characterOverrides.highlight"
-                  :usingGlobal="isUsingGlobal()"
-                  name="highlight"
-                  @update:globalValue="settings.highlight = $event"
-                  @update:overrideValue="
-                    $set(characterOverrides, 'highlight', $event)
-                  "
-                />
-              </div>
-            </div>
+            <settings-override
+              :globalValue="settings.highlight"
+              :overrideValue="characterOverrides.highlight"
+              :usingGlobal="isUsingGlobal()"
+              :label="l('settings.highlight')"
+              name="highlight"
+              @update:globalValue="settings.highlight = $event"
+              @update:overrideValue="
+                $set(characterOverrides, 'highlight', $event)
+              "
+            />
             <div class="mb-3 p-2">
               <settings-array
                 id="highlightWords"
-                v-model="settings.highlightWords"
                 :globalValue="settings.highlightWords"
                 :overrideValue="characterOverrides.highlightWords"
+                :excludedValue="globalExclusions.highlightWords ?? []"
                 :usingGlobal="isUsingGlobal()"
                 @update:globalValue="settings.highlightWords = $event"
                 @update:overrideValue="
                   $set(characterOverrides, 'highlightWords', $event)
+                "
+                @update:excludedValue="
+                  $set(globalExclusions, 'highlightWords', $event)
                 "
                 :name="l('settings.highlightWords')"
               />
@@ -2214,150 +1923,95 @@
             <div class="mb-3 p-2">
               <settings-array
                 id="horizonHighlightUsers"
-                v-model="settings.horizonHighlightUsers"
                 :globalValue="settings.horizonHighlightUsers"
                 :overrideValue="characterOverrides.horizonHighlightUsers"
+                :excludedValue="globalExclusions.horizonHighlightUsers ?? []"
                 :usingGlobal="isUsingGlobal()"
                 @update:globalValue="settings.horizonHighlightUsers = $event"
                 @update:overrideValue="
                   $set(characterOverrides, 'horizonHighlightUsers', $event)
                 "
+                @update:excludedValue="
+                  $set(globalExclusions, 'horizonHighlightUsers', $event)
+                "
                 :name="l('settings.highlightUsers')"
               />
             </div>
 
-            <div class="mb-3">
-              <div class="d-flex p-2 justify-content-between align-items-start">
-                <div class="w-50">
-                  <label class="control-label" for="horizonNotifyFriendSignIn">
-                    {{ l('settings.notifyFriendSignIn') }}
-                  </label>
-                </div>
-                <settings-override
-                  :globalValue="settings.horizonNotifyFriendSignIn"
-                  :overrideValue="characterOverrides.horizonNotifyFriendSignIn"
-                  :usingGlobal="isUsingGlobal()"
-                  name="horizonNotifyFriendSignIn"
-                  @update:globalValue="
-                    settings.horizonNotifyFriendSignIn = $event
-                  "
-                  @update:overrideValue="
-                    $set(
-                      characterOverrides,
-                      'horizonNotifyFriendSignIn',
-                      $event
-                    )
-                  "
-                />
-              </div>
-            </div>
+            <settings-override
+              :globalValue="settings.horizonNotifyFriendSignIn"
+              :overrideValue="characterOverrides.horizonNotifyFriendSignIn"
+              :usingGlobal="isUsingGlobal()"
+              :label="l('settings.notifyFriendSignIn')"
+              name="horizonNotifyFriendSignIn"
+              @update:globalValue="settings.horizonNotifyFriendSignIn = $event"
+              @update:overrideValue="
+                $set(characterOverrides, 'horizonNotifyFriendSignIn', $event)
+              "
+            />
           </div>
 
           <div v-show="selectedTab === 'notifications.console'">
             <h5>{{ l('settings.notifications.console') }}</h5>
-            <div class="mb-3">
-              <div class="d-flex p-2 justify-content-between align-items-start">
-                <div class="w-50">
-                  <label class="control-label" for="eventMessages">
-                    {{ l('settings.eventMessages') }}
-                  </label>
-                </div>
-                <settings-override
-                  :globalValue="settings.eventMessages"
-                  :overrideValue="characterOverrides.eventMessages"
-                  :usingGlobal="isUsingGlobal()"
-                  name="eventMessages"
-                  @update:globalValue="settings.eventMessages = $event"
-                  @update:overrideValue="
-                    $set(characterOverrides, 'eventMessages', $event)
-                  "
-                />
-              </div>
-            </div>
-            <div class="mb-3">
-              <div class="d-flex p-2 justify-content-between align-items-start">
-                <div class="w-50">
-                  <label class="control-label" for="joinMessages">
-                    {{ l('settings.joinMessages') }}
-                  </label>
-                </div>
-                <settings-override
-                  :globalValue="settings.joinMessages"
-                  :overrideValue="characterOverrides.joinMessages"
-                  :usingGlobal="isUsingGlobal()"
-                  name="joinMessages"
-                  @update:globalValue="settings.joinMessages = $event"
-                  @update:overrideValue="
-                    $set(characterOverrides, 'joinMessages', $event)
-                  "
-                />
-              </div>
-            </div>
-            <div class="mb-3">
-              <div class="d-flex p-2 justify-content-between align-items-start">
-                <div class="w-50">
-                  <label
-                    class="control-label"
-                    for="horizonShowSigninNotifications"
-                  >
-                    {{ l('settings.showSigninNotifications') }}
-                  </label>
-                </div>
-                <settings-override
-                  :globalValue="settings.horizonShowSigninNotifications"
-                  :overrideValue="
-                    characterOverrides.horizonShowSigninNotifications
-                  "
-                  :usingGlobal="isUsingGlobal()"
-                  name="horizonShowSigninNotifications"
-                  @update:globalValue="
-                    settings.horizonShowSigninNotifications = $event
-                  "
-                  @update:overrideValue="
-                    $set(
-                      characterOverrides,
-                      'horizonShowSigninNotifications',
-                      $event
-                    )
-                  "
-                />
-              </div>
-            </div>
-            <div class="mb-3">
-              <div class="d-flex p-2 justify-content-between align-items-start">
-                <div class="w-50">
-                  <label
-                    class="control-label"
-                    for="horizonShowDuplicateStatusNotifications"
-                  >
-                    {{ l('settings.showDuplicateStatusNotifications') }}
-                  </label>
-                  <div class="form-text text-muted">
-                    {{ l('settings.showDuplicateStatusNotifications.note') }}
-                  </div>
-                </div>
-                <settings-override
-                  :globalValue="
-                    settings.horizonShowDuplicateStatusNotifications
-                  "
-                  :overrideValue="
-                    characterOverrides.horizonShowDuplicateStatusNotifications
-                  "
-                  :usingGlobal="isUsingGlobal()"
-                  name="horizonShowDuplicateStatusNotifications"
-                  @update:globalValue="
-                    settings.horizonShowDuplicateStatusNotifications = $event
-                  "
-                  @update:overrideValue="
-                    $set(
-                      characterOverrides,
-                      'horizonShowDuplicateStatusNotifications',
-                      $event
-                    )
-                  "
-                />
-              </div>
-            </div>
+            <settings-override
+              :globalValue="settings.eventMessages"
+              :overrideValue="characterOverrides.eventMessages"
+              :usingGlobal="isUsingGlobal()"
+              :label="l('settings.eventMessages')"
+              name="eventMessages"
+              @update:globalValue="settings.eventMessages = $event"
+              @update:overrideValue="
+                $set(characterOverrides, 'eventMessages', $event)
+              "
+            />
+            <settings-override
+              :globalValue="settings.joinMessages"
+              :overrideValue="characterOverrides.joinMessages"
+              :usingGlobal="isUsingGlobal()"
+              :label="l('settings.joinMessages')"
+              name="joinMessages"
+              @update:globalValue="settings.joinMessages = $event"
+              @update:overrideValue="
+                $set(characterOverrides, 'joinMessages', $event)
+              "
+            />
+            <settings-override
+              :globalValue="settings.horizonShowSigninNotifications"
+              :overrideValue="characterOverrides.horizonShowSigninNotifications"
+              :usingGlobal="isUsingGlobal()"
+              :label="l('settings.showSigninNotifications')"
+              name="horizonShowSigninNotifications"
+              @update:globalValue="
+                settings.horizonShowSigninNotifications = $event
+              "
+              @update:overrideValue="
+                $set(
+                  characterOverrides,
+                  'horizonShowSigninNotifications',
+                  $event
+                )
+              "
+            />
+            <settings-override
+              :globalValue="settings.horizonShowDuplicateStatusNotifications"
+              :overrideValue="
+                characterOverrides.horizonShowDuplicateStatusNotifications
+              "
+              :usingGlobal="isUsingGlobal()"
+              :label="l('settings.showDuplicateStatusNotifications')"
+              :description="l('settings.showDuplicateStatusNotifications.note')"
+              name="horizonShowDuplicateStatusNotifications"
+              @update:globalValue="
+                settings.horizonShowDuplicateStatusNotifications = $event
+              "
+              @update:overrideValue="
+                $set(
+                  characterOverrides,
+                  'horizonShowDuplicateStatusNotifications',
+                  $event
+                )
+              "
+            />
           </div>
 
           <div v-show="selectedTab === 'profiles.hiddenAds'">
@@ -2401,133 +2055,50 @@
           <div v-show="selectedTab === 'profiles.matching'">
             <h5>{{ l('settings.matching') }}</h5>
 
-            <div class="mb-3">
-              <div class="d-flex p-2 justify-content-between align-items-start">
-                <div class="w-50">
-                  <label class="control-label" for="risingAdScore">
-                    {{ l('settings.matching.adScore') }}
-                  </label>
-                </div>
-                <settings-override
-                  :globalValue="settings.risingAdScore"
-                  :overrideValue="characterOverrides.risingAdScore"
-                  :usingGlobal="isUsingGlobal()"
-                  name="risingAdScore"
-                  @update:globalValue="settings.risingAdScore = $event"
-                  @update:overrideValue="
-                    $set(characterOverrides, 'risingAdScore', $event)
-                  "
-                />
-              </div>
-            </div>
+            <settings-override
+              :globalValue="settings.risingAdScore"
+              :overrideValue="characterOverrides.risingAdScore"
+              :usingGlobal="isUsingGlobal()"
+              :label="l('settings.matching.adScore')"
+              name="risingAdScore"
+              @update:globalValue="settings.risingAdScore = $event"
+              @update:overrideValue="
+                $set(characterOverrides, 'risingAdScore', $event)
+              "
+            />
 
-            <div class="mb-3">
-              <div class="d-flex p-2 justify-content-between align-items-start">
-                <div class="w-50">
-                  <label class="control-label" for="risingComparisonInUserMenu">
-                    {{ l('settings.matching.comparisonInUserMenu') }}
-                  </label>
-                </div>
-                <settings-override
-                  :globalValue="settings.risingComparisonInUserMenu"
-                  :overrideValue="characterOverrides.risingComparisonInUserMenu"
-                  :usingGlobal="isUsingGlobal()"
-                  name="risingComparisonInUserMenu"
-                  @update:globalValue="
-                    settings.risingComparisonInUserMenu = $event
-                  "
-                  @update:overrideValue="
-                    $set(
-                      characterOverrides,
-                      'risingComparisonInUserMenu',
-                      $event
-                    )
-                  "
-                />
-              </div>
-            </div>
+            <settings-override
+              :globalValue="settings.risingComparisonInUserMenu"
+              :overrideValue="characterOverrides.risingComparisonInUserMenu"
+              :usingGlobal="isUsingGlobal()"
+              :label="l('settings.matching.comparisonInUserMenu')"
+              name="risingComparisonInUserMenu"
+              @update:globalValue="settings.risingComparisonInUserMenu = $event"
+              @update:overrideValue="
+                $set(characterOverrides, 'risingComparisonInUserMenu', $event)
+              "
+            />
 
-            <div class="mb-3">
-              <div class="d-flex p-2 justify-content-between align-items-start">
-                <div class="w-50">
-                  <label class="control-label" for="risingComparisonInSearch">
-                    {{ l('settings.matching.comparisonInSearch') }}
-                  </label>
-                </div>
-                <settings-override
-                  :globalValue="settings.risingComparisonInSearch"
-                  :overrideValue="characterOverrides.risingComparisonInSearch"
-                  :usingGlobal="isUsingGlobal()"
-                  name="risingComparisonInSearch"
-                  @update:globalValue="
-                    settings.risingComparisonInSearch = $event
-                  "
-                  @update:overrideValue="
-                    $set(characterOverrides, 'risingComparisonInSearch', $event)
-                  "
-                />
-              </div>
-            </div>
-          </div>
-
-          <div v-show="selectedTab === 'profiles.viewer'">
-            <h5>{{ l('settings.profile.viewer') }}</h5>
-
-            <div class="mb-3">
-              <div class="d-flex p-2 justify-content-between align-items-start">
-                <div class="w-50">
-                  <label class="control-label" for="risingAutoCompareKinks">
-                    {{ l('settings.profile.autoCompareKinks') }}
-                  </label>
-                </div>
-                <settings-override
-                  :globalValue="settings.risingAutoCompareKinks"
-                  :overrideValue="characterOverrides.risingAutoCompareKinks"
-                  :usingGlobal="isUsingGlobal()"
-                  name="risingAutoCompareKinks"
-                  @update:globalValue="settings.risingAutoCompareKinks = $event"
-                  @update:overrideValue="
-                    $set(characterOverrides, 'risingAutoCompareKinks', $event)
-                  "
-                />
-              </div>
-            </div>
-
-            <div class="mb-3">
-              <div class="d-flex p-2 justify-content-between align-items-start">
-                <div class="w-50">
-                  <label
-                    class="control-label"
-                    for="risingAutoExpandCustomKinks"
-                  >
-                    {{ l('settings.profile.autoExpandCustoms') }}
-                  </label>
-                </div>
-                <settings-override
-                  :globalValue="settings.risingAutoExpandCustomKinks"
-                  :overrideValue="
-                    characterOverrides.risingAutoExpandCustomKinks
-                  "
-                  :usingGlobal="isUsingGlobal()"
-                  name="risingAutoExpandCustomKinks"
-                  @update:globalValue="
-                    settings.risingAutoExpandCustomKinks = $event
-                  "
-                  @update:overrideValue="
-                    $set(
-                      characterOverrides,
-                      'risingAutoExpandCustomKinks',
-                      $event
-                    )
-                  "
-                />
-              </div>
-            </div>
+            <settings-override
+              :globalValue="settings.risingComparisonInSearch"
+              :overrideValue="characterOverrides.risingComparisonInSearch"
+              :usingGlobal="isUsingGlobal()"
+              :label="l('settings.matching.comparisonInSearch')"
+              name="risingComparisonInSearch"
+              @update:globalValue="settings.risingComparisonInSearch = $event"
+              @update:overrideValue="
+                $set(characterOverrides, 'risingComparisonInSearch', $event)
+              "
+            />
           </div>
 
           <div v-show="selectedTab === 'profiles.ignoredList'">
             <h5>{{ l('settings.profile.ignoredList') }}</h5>
-            <div class="mb-3 p-2">
+            <div
+              class="mb-3 p-2"
+              @click="forwardUserMenuEvent"
+              @contextmenu="forwardUserMenuEvent"
+            >
               <template v-if="ignored.length">
                 <div v-for="user in ignored">
                   <span
@@ -2708,9 +2279,9 @@
             </div>
 
             <h5>{{ l('settings.ageMatch') }}</h5>
-            <div class="mb-3">{{ l('settings.leaveEmptyNoLimit') }}</div>
+            <div class="mb-3 p-2">{{ l('settings.leaveEmptyNoLimit') }}</div>
 
-            <div class="mb-3">
+            <div class="mb-3 p-2">
               <label class="control-label" for="risingFilter.minAge">{{
                 l('settings.minAge')
               }}</label>
@@ -2801,11 +2372,11 @@
               </div>
             </div>
             <h5>{{ l('settings.exceptionList') }}</h5>
-            <div class="mb-3">
+            <div class="mb-3 p-2">
               {{ l('settings.exceptionList.help') }}
             </div>
 
-            <div class="mb-3">
+            <div class="mb-3 p-2">
               <textarea
                 class="form-control"
                 :value="getExceptionList()"
@@ -2816,30 +2387,133 @@
           </div>
 
           <div v-show="selectedTab === 'import.main'">
-            <div style="display: flex; padding-top: 10px">
-              <select
-                id="import"
-                class="form-select"
-                v-model="importCharacter"
-                style="flex: 1; margin-right: 10px"
-              >
-                <option value="">
-                  {{ l('settings.import.selectCharacter') }}
-                </option>
-                <option
-                  v-for="character in availableImports"
-                  :value="character"
+            <div v-if="currentCharacter.length > 0">
+              <div style="display: flex; padding-top: 10px">
+                <select
+                  id="import"
+                  class="form-select"
+                  v-model="importCharacter"
+                  style="flex: 1; margin-right: 10px"
                 >
-                  {{ character }}
-                </option>
-              </select>
-              <button
-                class="btn btn-secondary"
-                @click="doImport"
-                :disabled="!importCharacter"
-              >
-                {{ l('settings.import') }}
-              </button>
+                  <option value="">
+                    {{ l('settings.import.selectCharacter') }}
+                  </option>
+                  <option
+                    v-for="character in availableImports"
+                    :value="character"
+                  >
+                    {{ character }}
+                  </option>
+                </select>
+                <button
+                  class="btn btn-primary"
+                  @click="doImport"
+                  :disabled="
+                    !importCharacter ||
+                    (!someImportTypesSelected && !allImportTypesSelected)
+                  "
+                >
+                  {{ l('settings.import') }}
+                </button>
+              </div>
+              <div class="m-3">
+                <div class="form-check">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    id="ard-all-channels"
+                    :checked="allImportTypesSelected"
+                    :indeterminate.prop="
+                      someImportTypesSelected && !allImportTypesSelected
+                    "
+                    @change="selectAllImportTypes($event)"
+                  />
+                  <label class="form-check-label" for="ard-all-channels">
+                    <i>{{ l('admgr.channels.selectAll') }}</i>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    id="importOverride"
+                    v-model="importSettings.settings"
+                  />
+                  <label class="form-check-label" for="importOverride">
+                    {{ l('settings.copyField.settings') }}
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    id="importOverrideChannelGroups"
+                    v-model="importSettings.channelGroups"
+                  />
+                  <label
+                    class="form-check-label"
+                    for="importOverrideChannelGroups"
+                  >
+                    {{ l('settings.copyField.channelGroups') }}
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    id="importOverrideFavoriteEicons"
+                    v-model="importSettings.favoriteEicons"
+                  />
+                  <label
+                    class="form-check-label"
+                    for="importOverrideFavoriteEicons"
+                  >
+                    {{ l('settings.copyField.favouriteEicons ') }}
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    id="importOverrideAds"
+                    v-model="importSettings.ads"
+                  />
+                  <label class="form-check-label" for="importOverrideAds">
+                    {{ l('settings.copyField.ads') }}
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    id="importOverrideHiddenUsers"
+                    v-model="importSettings.hiddenUsers"
+                  />
+                  <label
+                    class="form-check-label"
+                    for="importOverrideHiddenUsers"
+                  >
+                    {{ l('settings.copyField.hiddenUsers') }}
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    id="importOverrideStatusHistory"
+                    v-model="importSettings.statusHistory"
+                  />
+                  <label
+                    class="form-check-label"
+                    for="importOverrideStatusHistory"
+                  >
+                    {{ l('settings.copyField.statusHistory') }}
+                  </label>
+                </div>
+              </div>
+            </div>
+            <div v-else class="alert alert-warning" role="alert">
+              {{ l('settings.import.noCharacter') }}
             </div>
           </div>
         </div>
@@ -2857,12 +2531,11 @@
   import Tabs from '../components/tabs';
   import { BBCodeView } from '../bbcode/view';
   import FilterableSelect from '../components/FilterableSelect.vue';
-  import SettingsTriState from '../components/SettingsTriState.vue';
-  import SettingsOverride from '../components/SettingsOverride.vue';
-  import SettingsInput from '../components/SettingsInput.vue';
-  import SettingsArray from '../components/SettingsArray.vue';
-  import SettingsCheckbox from '../components/SettingsCheckbox.vue';
-  import SettingsSelectOverride from '../components/SettingsSelectOverride.vue';
+  import SettingsOverride from '../components/settings/SettingsOverride.vue';
+  import SettingsNumber from '../components/settings/SettingsNumber.vue';
+  import SettingsArray from '../components/settings/SettingsArray.vue';
+  import SettingsCheckbox from '../components/settings/SettingsCheckbox.vue';
+  import SettingsSelectOverride from '../components/settings/SettingsSelectOverride.vue';
   import LocalizedText from '../components/localized_text';
   import { UserInterfaceBBCodeParser } from '../bbcode/user-interface';
   import { Settings as DefaultSettings } from './common';
@@ -2870,6 +2543,7 @@
   import {
     Settings as SettingsInterface,
     Character,
+    GlobalExclusions,
     PartialSettings
   } from './interfaces';
   import { GeneralSettings } from './general-settings';
@@ -2889,6 +2563,15 @@
 
   const bbcodeParser = new UserInterfaceBBCodeParser();
 
+  interface ImportSettings {
+    settings: boolean;
+    channelGroups: boolean;
+    favoriteEicons: boolean;
+    ads: boolean;
+    hiddenUsers: boolean;
+    statusHistory: boolean;
+  }
+
   export default CustomDialog.extend({
     components: {
       modal: Modal,
@@ -2896,12 +2579,11 @@
       tabs: Tabs,
       bbcode: BBCodeView(bbcodeParser),
       'localized-text': LocalizedText,
-      'settings-tristate': SettingsTriState,
       'filterable-select': FilterableSelect,
       'user-view': UserView,
       'virtual-list': VirtualList,
       'settings-override': SettingsOverride,
-      'settings-input': SettingsInput,
+      'settings-number': SettingsNumber,
       'settings-array': SettingsArray,
       'settings-checkbox': SettingsCheckbox,
       'settings-select-override': SettingsSelectOverride
@@ -2934,6 +2616,7 @@
         settingsMode: '0',
         importCharacter: '',
         characterOverrides: {} as PartialSettings,
+        globalExclusions: {} as GlobalExclusions,
         generalSettings: null as GeneralSettings | null,
         availableDisplayLanguages,
         spellcheckLanguages: [] as ReadonlyArray<SpellcheckLanguage>,
@@ -2949,12 +2632,51 @@
         currentSoundThemeDetails: null as any | null,
         liveVolumeMap: {} as { [sound: string]: number },
         soundListCollapsed: true as boolean,
-        soundPreviewAudio: null as HTMLAudioElement | null
+        soundPreviewAudio: null as HTMLAudioElement | null,
+        importSettings: {
+          settings: true,
+          channelGroups: true,
+          favoriteEicons: true,
+          ads: true,
+          conversationSettings: true,
+          hiddenUsers: true,
+          statusHistory: true
+        } as ImportSettings
       };
     },
     computed: {
       currentCharacter(): string {
         return core.connection.character;
+      },
+      risingCharacterThemeOptions(): ReadonlyArray<{
+        value: string;
+        label: string;
+      }> {
+        const options = this.availableThemes.map(theme => ({
+          value: theme,
+          label: theme
+        }));
+
+        return this.isUsingGlobal()
+          ? [{ value: '', label: l('settings.useDefaultTheme') }, ...options]
+          : options;
+      },
+      effectiveChatLayoutMode(): string {
+        return this.isUsingGlobal()
+          ? this.settings.chatLayoutMode
+          : this.characterOverrides.chatLayoutMode ||
+              this.settings.chatLayoutMode;
+      },
+      effectiveShowAvatars(): boolean {
+        return this.isUsingGlobal()
+          ? this.settings.showAvatars
+          : (this.characterOverrides.showAvatars ?? this.settings.showAvatars);
+      },
+      effectiveShowPerCharacterFriends(): boolean {
+        return this.isUsingGlobal()
+          ? this.settings.showPerCharacterFriends
+          : (this.characterOverrides.showPerCharacterFriends ??
+              this.settings.showPerCharacterFriends);
       },
       activeRisingFilter(): SmartFilterSettings {
         return (
@@ -2983,6 +2705,13 @@
       },
       sortedLangs(): string[] {
         return this.spellcheckLanguages.map(language => language.code);
+      },
+      allImportTypesSelected(): boolean {
+        return Object.values(this.importSettings).every(x => x);
+      },
+      someImportTypesSelected(): boolean {
+        const values = Object.values(this.importSettings);
+        return values.some(x => x) && !values.every(x => x);
       }
     },
     watch: {
@@ -3030,6 +2759,16 @@
           this.$set(this.characterOverrides, 'chatLayoutMode', value);
         }
       },
+      setGlobalRisingCharacterTheme(value: string): void {
+        this.$set(this.settings, 'risingCharacterTheme', value || undefined);
+      },
+      setCharacterRisingCharacterTheme(value: string | undefined): void {
+        if (value === undefined) {
+          this.$delete(this.characterOverrides, 'risingCharacterTheme');
+        } else if (this.availableThemes.includes(value)) {
+          this.$set(this.characterOverrides, 'risingCharacterTheme', value);
+        }
+      },
       async load(): Promise<void> {
         const globalSettings = core.state.globalSettings as any;
         const defaultSettings = new DefaultSettings();
@@ -3053,13 +2792,14 @@
 
         console.log(this.availableThemes);
 
-        this.settings = { ...globalSettings };
+        this.settings = _.cloneDeep(globalSettings);
         await this.loadSelectedSoundThemeDetails();
         this.availableImports = (
           await core.settingsStore.getAvailableCharacters()
         ).filter(x => x !== core.connection.character);
 
-        this.characterOverrides = { ...core.state.characterSettings };
+        this.characterOverrides = _.cloneDeep(core.state.characterSettings);
+        this.globalExclusions = _.cloneDeep(core.state.globalExclusions);
       },
       async doImport(): Promise<void> {
         if (
@@ -3079,13 +2819,42 @@
           if (settings !== undefined)
             await core.settingsStore.set(key, settings);
         };
-        await importKey('settings');
-        await importKey('pinned');
-        await importKey('modes');
-        await importKey('conversationSettings');
-        await importKey('hiddenUsers');
-        await importKey('favoriteEIcons');
+        if (this.importSettings.settings) {
+          await importKey('settings');
+          await importKey('globalExclusions');
+          await importKey('modes');
+          await importKey('conversationSettings');
+        }
+        if (this.importSettings.channelGroups) {
+          await importKey('pinned');
+          await importKey('channelGroups');
+        }
+        if (this.importSettings.favoriteEicons) {
+          await importKey('favoriteEIcons');
+        }
+        if (this.importSettings.ads) {
+          await importKey('ads');
+        }
+        if (this.importSettings.hiddenUsers) {
+          await importKey('hiddenUsers');
+        }
+        if (this.importSettings.statusHistory) {
+          await importKey('statusHistory');
+        }
         core.connection.close(false);
+        (this.$refs['modal'] as InstanceType<typeof Modal>).hide();
+      },
+
+      selectAllImportTypes(event: Event): void {
+        const checked = (event.target as HTMLInputElement).checked;
+        for (const key of Object.keys(this.importSettings)) {
+          this.importSettings[key as keyof ImportSettings] = checked;
+        }
+      },
+      // The settings modal lives outside ChatView, so hand user clicks and
+      // right clicks to it for the user menu/profile handling.
+      forwardUserMenuEvent(event: MouseEvent): void {
+        EventBus.$emit('user-menu-event', { event });
       },
       unignore(character: string): void {
         core.connection.send('IGN', { action: 'delete', character });
@@ -3095,11 +2864,7 @@
       },
       async submit(): Promise<void> {
         await this.submitGeneralSettings();
-        if (this.settingsMode === '0') {
-          await this.submitGlobalSettings();
-          return;
-        }
-
+        await this.submitGlobalSettings();
         await this.submitCharacterOverrides();
       },
       async submitGeneralSettings(): Promise<void> {
@@ -3176,10 +2941,6 @@
         this.generalSettings.browserArgs = '%s';
       },
       async submitGlobalSettings(): Promise<void> {
-        const oldRisingFilter = JSON.parse(
-          JSON.stringify(core.state.settings.risingFilter)
-        );
-
         const minAge = this.getAsNumber(this.settings.risingFilter.minAge);
         const maxAge = this.getAsNumber(this.settings.risingFilter.maxAge);
 
@@ -3222,7 +2983,7 @@
         newSettings.risingCharacterTheme = newSettings.risingCharacterTheme
           ? newSettings.risingCharacterTheme
           : undefined;
-        core.state.globalSettings = {
+        const updatedSettings = {
           ...newSettings,
           risingFilter: {
             ...newSettings.risingFilter,
@@ -3230,43 +2991,52 @@
             maxAge
           }
         };
-        const newRisingFilter = JSON.parse(
-          JSON.stringify(core.state.settings.risingFilter)
-        );
+        if (_.isEqual(previousSettings, updatedSettings)) return;
 
-        if (!_.isEqual(oldRisingFilter, newRisingFilter)) {
-          this.rebuildFilters();
-        }
+        const oldRisingFilter = _.cloneDeep(core.state.settings.risingFilter);
+        core.state.globalSettings = updatedSettings;
 
         if (this.settings.notifications)
           await core.notifications.requestPermission();
+
+        if (!_.isEqual(oldRisingFilter, updatedSettings.risingFilter)) {
+          this.rebuildFilters();
+        }
 
         EventBus.$emit('configuration-update', core.state.settings);
         await core.platform.reloadSettings();
       },
       async submitCharacterOverrides(): Promise<void> {
-        const oldRisingFilter = _.cloneDeep(
-          core.state.characterSettings.risingFilter
-        );
-        const newCharacterOverrides = { ...this.characterOverrides };
+        const globalExclusions = _.omitBy(
+          this.globalExclusions,
+          _.isUndefined
+        ) as GlobalExclusions;
+        if (!_.isEqual(core.state.globalExclusions, globalExclusions))
+          core.state.globalExclusions = globalExclusions;
 
-        if (
-          _.isEqual(
-            newCharacterOverrides.risingFilter,
-            this.settings.risingFilter
-          )
-        ) {
-          delete newCharacterOverrides.risingFilter;
+        const previousCharacterOverrides = core.state.characterSettings;
+        const oldRisingFilter = _.cloneDeep(core.state.settings.risingFilter);
+        // Unset (undefined) overrides mean "inherit from global"; drop them so
+        // they aren't persisted and don't make otherwise-equal overrides differ.
+        const characterOverrides = _.omitBy(
+          _.cloneDeep(this.characterOverrides),
+          _.isUndefined
+        ) as PartialSettings;
+        const newCharacterOverrides = _.isEqual(
+          characterOverrides.risingFilter,
+          this.settings.risingFilter
+        )
+          ? _.omit(characterOverrides, 'risingFilter')
+          : characterOverrides;
+
+        if (_.isEqual(previousCharacterOverrides, newCharacterOverrides)) {
+          return;
         }
 
         core.state.characterSettings = newCharacterOverrides;
         this.characterOverrides = newCharacterOverrides;
 
-        const newRisingFilter = _.cloneDeep(
-          core.state.characterSettings.risingFilter
-        );
-
-        if (!_.isEqual(oldRisingFilter, newRisingFilter)) {
+        if (!_.isEqual(oldRisingFilter, core.state.settings.risingFilter)) {
           this.rebuildFilters();
         }
 

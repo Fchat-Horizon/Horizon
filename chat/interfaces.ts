@@ -131,6 +131,8 @@ export namespace Conversation {
     navigateForward(): boolean;
     navigateBack(): boolean;
     removeFromNavigationHistory(conversation: Conversation): void;
+    clearRecent(): void;
+    clearRecentChannels(): void;
 
     getPrivate(character: Character): PrivateConversation;
     getPrivate(
@@ -265,6 +267,7 @@ export namespace Settings {
     /** Global settings stored under '_' are of the type "Settings",character overrides are of the type "PartialSettings" */
     settings: Settings | PartialSettings;
     pinned: { channels: string[]; private: string[] };
+    globalExclusions: GlobalExclusions;
     conversationSettings: { [key: string]: Conversation.Settings | undefined };
     modes: { [key: string]: Channel.Mode | undefined };
     recent: Conversation.RecentPrivateConversation[];
@@ -315,6 +318,7 @@ export namespace Settings {
     readonly joinMessages: boolean;
     readonly alwaysNotify: boolean;
     readonly logMessages: boolean;
+    readonly horizonLogChannels: boolean;
     readonly logAds: boolean;
     readonly fontSize: number;
     readonly showNeedsReply: boolean;
@@ -326,15 +330,11 @@ export namespace Settings {
 
     readonly risingAdScore: boolean;
     readonly risingLinkPreview: boolean;
-    readonly risingAutoCompareKinks: boolean;
-
-    readonly risingAutoExpandCustomKinks: boolean;
     readonly risingCharacterPreview: boolean;
     readonly risingComparisonInUserMenu: boolean;
     readonly risingComparisonInSearch: boolean;
 
     readonly risingShowUnreadOfflineCount: boolean;
-    readonly risingColorblindMode: boolean;
     readonly risingShowPortraitNearInput: boolean;
     readonly risingShowPortraitInMessage: boolean;
     readonly risingShowHighQualityPortraits: boolean;
@@ -377,10 +377,18 @@ export namespace Settings {
   export type PartialSettings = {
     [K in keyof Settings]?: Settings[K] | undefined;
   };
+
+  // global list entries a character has opted out of, per list setting.
+  export type GlobalExclusions = {
+    [K in 'highlightWords' | 'horizonHighlightUsers' | 'disallowedTags']?:
+      | ReadonlyArray<string>
+      | undefined;
+  };
 }
 
 export type Settings = Settings.Settings;
 export type PartialSettings = Settings.PartialSettings;
+export type GlobalExclusions = Settings.GlobalExclusions;
 
 export interface Notifications {
   isInBackground: boolean;
@@ -405,8 +413,10 @@ export interface State {
   globalSettings: Settings;
   /** Character-specific overrides. Properties set to undefined use global value. */
   characterSettings: PartialSettings;
+  globalExclusions: GlobalExclusions;
   needsSettingsMigration: boolean;
   hiddenUsers: string[];
   favoriteEIcons: Record<string, boolean>;
   recentEIcons: string[];
+  removedBBCodeTags: string;
 }

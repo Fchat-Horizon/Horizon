@@ -35,7 +35,7 @@
             >
               {{ ownCharacter.name }}
             </h5>
-            <span>
+            <span class="sidebarUserInfo-statusLine">
               <i
                 class="fas fa-fw"
                 :class="getStatusIcon(ownCharacter.status)"
@@ -141,8 +141,8 @@
             @click.prevent="showQuickJump()"
             :title="l('quickJump.action')"
             class="btn btn-link"
-            ><span class="fas fa-fw fa-up-down"></span
-          ></a>
+            ><span class="fas fa-fw fa-up-down"></span>
+          </a>
         </div>
         <div class="list-group conversation-nav" ref="privateConversations">
           <a
@@ -190,8 +190,8 @@
                 ></span>
                 <span style="flex: 1"></span>
                 <span
-                  class="pin fas fa-thumbtack"
-                  :class="{ active: conversation.isPinned }"
+                  class="pin pin-toggle fas fa-thumbtack"
+                  :class="{ pinned: conversation.isPinned }"
                   @click="conversation.isPinned = !conversation.isPinned"
                   :aria-label="l('chat.pinTab')"
                 ></span>
@@ -297,7 +297,7 @@
                 @click.stop="conversation.toggleAutomatedAds()"
               ></span>
               <span
-                class="pin fas fa-thumbtack"
+                class="pin pin-toggle fas fa-thumbtack"
                 @click="pinConversation(conversation)"
                 :aria-label="l('chat.pin')"
               ></span>
@@ -577,6 +577,9 @@
       this.mouseButtonListener = (e: MouseEvent) => this.onMouseButton(e);
       window.addEventListener('mouseup', this.mouseButtonListener);
 
+      // Views rendered outside ChatView (eg the settings modal in Index.vue) forward their events here
+      EventBus.$on('user-menu-event', this.externalUserMenuListener);
+
       //We do this because it's a massive pain in the 🫏 to read some monstrosity of
       //an if-else statement to compare our platforms and then pick a keyboard shortcut in our keyboard handle event
       this.historyNavigateHandleForward = !this.isMac
@@ -730,8 +733,12 @@
       window.removeEventListener('focus', this.focusListener);
       window.removeEventListener('blur', this.blurListener);
       window.removeEventListener('mouseup', this.mouseButtonListener);
+      EventBus.$off('user-menu-event', this.externalUserMenuListener);
     },
     methods: {
+      externalUserMenuListener(data: { event: MouseEvent | TouchEvent }): void {
+        this.userMenuHandle(data.event);
+      },
       openCharacterSettings(): void {
         EventBus.$emit('open-settings-menu', { mode: 'character' });
       },
@@ -1173,9 +1180,6 @@
           : unreadClasses[conversation.unread];
       },
 
-      isColorblindModeActive(): boolean {
-        return core.state.settings.risingColorblindMode;
-      },
       getImagePreview(): ImagePreview | undefined {
         return this.$refs['imagePreview'] as ImagePreview;
       },
@@ -1218,9 +1222,6 @@
 
   .list-group.conversation-nav {
     //padding-top: 8px;
-    .fas.active {
-      color: var(--bs-success);
-    }
 
     .badge {
       display: inline-flex;
@@ -1268,17 +1269,6 @@
           --bs-badge-padding-x: 0.45em;
           --bs-badge-padding-y: 0.25em;
           --bs-badge-font-size: 0.75em;
-        }
-      }
-      .pin,
-      .leave,
-      .ads {
-        &:hover,
-        &:focus {
-          color: var(--bs-link-hover-color);
-          &.active {
-            color: var(--bs-success-text-emphasis);
-          }
         }
       }
       .fas {

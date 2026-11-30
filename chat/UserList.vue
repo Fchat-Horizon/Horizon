@@ -21,6 +21,7 @@
       :itemHeight="rowHeight"
       :overscan="overscan"
       :keyFunc="rowKey"
+      :preserveAnchor="true"
     >
       <template slot-scope="{ item: row }">
         <h4 v-if="row.kind === 'header'">{{ row.label }}</h4>
@@ -58,6 +59,7 @@
         :itemHeight="rowHeight"
         :overscan="overscan"
         :keyFunc="memberKey"
+        :preserveAnchor="true"
       >
         <template slot-scope="{ item: member }">
           <div
@@ -218,6 +220,7 @@
           <input
             class="form-control"
             v-model="filter"
+            autocorrect="off"
             :placeholder="l('filter')"
             type="text"
           />
@@ -256,6 +259,7 @@
       :itemHeight="rowHeight"
       :overscan="overscan"
       :keyFunc="rowKey"
+      :preserveAnchor="true"
     >
       <template slot-scope="{ item: row }">
         <h4 v-if="row.kind === 'header'">{{ row.label }}</h4>
@@ -649,7 +653,10 @@
           : 'dropdown-toggle btn btn-primary';
       },
       shouldShowMarker(): boolean {
-        return core.state.settings.horizonShowGenderMarker;
+        return (
+          core.state.settings.horizonShowGenderMarker ||
+          core.state.generalSettings?.horizonColorblindMode === 'achromatopsia'
+        );
       },
       filterActive(): boolean {
         return (

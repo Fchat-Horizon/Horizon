@@ -16,6 +16,11 @@ export function normalizeCharacterName(
   return character.replace(/[\r\n]/g, '');
 }
 
+export function isOwnCharacter(name: string | undefined | null): boolean {
+  const own = core.connection.character;
+  return !!name && !!own && name.toLowerCase() === own.toLowerCase();
+}
+
 export function profileLink(this: any | never, character: string): string {
   return `https://www.f-list.net/c/${normalizeCharacterName(character)}`;
 }
@@ -138,6 +143,7 @@ export class Settings implements ISettings {
   joinMessages = false;
   alwaysNotify = false;
   logMessages = true;
+  horizonLogChannels = true;
   logAds = false;
   fontSize = 14;
   showNeedsReply = false;
@@ -149,15 +155,11 @@ export class Settings implements ISettings {
 
   risingAdScore = true;
   risingLinkPreview = true;
-  risingAutoCompareKinks = true;
-
-  risingAutoExpandCustomKinks = true;
   risingCharacterPreview = true;
   risingComparisonInUserMenu = true;
   risingComparisonInSearch = true;
 
   risingShowUnreadOfflineCount = true;
-  risingColorblindMode = false;
   risingShowPortraitNearInput = true;
   risingShowPortraitInMessage = true;
   risingShowHighQualityPortraits = true;

@@ -261,6 +261,10 @@ const mainConfig = {
             context: path.resolve(__dirname, '..', 'chat', 'sound-themes')
           },
           {
+            from: path.resolve(__dirname, '..', 'CHANGELOG.md'),
+            to: 'CHANGELOG.md'
+          },
+          {
             from: path.join(__dirname, 'package.json'),
             to: 'package.json',
             transform(content) {
@@ -373,7 +377,14 @@ module.exports = function (mode) {
 
   const cacheVersion = `${APP_VERSION}-${APP_COMMIT}`;
   const watchOptions = {
-    ignored: ['**/node_modules/**', '**/.git/**'],
+    ignored: [
+      '**/node_modules/**',
+      '**/.git/**',
+      '**/app/**',
+      '**/dist/**',
+      '**/build/**',
+      '**/.pnpm-store/**'
+    ],
     aggregateTimeout: 300
   };
   for (const cfg of [mainConfig, rendererConfig, storeWorkerEndpointConfig]) {

@@ -7,21 +7,151 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.5.3] - 2026-11-28
+
+> [!NOTE]  
+> We are planning on reworking the character matcher feature(s) considerably in the nearby future. If you have the time to, please fill in [this survey](https://forms.gle/YF4osawLApJXkmCF9) so we can take your opinions into consideration.
+> Thank you for your time.
+
+### Added
+
+- You can now duplicate ads in the Ad Editor menu. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/d0e61766d05daab6d1632c03b5fa227e7e1e1053)
+
+### Changed
+
+- Cleaned up the Moon Prism theme's jank snowflake rules and gave it a proper `info` colour. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/1f4cbbbc631cd9ba2f99c930c11b7b8952231570)
+- Improved toggle colors for pinned image/ character preview buttons. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/59c3cf7b91c875e9e3a94ee7272c9e97140e77f1)
+- The default focus outline is no longer a harsh pure white. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/95ac4db74a2d8bbef08cd12d1a326969e9162784)
+
+### Fixed
+
+- Fixed the ad timer being invisible in channels that only allow ads. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/ac237a1976394e8fbb58b34f6f8e5c2d46f0ebf5)
+- Fixed the quick switcher (Ctrl+T) not showing the 'Open conversation with X' option if one of the search results starts with your search query (Ie. "Jimmy McGill" being a recent conversation wouldn't let you use this to open one with just "Jim"). [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/6f6d417fef602ea49b32147de6c52ecca4fdf45e)
+- Fixed massive (40,000+) bookmark/ friend lists freezing the 'All' tab. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/74ebb4ee4688ca87528a4d6e192f2c6e21b2cec5)
+- Fixed the 'Clear recent conversations' button being oddly positioned. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/b5691d093b8885a6702b9f79f1a8c83617a3cbcd)
+- Fixed a 3.0 bug with non-ASCII characters not working for ping words. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/0c45ba3a6be907dcdf347f3eb3db517a3862eb8d)
+- Fixed being kicked or banned from a channel keeping it in your mouse navigation history (back/ forward buttons). [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/965928c8357bc4438820ed8222bb41aee16ddb38)
+- Fixed an F-Chat Rising bug that made the Chat/ Ads switcher locked while ads are auto-posting. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/5e788cc9b5f83eeb9d58d2511f88cb995d518c36)
+- Fixed the profile cache bringing back removed kinks, memos, linked characters, friends and images after a restart. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/f7d67cef2ea8aaa84bb3c7dd5335099adb022557)
+- Fixed window tabs overlapping the control buttons when the window is narrow and tabs have longer names. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/dceea1e597664c03a021951876fa34d5652c0ed6)
+- Fixed staff broadcast messages marking the console as having an unread mention while it's in focus. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/bf64598e442f940e2ed003d6d09ea634c65c48b4)
+
+### Merged Pull Requests
+
+- https://github.com/Fchat-Horizon/Horizon/pull/1088 by @freenutsxd
+- https://github.com/Fchat-Horizon/Horizon/pull/1089 by @freenutsxd
+
+Non PR'd changes by @FatCatClient.
+
+## [2.5.2] - 2026-11-24
+
+### Added
+
+- You can now clear out your recent conversations (both private and channels individually) right from the 'Recent conversations' dialog. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/b26ba378640bf9b36d1ede3783c1f16f2b41295d)
+- Clicking a global value for a setting that uses lists (like ping words, disallowed BBCode tags, etc.) now lets you disable it for that specific character, while keeping it available for other characters. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/ba4b234996b3dbd3116065df6e099f2f00e7999d)
+
+### Changed
+
+- Scrolling through the members list in a channel now keeps individual names in place if new members join/ leave, instead of moving them around right underneath your cursor. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/0bee7f5caf11771b73450f04a081d25c69cf577b)
+- Swapping between sending chat/ ad messages in a channel now shows both ads and chat messages if you were viewing the other mode. [[Comiit]](https://github.com/Fchat-Horizon/Horizon/commit/31aba3bc2f8467cd68ff677fddd2cedc0c607b9b)
+  - This also gets rid of the mode toggle button in channels that only have a single mode.
+
+### Fixed
+
+- Fixed the matcher running on your own character, wasting resources and showing useless match reports. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/051b15d60e44406e80c2ff2786d06eef1178a2e9)
+- Fixed the global settings migration prompt overwriting data if called from a second tab by logging into two characters quickly at the same time. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/153fc7d920bf7bf0f26e948f4037b5704c892943)
+- Fixed clicking outside of the settings migration prompt closing the dialog (which was treated as if you selected the "Start fresh" option). [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/c248c36522aa687bc70c68a5c8703831b21fcb3d)
+- Fixed stray `settings/` folders being created in your logs directory if you save settings while not being connected in one of your opened tabs. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/3f9290938038f524abfc2bafe6a813644755eb1e)
+  - You're free to delete this folder if you still have it in your logs. It doesn't do anything.
+- Fixed the Wilted Rose and Moon Prims themes having matcher colours that don't fit their themes. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/c64226aa1e610ef24a3160193314acd60c29550e)
+- Fixed tiles on the character select screen freaking out if you hover your mouse right underneath them. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/9ee8f6d8b72f279633139bc1c2123f0775ad6e6f)
+- Fixed issues where not all F-List API requests were handled through an HTTP proxy, if you had one set. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/8b78371c8c83c43486c6efa7e2190d3cec25f25a)
+- Fixed a niche case where repairing logs for messages over 60K characters would fail. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/4d86452e608a4b6d1cd7631e4f5a42193a95f501)
+  - This is a niche case, since the F-Chat server itself rejects these messages, but in theory you could attempt to send these and have them in your local logs still.
+
+### Development
+
+- Added a CI job and script that checks for Electron and Node imports in shared modules, so we can begin decoupling them later on. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/036db3467e543a81442f02a203fb84756f15183d)
+
+### Merged Pull Requests
+
+- https://github.com/Fchat-Horizon/Horizon/pull/1008 by @CentralSmith
+- https://github.com/Fchat-Horizon/Horizon/pull/1009 by @CentralSmith
+  - These are their first pull requests! 🎉
+- https://github.com/Fchat-Horizon/Horizon/pull/1064 by @freenutsxd
+- https://github.com/Fchat-Horizon/Horizon/pull/1014 by @freenutsxd
+- https://github.com/Fchat-Horizon/Horizon/pull/1066 by @freenutsxd
+- https://github.com/Fchat-Horizon/Horizon/pull/1068 by @FatCatClient
+
+Non PR'd changes by @FatCatClient.
+
+## [2.5.1] - 2026-11-18
+
+### Fixed
+
+- Fixed a vanilla bug with spoiler tags not working in exported HTML logs. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/0252e83aa064f3be64fe17fdcd329d921c68aad1)
+- The ad launcher now respects channel group orders. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/c8dad699e6c155c6627ad2328d903c38c5e8c55e)
+- Fixed an F-Chat Rising bug for characters with names matching certain Javascript prototypes breaking your conversations and 'Recent Conversations' list from loading. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/66fdca286ae6ad4505be9e580a86c745b8690a7d)
+- Fixed a vanilla bug with closing a PM while you're typing not resetting your typing status for that conversation. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/1053e5c23453c41b5388467ae378d340a23676f8)
+- Fixed your status text in the sidebar wrapping over other elements with larger font sizes. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/e5d02e6456d136a5a382cd09e716f1f8e8c6f4bf)
+- Fixed the per-character 'disallowed BBCode tags' setting replacing the global list, instead of adding to it. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/d61300537a7a8b2ea485b866562f523c697bb96a)
+- Fixed a vanilla bug, where if you disconnect without having a status set, you would send your bookmarks an empty status when you reconnect afterwards. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/f1e820d6a1bd9c6d661f0ce22d6f7fe0408e2351)
+- Fixed a couple of issues with ages parsing for the matcher/ smart filters: [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/24f23b6622cb5165444cf875b253f923d649ae01)
+  - Ages written in Unicode semifonts now parse as if they were written in ASCII, ie "𝟑𝟓" is now correctly interpreted as the number 35.
+  - Commas used for triple digits don't cut off ages anymore. So "1,000" means 1000, not 1.
+  - Added a few more emoji to be parsed as meaning -10.
+- Fixed the help text for the 'Always open in incognito' setting starting on the same line as its label. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/2a202d00d960c797a2130faabd83b437db24e4e4)
+- The add moderator field in channel management is a lot less fat, and now uses an input group with an icon button. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/168b5db1056d06778a17b17c0c7e2200c0bfc283)
+- Name, filter, and search fields no longer autocorrect what you type. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/dcc1b0466a5a2686ec9dbe9bd0e315c801494cfb)
+  - This is mostly for downstream releases (Solstice).
+- Fixed dialogs opened from the profile viewer using its grow/ shrink animation, instead of sliding in/ out like every other dialog. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/a1e1331b839d5af422ec7727170c84a342c3ffd6)
+  - The profile viewer also respects your system's reduced motion setting now.
+
+### Merged Pull Requests
+
+- https://github.com/Fchat-Horizon/Horizon/pull/1032 by @pnoymnoy
+  - This is their first contribution! 🎉
+- https://github.com/Fchat-Horizon/Horizon/pull/1057 by @FatCatClient
+- https://github.com/Fchat-Horizon/Horizon/pull/1062 by @freenutsxd
+
+## [2.5.0] - 2026-11-16
+
 ### Added
 
 - Settings rework! Everything is now in a single menu, and you can set chat settings globally. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/725af0eb9acca4e48c4934c8bae64d2f7d7e972b)
 - Added a high-contrast mode setting. It's under "Accessibility" in the new settings menu. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/d464c6c44d410f2ac6c30aff844b5ec04c3f62e5)
+- New colorblind settings for different types of color blindness. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/b95ae133dc1ffa3856edb921ee629c66acff13f9)
+  - These are also found in the accessibility tab now.
+- Split the "Log messages" setting between one for PMs, and one for channel messages. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/9ba9e46468f5d987a123b9fa35e86a0e061e4ddb)
+  - If you have previously disabled the log messages setting, you'll _also_ need to disable this new one. It's enabled by default.
+- When you copy over settings from one character to another, you can now individually select whether to copy over ads, settings, channel groups/ pins, favourite eicons, hidden users, and status history through checkboxes. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/f47fd38ca857370c99d81e861ae01d0e742c4028)
 
 ### Changed
 
 - New app icons: Featuring a new version of the Windows/ Linux icon, the MacOS one, and the .dmg archive. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/359493d8ee924ce929b5b911bf1d45573bebd895)
+- Changed matcher-related colours to a theme-based set of blue, green, yellow/ orange, and red. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/d2d896b7d407a2e4ecbc66a5f41769b990dd9cb2)
+  - This makes the colours both more consistent with our themes, while also making it more consistent with the actual F-List website (which uses those same colours for the kink columns, and comparer).
+  - We also felt the old colours were too "authorative", while we personally think the matcher should be more of a suggestion, rather than directly telling you what's a good match or not. We hope that the more subtle colours will help get this across.
 - MacOS versions of Horizon now use unstyled, floating scrollbars instead of static, custom ones. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/3493ef0ecc9db29d41e37ef58768b912aa318b7c)
+- The changelog window (when updating, or when manually checking the version number) now also shows info about older versions of Horizon. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/9cd63b554117da453ba613b1bb4f3c14a4b88aad)
+  - If you've skipped a certain amount of updates, the window will show exactly which ones you've missed. If you just open the window by clicking the version number in the app menu, it will show all versions.
+- For clarity's sake, data backups from the "Manage data" menu are now specifically refered to as "Backups". The word "export" is only used for exporting logs to .html or .txt, for reading purposes. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/dfdf092e4fb0b6e7fd3ec4740644614bebd432ef)
+- The server status button in the sign-in now directs you to our own custom status page, instead of F-List's. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/eac4b0a9866605293c5c7239406ca81ed237d4b9)
+- Moved all profile viewer-related settings (auto expand kinks, and auto compare kinks) to App > App Behaviour. Since that's where the other profile viewer settings also are. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/620d57e6e393a921dbf963c148cff58bee162708)
+- Made a whole bunch of components and menus more consistent with our Bootstrap themes. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/2c69bd14372feb055fb792c44ce3701c268cda66)
+
+### Fixed
+
+- Switching back and forth between the console tab and a channel now keeps the members list as the active user list tab again. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/8031f4c015b4e27f9bdd2245658236ba87dbc0a5)
+- Fixed issues where having specific combinations for logging messages disabled per-character (but enabled for a conversation) would not save your own messages. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/dd2478288372f026df7db4139057d994c3d40ad3)
 
 ### Development
 
 - Added a new member to `core` for platform-related functionality, to help decouple some Electron-specific code from the chat module. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/8090bccd8f4fd0f91ccdb900d990cd73ae829505)
 - Spellcheck language settings are now decoupled from Electron, and are automatically hidden from the UI if the platform does not expose any available languages.. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/16834353e94bad55405850bb11669ce1dfc4d004)
 - Tab components now support a vertical mode, and allow you to prefix a title with icons. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/d2a309af74c90e07881479e2eda33327c2a59f89)
+- Added a Scrollspy component. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/4ae63cfb745edb2fba40715e090a840639767088)
+- Fixed more issues where Webpack's watch command could fail due to watching files and folders in git-ignored directories (like `node_modules`) on macOS. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/d9834b71f40675fa1448b508fee8c02fa730f2b6)
 
 ### Merged Pull Requests
 
@@ -29,6 +159,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - https://github.com/Fchat-Horizon/Horizon/pull/956 by @FatCatClient
 - https://github.com/Fchat-Horizon/Horizon/pull/964 by @FatCatClient
 - https://github.com/Fchat-Horizon/Horizon/pull/1001 by @FatCatClient
+- https://github.com/Fchat-Horizon/Horizon/pull/1021 by @FatCatClient
+- https://github.com/Fchat-Horizon/Horizon/pull/1021 by @FatCatClient
+- https://github.com/Fchat-Horizon/Horizon/pull/1027 by @freenutsxd
+- https://github.com/Fchat-Horizon/Horizon/pull/1031 by @freenutsxd
 
 ## [2.4.5] - 2026-10-28
 
@@ -1808,7 +1942,14 @@ Non PR'd changes by @CodingWithAnxiety and @FatCatClient
 - IOS build removed [[Commit](https://github.com/Fchat-Horizon/Horizon/commit/41261d1ba7043eb7dfd5a1a6331dc604ff338814)]
 - Webchat removed [[Commit](https://github.com/Fchat-Horizon/Horizon/commit/b894a180b9be31f68d1458aaa3c59f9c4470da89)]
 
-[Unreleased]: https://github.com/Fchat-Horizon/Horizon/compare/v2.4.5...development
+[Unreleased]: https://github.com/Fchat-Horizon/Horizon/compare/v2.5.3...development
+[2.5.3]: https://github.com/Fchat-Horizon/Horizon/compare/v2.5.2...v2.5.3
+[2.5.2]: https://github.com/Fchat-Horizon/Horizon/compare/v2.5.1...v2.5.2
+[2.5.1]: https://github.com/Fchat-Horizon/Horizon/compare/v2.5.0...v2.5.1
+[2.5.0]: https://github.com/Fchat-Horizon/Horizon/compare/v2.5.0-beta.2...v2.5.0
+[2.5.0-beta.2]: https://github.com/Fchat-Horizon/Horizon/compare/v2.5.0-beta.1...v2.5.0-beta.2
+[2.5.0-beta.1]: https://github.com/Fchat-Horizon/Horizon/compare/v2.5.0-beta.0...v2.5.0-beta.1
+[2.5.0-beta.0]: https://github.com/Fchat-Horizon/Horizon/compare/v2.4.5...v2.5.0-beta.0
 [2.4.5]: https://github.com/Fchat-Horizon/Horizon/compare/v2.4.4...v2.4.5
 [2.4.4]: https://github.com/Fchat-Horizon/Horizon/compare/v2.4.3...v2.4.4
 [2.4.3]: https://github.com/Fchat-Horizon/Horizon/compare/v2.4.2...v2.4.3

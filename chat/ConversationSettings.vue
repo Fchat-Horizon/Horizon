@@ -70,6 +70,7 @@
         :id="'highlightWords' + conversation.key"
         class="form-control"
         v-model="highlightWords"
+        autocorrect="off"
       />
     </div>
     <div v-if="isChannel" class="mb-3 p-2">
@@ -80,6 +81,7 @@
         :id="'highlightUsers' + conversation.key"
         class="form-control"
         v-model="horizonHighlightUsers"
+        autocorrect="off"
       />
     </div>
 
@@ -136,8 +138,8 @@
 
 <script lang="ts">
   import CustomDialog from '../components/custom_dialog';
-  import SettingsRadio from '../components/SettingsRadio.vue';
-  import SettingsCheckbox from '../components/SettingsCheckbox.vue';
+  import SettingsRadio from '../components/settings/SettingsRadio.vue';
+  import SettingsCheckbox from '../components/settings/SettingsCheckbox.vue';
   import Modal from '../components/Modal.vue';
   import { Conversation } from './interfaces';
   import l from './localize';

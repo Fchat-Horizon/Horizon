@@ -322,8 +322,15 @@ $bookmark-color: #66cc33 !default;
   overflow-x: hidden;
   overflow-y: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
 
   font-weight: 600;
+}
+.sidebarUserInfo-statusLine {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 #sidebarUserInfo {
   padding-bottom: 7px;
@@ -616,6 +623,47 @@ $bookmark-color: #66cc33 !default;
 
 .fas.active {
   color: theme-color('success');
+}
+
+.pin-toggle,
+.btn.pin-toggle,
+.conversation-nav .leave,
+.conversation-nav .ads {
+  color: inherit;
+  opacity: 0.5;
+  cursor: pointer;
+  transition:
+    color 0.12s,
+    opacity 0.12s;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: var(--bs-link-hover-color);
+    opacity: 1;
+  }
+
+  &:active {
+    color: var(--bs-link-color);
+  }
+
+  &.pinned,
+  &.ads.active {
+    color: var(--bs-success);
+    opacity: 1;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--bs-success-text-emphasis);
+    }
+
+    &:active {
+      color: var(--bs-success);
+    }
+  }
 }
 
 $genders: (

@@ -2,7 +2,7 @@
   <span v-show="!hasFinishedHiding">
     <div
       class="modal"
-      @mousedown.self="cancel"
+      @mousedown.self="backdropCancel"
       style="display: flex; justify-content: center"
     >
       <div
@@ -166,6 +166,12 @@
         dialogStack.pop();
         if (dialogStack.length === 0) isShowing = false;
       },
+      backdropCancel(e: Event): void {
+        // Modals opened with show(true) can't be dismissed, so a stray click on the backdrop
+        // shouldn't trigger their cancel action either.
+        if (this.keepOpen) return;
+        this.cancel(e);
+      },
       hideWithCheck(): void {
         if (this.keepOpen) return;
         this.hide();
@@ -199,11 +205,11 @@
     animation: slide-in reverse 0.15s;
   }
 
-  .profile-viewer .slide-leave-active {
+  .profile-viewer > .slide-leave-active {
     animation: spread-out 0.2s;
   }
 
-  .profile-viewer .slide-enter-active {
+  .profile-viewer > .slide-enter-active {
     animation: spread-out reverse 0.2s;
   }
   @keyframes slide-in {
@@ -242,7 +248,9 @@
 
   @media (prefers-reduced-motion: reduce) {
     .slide-enter-active,
-    .slide-leave-active {
+    .slide-leave-active,
+    .profile-viewer > .slide-enter-active,
+    .profile-viewer > .slide-leave-active {
       animation: none;
     }
     .dimmer-enter-active,

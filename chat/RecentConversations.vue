@@ -14,11 +14,17 @@
       ]"
     ></tabs>
     <div>
+      <button
+        class="btn btn-outline-secondary position-absolute top-0 end-0 me-3 mt-2"
+        @click="clearRecents(selectedTab === '1')"
+      >
+        <i class="fa-solid fa-trash"></i>
+      </button>
       <div v-show="selectedTab === '0'" class="recent-conversations">
         <template v-for="recent in recentPrivate">
           <user-view
             v-if="recent.character"
-            :key="recent.character"
+            :key="`recent-${recent.character}`"
             :character="getCharacter(recent.character)"
             :isMarkerShown="shouldShowMarker"
           ></user-view>
@@ -27,7 +33,7 @@
       <div v-show="selectedTab === '1'" class="recent-conversations">
         <channel-view
           v-for="recent in recentChannels"
-          :key="recent.channel"
+          :key="`recent-${recent.channel}`"
           :id="recent.channel"
           :text="recent.name"
         ></channel-view>
@@ -67,7 +73,10 @@
         return core.conversations.recentChannels;
       },
       shouldShowMarker(): boolean {
-        return core.state.settings.horizonShowGenderMarker;
+        return (
+          core.state.settings.horizonShowGenderMarker ||
+          core.state.generalSettings?.horizonColorblindMode === 'achromatopsia'
+        );
       }
     },
     methods: {
@@ -76,6 +85,13 @@
       },
       setTab(key: string) {
         this.selectedTab = key;
+      },
+      clearRecents(clearChannels: boolean) {
+        if (!clearChannels) {
+          core.conversations.clearRecent();
+          return;
+        }
+        core.conversations.clearRecentChannels();
       }
     }
   });

@@ -1,3 +1,5 @@
+@use 'sass:color';
+
 @import '~bootstrap/scss/functions';
 @import '~bootstrap/scss/variables';
 @import '~bootstrap/scss/variables-dark';
@@ -20,6 +22,7 @@
 @import '~bootstrap/scss/progress';
 @import '~bootstrap/scss/list-group';
 @import '~bootstrap/scss/close';
+@import '~bootstrap/scss/toasts';
 @import '~bootstrap/scss/modal';
 @import '~bootstrap/scss/popover';
 @import '~bootstrap/scss/badge';
@@ -28,6 +31,68 @@
 @import '~bootstrap/scss/utilities';
 @import '~bootstrap/scss/utilities/api';
 @import '~bootstrap/scss/helpers/color-bg';
+@import '~bootstrap/scss/helpers/colored-links';
+@import '~bootstrap/scss/helpers/text-truncation';
+
+$scorePerfectMatchBg: $teal-400 !default;
+//poor contrast. I don't give a fuck.
+$scorePerfectMatchFg: #d2f4ea !default;
+$scoreMatchBg: var(--bs-info-border-subtle) !default;
+$scoreMatchFg: var(--bs-info-text-emphasis) !default;
+$scoreWeakMatchBg: var(--bs-success-border-subtle) !default;
+$scoreWeakMatchFg: var(--bs-success-text-emphasis) !default;
+$scoreWeakMismatchBg: var(--bs-warning-border-subtle) !default;
+$scoreWeakMismatchFg: var(--bs-warning-text-emphasis) !default;
+$scoreMismatchBg: var(--bs-danger-border-subtle) !default;
+$scoreMismatchFg: var(--bs-danger-text-emphasis) !default;
+$scoreTitleColor: var(--bs-body-color) !default;
+$scoreMinimizeButtonFg: rgba(255, 255, 255, 0.7) !default;
+$scoreMinimizeButtonBg: rgba(0, 0, 0, 0.2) !default;
+$scoreReportBg: rgba(0, 0, 0, 0.2) !default;
+
+$scoreFadedPerfectMatchBg: color-mix(
+  in srgb,
+  #{$scorePerfectMatchBg} 40%,
+  transparent
+);
+$scoreFadedPerfectMatchFg: color-mix(
+  in srgb,
+  #{$scorePerfectMatchFg} 40%,
+  transparent
+);
+$scoreFadedMatchBg: color-mix(in srgb, #{$scoreMatchBg} 40%, transparent);
+$scoreFadedMatchFg: color-mix(in srgb, #{$scoreMatchFg} 40%, transparent);
+$scoreFadedWeakMatchBg: color-mix(
+  in srgb,
+  #{$scoreWeakMatchBg} 40%,
+  transparent
+);
+$scoreFadedWeakMatchFg: color-mix(
+  in srgb,
+  #{$scoreWeakMatchFg} 40%,
+  transparent
+);
+$scoreFadedWeakMismatchBg: color-mix(
+  in srgb,
+  #{$scoreWeakMismatchBg} 40%,
+  transparent
+);
+$scoreFadedWeakMismatchFg: color-mix(
+  in srgb,
+  #{$scoreWeakMismatchFg} 40%,
+  transparent
+);
+$scoreFadedMismatchBg: color-mix(in srgb, #{$scoreMismatchBg} 40%, transparent);
+$scoreFadedMismatchFg: color-mix(in srgb, #{$scoreMismatchFg} 40%, transparent);
+
+$scoreStandoutMatchBorderColor: #048a04 !default;
+$scoreStandoutMatchBgColor: rgba(0, 110, 0, 0.47) !default;
+$scoreStandoutWeakMatchBorderColor: #014a01 !default;
+$scoreStandoutWeakMatchBgColor: rgba(0, 79, 0, 0.4) !default;
+$scoreStandoutNeutralBorderColor: #555 !default;
+$scoreStandoutWeakMismatchBorderColor: rgb(138, 123, 0) !default;
+$scoreStandoutWeakMismatchBgColor: rgba(208, 188, 0, 0) !default;
+$scoreStandoutMismatchBorderColor: #841a1a !default;
 
 @import '../core';
 @import '../chat';
@@ -103,7 +168,7 @@ $selection-color: color-contrast($primary);
 
 .nav-pills .nav-link.active,
 .nav-pills .show > .nav-link,
-.quick-jump-result.selected {
+.quick-jump-result.active {
   color: color-contrast($primary);
 }
 
@@ -140,7 +205,7 @@ $selection-color: color-contrast($primary);
   --bs-border-color-translucent: var(--bs-border-color);
 }
 
-div#page:not(.platform-darwin) * {
+:is(.platform-win32, .platform-linux) * {
   &::-webkit-scrollbar-track {
     --horizon-scrollbar-track-box-shadow: inset 0 0 8px var(--bs-border-color);
     --horizon-scrollbar-track-border-radius: 10px;
@@ -187,7 +252,7 @@ div#page:not(.platform-darwin) * {
   }
 }
 
-div#page:not(.platform-darwin) .hidden-scrollbar {
+:is(.platform-win32, .platform-linux) .hidden-scrollbar {
   --horizon-scrollbar-hidden-width: 8px;
   overflow-y: scroll;
   &::-webkit-scrollbar-thumb {

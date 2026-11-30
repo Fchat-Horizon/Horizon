@@ -48,7 +48,7 @@
             <span class="fa fa-coffee"></span>
           </a>
           <a
-            href="https://chat.f-list.net/stats/"
+            href="https://status.horizn.moe/"
             target="_blank"
             rel="noopener"
             class="btn btn-link"
@@ -82,6 +82,7 @@
               :placeholder="l('login.filterCharacters')"
               v-on:keyup.enter="connect"
               v-model="filterText"
+              autocorrect="off"
               autofocus
             />
           </div>
@@ -103,36 +104,40 @@
             :title="character.name"
             :disabled="connecting"
           >
-            <!-- Pin toggle (stop click propagation so clicking pin doesn't select)
+            <div class="tile-body">
+              <!-- Pin toggle (stop click propagation so clicking pin doesn't select)
                  pinned characters appear before non-pinned in ordering
                  hide the pin for the default character (star is sufficient) -->
-            <span
-              v-if="character.id !== defaultCharacter"
-              class="char-icon pin-icon"
-              :class="{ pinned: isPinned(character.id) }"
-              @click.stop="togglePin(character)"
-              :title="isPinned(character.id) ? l('chat.unpin') : l('chat.pin')"
-            >
-              <i class="fas fa-thumbtack"></i>
-            </span>
+              <span
+                v-if="character.id !== defaultCharacter"
+                class="char-icon pin-icon pin-toggle"
+                :class="{ pinned: isPinned(character.id) }"
+                @click.stop="togglePin(character)"
+                :title="
+                  isPinned(character.id) ? l('chat.unpin') : l('chat.pin')
+                "
+              >
+                <i class="fas fa-thumbtack"></i>
+              </span>
 
-            <span
-              v-if="character.id === defaultCharacter"
-              class="char-icon default-star"
-              :title="l('chat.defaultCharacter')"
-            >
-              <i class="fas fa-star"></i>
-            </span>
+              <span
+                v-if="character.id === defaultCharacter"
+                class="char-icon default-star"
+                :title="l('chat.defaultCharacter')"
+              >
+                <i class="fas fa-star"></i>
+              </span>
 
-            <div class="avatar-wrap">
-              <img
-                :src="characterImage(character.name)"
-                :alt="l('common.avatar')"
-                class="avatar"
-              />
-              <div class="avatar-bg"></div>
+              <div class="avatar-wrap">
+                <img
+                  :src="characterImage(character.name)"
+                  :alt="l('common.avatar')"
+                  class="avatar"
+                />
+                <div class="avatar-bg"></div>
+              </div>
+              <div class="char-name">{{ character.name }}</div>
             </div>
-            <div class="char-name">{{ character.name }}</div>
           </button>
         </div>
         <div
@@ -184,7 +189,6 @@
       "
       ref="settingsMigration"
       @submit="migrateSettings(true)"
-      :keepOpen="true"
       :showCancel="true"
       :cancelText="l('settings.migration.startFresh')"
       :iconClass="'fas fa-exclamation-triangle'"
@@ -506,6 +510,15 @@
             });
         }
       );
+      core.watch(
+        () => core.state.needsSettingsMigration,
+        needed => {
+          const modal = this.$refs['settingsMigration'] as InstanceType<
+            typeof Modal
+          >;
+          if (!needed && modal.isShown) modal.hide();
+        }
+      );
       core.connection.onError(e => {
         log.debug('connection.error', {
           error: errorToString(e),
@@ -536,7 +549,6 @@
 
       async migrateSettings(useCurrentAsGlobal: boolean): Promise<void> {
         await core.migrateToGlobalSettings(useCurrentAsGlobal);
-        (this.$refs['settingsMigration'] as InstanceType<typeof Modal>).hide();
       },
       handleCharacterDoubleClick(character: SimpleCharacter): void {
         this.selectCharacter(character);
@@ -641,33 +653,43 @@
       width: 96px;
       min-width: 96px;
       height: 110px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      background: rgba(var(--bs-black-rgb), 0.02);
+      display: block;
+      background: transparent;
       border: none;
-      border-radius: 8px;
-      padding: 8px;
+      padding: 0;
       cursor: pointer;
-      transition:
-        box-shadow 0.08s,
-        transform 0.08s;
-      @media (prefers-reduced-motion: reduce) {
-        transition: none;
+      color: inherit;
+
+      .tile-body {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background: rgba(var(--bs-black-rgb), 0.02);
+        border-radius: var(--bs-border-radius-lg);
+        padding: 8px;
+        transition:
+          box-shadow 0.08s,
+          transform 0.08s;
+        @media (prefers-reduced-motion: reduce) {
+          transition: none;
+        }
+        text-align: center;
+        position: relative;
       }
-      text-align: center;
-      position: relative;
 
       &:not(:disabled):hover {
-        border: none;
-        transform: translateY(-4px);
-        &:not(.selected) {
+        .tile-body {
+          transform: translateY(-4px);
+        }
+
+        &:not(.selected) .tile-body {
           box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
         }
 
         .char-icon.pin-icon {
-          opacity: 1;
-          pointer-events: auto;
+          visibility: visible;
         }
       }
       &:disabled {
@@ -675,7 +697,7 @@
         cursor: initial;
       }
 
-      &.selected {
+      &.selected .tile-body {
         outline: 2px solid var(--bs-primary);
         box-shadow:
           0 8px 22px rgba(var(--bs-primary-rgb), 0.25),
@@ -712,46 +734,11 @@
           padding: 0;
           background: transparent;
           border: none;
-          opacity: 0;
-          pointer-events: none;
-          color: transparent;
-          -webkit-text-stroke: 1px var(--input-color);
-          -webkit-text-fill-color: transparent;
-          transition:
-            color 0.12s,
-            -webkit-text-stroke 0.12s,
-            opacity 0.12s,
-            transform 0.12s;
-          @media (prefers-reduced-motion: reduce) {
-            transition: none;
-          }
+          visibility: hidden;
           font-size: 14px;
-          transform: scale(1);
 
           &.pinned {
-            opacity: 1;
-            pointer-events: auto;
-            color: var(--bs-success);
-            -webkit-text-stroke: 0;
-            -webkit-text-fill-color: var(--bs-success);
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-
-            &:hover {
-              color: color-mix(in srgb, var(--bs-success) 85%, black 15%);
-              -webkit-text-fill-color: color-mix(
-                in srgb,
-                var(--bs-success) 85%,
-                black 15%
-              );
-              transform: scale(1.08);
-            }
-          }
-
-          &:not(.pinned):hover {
-            color: var(--bs-primary);
-            -webkit-text-stroke: 0;
-            -webkit-text-fill-color: var(--bs-primary);
-            transform: scale(1.12);
+            visibility: visible;
           }
         }
       }
@@ -772,7 +759,7 @@
       bottom: 0;
       height: 100%;
       width: 100%;
-      border-radius: 8px;
+      border-radius: var(--bs-border-radius-lg);
       background: rgba(0, 0, 0, 0.08);
     }
 
