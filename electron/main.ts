@@ -499,9 +499,10 @@ function maybeShowUpdatePrompt(
 async function checkForGitRelease(
   semVer: string,
   releaseUrl: string,
-  updateMode: 'auto' | 'manual'
+  updateMode: 'auto' | 'manual',
+  manual: boolean = false
 ): Promise<boolean> {
-  if (!settings.updateCheck) {
+  if (!settings.updateCheck && !manual) {
     return false;
   }
   try {
@@ -546,8 +547,10 @@ async function checkForGitRelease(
   return false;
 }
 
-async function runAutoUpdateCheck(): Promise<UpdateCheckResult | null> {
-  if (!settings.updateCheck) return null;
+async function runAutoUpdateCheck(
+  manual: boolean = false
+): Promise<UpdateCheckResult | null> {
+  if (!settings.updateCheck && !manual) return null;
   try {
     autoUpdater.allowPrerelease = settings.beta;
     return await autoUpdater.checkForUpdates();
@@ -1426,7 +1429,7 @@ async function onReady(): Promise<void> {
             label: l('action.checkForUpdates'),
             click: (_m: electron.MenuItem, w: electron.BrowserWindow) => {
               if (supportsAutoUpdates()) {
-                runAutoUpdateCheck().then(result => {
+                runAutoUpdateCheck(true).then(result => {
                   if (result && result.isUpdateAvailable) {
                     log.info('autoUpdater.manualCheck.success', result);
                   } else {
@@ -1442,7 +1445,8 @@ async function onReady(): Promise<void> {
                 void checkForGitRelease(
                   `v${app.getVersion()}`,
                   releasesUrl,
-                  'manual'
+                  'manual',
+                  true
                 ).then(result => {
                   if (result) {
                     log.info('gitRelease.manualCheck.success', result);
@@ -1457,7 +1461,7 @@ async function onReady(): Promise<void> {
                 });
               }
             },
-            disabled: process.env.NODE_ENV !== 'production',
+            enabled: isProductionMode(),
             id: 'checkForUpdates'
           },
           { type: 'separator' },
