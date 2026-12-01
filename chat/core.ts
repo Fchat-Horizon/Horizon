@@ -35,6 +35,7 @@ import { PlatformServices } from './platform';
 import { SiteSession } from '../site/site-session';
 import _ from 'lodash';
 import { preloadTeamData } from './profile_api';
+import { migrateLegacySmartFilters } from '../learn/filter/types';
 
 /**
  * Helper function that converts old (pre horizon 2.5/ vanilla) character settings to a partial settings object.
@@ -258,6 +259,7 @@ const data = {
     );
 
     const needsMigration = globalRaw === undefined;
+    migrateLegacySmartFilters(globalRaw?.risingFilter);
     const globalSettings = _.mergeWith(
       new SettingsImpl(),
       globalRaw,
@@ -283,6 +285,7 @@ const data = {
     const characterRaw = await core.settingsStore.get('settings');
     let characterSettings: PartialSettings = {};
     if (characterRaw !== undefined) {
+      migrateLegacySmartFilters(characterRaw.risingFilter);
       characterSettings = characterRaw as PartialSettings;
       if (!needsMigration) {
         characterSettings = convertToPartialSettings(

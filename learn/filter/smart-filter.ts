@@ -134,12 +134,10 @@ export class SmartFilter {
       return false;
     }
 
-    const gender = Matcher.getTagValueList(TagId.Gender, c);
+    // an unset gender counts as "None", because f-chat makes no distinction either when sending a char's gender
+    const gender = Matcher.getTagValueList(TagId.Gender, c) ?? Gender.None;
 
-    return (
-      gender !== null &&
-      _.findIndex(this.opts.genders || [], g => g === gender) >= 0
-    );
+    return this.opts.genders.includes(gender);
   }
 
   testBodyTypes(c: Character): boolean {
@@ -288,20 +286,39 @@ export const smartFilters: SmartFilterCollection = {
     ]
   }),
 
-  intersex: new SmartFilter({
-    name: 'intersex',
-    genders: [
-      Gender.Transgender,
-      Gender.Herm,
-      Gender.MaleHerm,
-      Gender.Cuntboy,
-      Gender.Shemale
-    ]
-  }),
-
   male: new SmartFilter({
     name: 'male',
     genders: [Gender.Male]
+  }),
+
+  maleHerm: new SmartFilter({
+    name: 'maleHerm',
+    genders: [Gender.MaleHerm]
+  }),
+
+  herm: new SmartFilter({
+    name: 'herm',
+    genders: [Gender.Herm]
+  }),
+
+  cuntboy: new SmartFilter({
+    name: 'cuntboy',
+    genders: [Gender.Cuntboy]
+  }),
+
+  shemale: new SmartFilter({
+    name: 'shemale',
+    genders: [Gender.Shemale]
+  }),
+
+  transgender: new SmartFilter({
+    name: 'transgender',
+    genders: [Gender.Transgender]
+  }),
+
+  noGender: new SmartFilter({
+    name: 'noGender',
+    genders: [Gender.None]
   }),
 
   microMacro: new SmartFilter({
