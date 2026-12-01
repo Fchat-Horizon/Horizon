@@ -200,6 +200,120 @@ $selection-color: color-contrast($primary);
   }
 }
 
+$legacyScorePerfectMatchBg: rgb(0, 173, 173) !default;
+$legacyScorePerfectMatchFg: rgb(29, 154, 154) !default;
+$legacyScoreMatchBg: rgb(0, 142, 0) !default;
+$legacyScoreWeakMatchBg: rgb(0, 80, 0) !default;
+$legacyScoreWeakMatchFg: rgb(0, 64, 0) !default;
+$legacyScoreWeakMismatchBg: rgb(152, 134, 0) !default;
+$legacyScoreWeakMismatchFg: rgb(142, 126, 0) !default;
+$legacyScoreMismatchBg: rgb(171, 0, 0) !default;
+$legacyScoreMismatchFg: rgb(128, 0, 0) !default;
+
+@function high-contrast-great-bg() {
+  @if color.alpha($legacyScoreMatchBg) < 1 {
+    @return rgba(0, 140, 230, color.alpha($legacyScoreMatchBg));
+  }
+  @return rgb(90, 170, 230);
+}
+
+$highContrastGreatBg: high-contrast-great-bg();
+
+@function high-contrast-no-bg() {
+  @if color.alpha($legacyScoreMismatchBg) < 1 {
+    @return $legacyScoreMismatchBg;
+  }
+  @return #b10502;
+}
+
+$highContrastNoBg: high-contrast-no-bg();
+
+.horizonHighContrastMatcher {
+  --scorePerfectMatchBg: #{$legacyScorePerfectMatchBg};
+  --scorePerfectMatchFg: #{color-contrast(
+      opaque($body-bg, $legacyScorePerfectMatchBg),
+      #000,
+      #fff
+    )};
+  --scorePerfectMatchBorder: #{$legacyScorePerfectMatchFg};
+  --scoreMatchBg: #{$highContrastGreatBg};
+  --scoreMatchFg: #{color-contrast(
+      opaque($body-bg, $highContrastGreatBg),
+      #000,
+      #fff
+    )};
+  --scoreMatchBorder: #{shade-color(
+      opaque($body-bg, $highContrastGreatBg),
+      20%
+    )};
+  --scoreWeakMatchBg: #{$legacyScoreWeakMatchBg};
+  --scoreWeakMatchFg: #{color-contrast(
+      opaque($body-bg, $legacyScoreWeakMatchBg),
+      #000,
+      #fff
+    )};
+  --scoreWeakMatchBorder: #{$legacyScoreWeakMatchFg};
+  --scoreWeakMismatchBg: #{$legacyScoreWeakMismatchBg};
+  --scoreWeakMismatchFg: #{color-contrast(
+      opaque($body-bg, $legacyScoreWeakMismatchBg),
+      #000,
+      #fff
+    )};
+  --scoreWeakMismatchBorder: #{$legacyScoreWeakMismatchFg};
+  --scoreMismatchBg: #{$highContrastNoBg};
+  --scoreMismatchFg: #{color-contrast(
+      opaque($body-bg, $highContrastNoBg),
+      #000,
+      #fff
+    )};
+  --scoreMismatchBorder: #{if(
+      color.alpha($legacyScoreMismatchBg) < 1,
+      $legacyScoreMismatchFg,
+      shade-color($highContrastNoBg, 20%)
+    )};
+
+  --scoreMatchBgFaint: #{color-mix(
+      in srgb,
+      $highContrastGreatBg 25%,
+      transparent
+    )};
+  --scoreWeakMatchBgFaint: #{color-mix(
+      in srgb,
+      $legacyScoreWeakMatchBg 25%,
+      transparent
+    )};
+  --scoreWeakMismatchBgFaint: #{color-mix(
+      in srgb,
+      $legacyScoreWeakMismatchBg 25%,
+      transparent
+    )};
+  --scoreMismatchBgFaint: #{color-mix(
+      in srgb,
+      $highContrastNoBg 25%,
+      transparent
+    )};
+  --scoreFadedMatchBg: #{color-mix(
+      in srgb,
+      $highContrastGreatBg 40%,
+      transparent
+    )};
+  --scoreFadedWeakMatchBg: #{color-mix(
+      in srgb,
+      $legacyScoreWeakMatchBg 40%,
+      transparent
+    )};
+  --scoreFadedWeakMismatchBg: #{color-mix(
+      in srgb,
+      $legacyScoreWeakMismatchBg 40%,
+      transparent
+    )};
+  --scoreFadedMismatchBg: #{color-mix(
+      in srgb,
+      $highContrastNoBg 40%,
+      transparent
+    )};
+}
+
 .horizonHighContrast {
   --bs-border-color: var(--bs-body-color);
   --bs-border-color-translucent: var(--bs-border-color);

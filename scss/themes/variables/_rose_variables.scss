@@ -111,3 +111,13 @@ $linkForcedColor: $rose-green;
 $tabSecondaryFgColor: rgba(255, 255, 255, 0.5);
 
 @import 'invert';
+
+$legacyScorePerfectMatchBg: color.scale($rose-cyan, $lightness: -60%);
+$legacyScorePerfectMatchFg: color.scale($rose-cyan, $lightness: -20%);
+$legacyScoreMatchBg: color.scale($rose-green, $lightness: -60%);
+$legacyScoreWeakMatchBg: color.scale($rose-green, $lightness: -70%);
+$legacyScoreWeakMatchFg: color.scale($rose-green, $lightness: -40%);
+$legacyScoreWeakMismatchBg: color.scale(#fce0a5, $lightness: -60%);
+$legacyScoreWeakMismatchFg: #2a0d18;
+$legacyScoreMismatchBg: #a8153c;
+$legacyScoreMismatchFg: #a8153c;

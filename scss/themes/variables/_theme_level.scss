@@ -9,3 +9,13 @@
 
   @return color.mix($color-base, $color, $level * $theme-color-interval);
 }
+
+$legacyScorePerfectMatchBg: rgb(0, 173, 173);
+$legacyScorePerfectMatchFg: rgb(29, 154, 154);
+$legacyScoreMatchBg: rgba(0, 180, 0, 0.65);
+$legacyScoreWeakMatchBg: rgba(0, 180, 0, 0.22);
+$legacyScoreWeakMatchFg: rgba(0, 133, 0, 0.2);
+$legacyScoreWeakMismatchBg: rgba(227, 189, 0, 0.5);
+$legacyScoreWeakMismatchFg: rgba(192, 160, 0, 0.5);
+$legacyScoreMismatchBg: rgba(192, 0, 0, 0.35);
+$legacyScoreMismatchFg: rgba(148, 0, 0, 0.3);
