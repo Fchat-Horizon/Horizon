@@ -7,11 +7,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [2.5.3] - 2026-11-28
-
 > [!NOTE]  
 > We are planning on reworking the character matcher feature(s) considerably in the nearby future. If you have the time to, please fill in [this survey](https://forms.gle/YF4osawLApJXkmCF9) so we can take your opinions into consideration.
 > Thank you for your time.
+
+### Changed
+
+- Split the 'intersex' smart filter into individual gender options. If you had it enabled, it'll be automatically converted to the new format. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/04fd2d7bb5e33f0b34797c2a4811a1fd21bd52ce)
+  - We originally said we weren't going to bother try and change things anymore for the old F-Chat Rising smart filer system, and instead would rather put that effort into a full-on rework with better performance and options, but this was an easy enough change and requested by some people.
+
+### Fixed
+
+- Fixed auto ads being queued for sending (ie, to prevent them from being sent the exact second you send a message) not being removed from the queue if you end a campaign. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/f3cdcbabd0aa06cc4383bb6e2b88856622654fed)
+- Fixed the quick switcher dying if any of the search result names match a Javascript primitive. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/008e070a561966e4d181dd3d4fe47f1f8cf11dd1)
+- Changed a visual nitpick with the sidebar button colours not matching under some circumstances. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/6d489c743733db438d3fe47952977b8c84ed2ccf)
+
+### Merged Pull Requests
+
+- https://github.com/Fchat-Horizon/Horizon/pull/1010 by @CentralSmith
+
+Non PR'd changes by @FatCatClient
+
+## [2.5.3] - 2026-11-28
 
 ### Added
 
