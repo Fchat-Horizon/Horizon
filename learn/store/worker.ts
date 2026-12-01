@@ -7,7 +7,7 @@ import { PermanentIndexedStore, ProfileRecord } from './types';
 import { CharacterImage, SimpleCharacter } from '../../interfaces';
 
 import { WorkerClient } from './worker/client';
-import log from 'electron-log';
+import log from '../../helpers/log';
 
 export class WorkerStore implements PermanentIndexedStore {
   // @ts-ignore

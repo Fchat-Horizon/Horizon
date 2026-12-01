@@ -44,6 +44,7 @@ import {
   resolveLogDirectory,
   toStoredLogDirectory
 } from './portable';
+import { initLogLevel, setLogLevel } from './logging';
 import * as electron from 'electron';
 
 import log from 'electron-log'; //tslint:disable-line:match-default-export-name
@@ -381,8 +382,7 @@ function setGeneralSettings(value: GeneralSettings): void {
 
   shouldImportSettings = false;
 
-  log.transports.file.level = settings.risingSystemLogLevel;
-  log.transports.console.level = settings.risingSystemLogLevel;
+  setLogLevel(settings.risingSystemLogLevel);
 }
 
 function normalizeVersionToTag(version?: string): string | undefined {
@@ -1009,11 +1009,7 @@ async function onReady(): Promise<void> {
 
   let hasCompletedUpgrades = false;
 
-  const logLevel = process.env.NODE_ENV === 'production' ? 'info' : 'silly';
-
-  log.transports.file.level = settings.risingSystemLogLevel || logLevel;
-  log.transports.console.level = settings.risingSystemLogLevel || logLevel;
-  log.transports.file.maxSize = 5 * 1024 * 1024;
+  initLogLevel(settings.risingSystemLogLevel);
 
   log.info('Starting application.');
 

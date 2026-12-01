@@ -1,6 +1,6 @@
 import _ from 'lodash';
 import { ipcRenderer, IpcRendererEvent } from 'electron';
-import log from 'electron-log'; //tslint:disable-line:match-default-export-name
+import log from '../../helpers/log';
 import core from '../core';
 
 interface PendingAd {

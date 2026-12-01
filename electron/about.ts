@@ -1,3 +1,4 @@
+import { initLogLevel } from './logging';
 import * as qs from 'querystring';
 import log from 'electron-log'; //tslint:disable-line:match-default-export-name
 
@@ -14,11 +15,7 @@ const settings = <GeneralSettings>JSON.parse(params['settings'] || '{}');
 const appCommit = params['commit'] || process.env.APP_COMMIT || 'unknown';
 const appVersion = params['version'] || process.env.APP_VERSION || 'unknown';
 
-const logLevel = process.env.NODE_ENV === 'production' ? 'info' : 'silly';
-
-log.transports.file.level = settings.risingSystemLogLevel || logLevel;
-log.transports.console.level = settings.risingSystemLogLevel || logLevel;
-log.transports.file.maxSize = 5 * 1024 * 1024;
+initLogLevel(settings.risingSystemLogLevel);
 
 log.info('init.about.vue', Vue.version);
 
