@@ -520,7 +520,7 @@
         keydownListener: undefined as any as (e: KeyboardEvent) => void,
         focusListener: undefined as any as () => void,
         blurListener: undefined as any as () => void,
-        isMac: process.platform === 'darwin',
+        isMac: core.platform.getCurrentOS() === 'macos',
         channelConversations: core.conversations.channelConversations,
         privateConversations: core.conversations.privateConversations,
         privateCanGlow: !core.conversations.channelConversations?.length,

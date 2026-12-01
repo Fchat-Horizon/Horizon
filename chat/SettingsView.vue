@@ -617,7 +617,7 @@
                   <div
                     id="horizonShowNotificationBadgeNote"
                     class="form-text text-muted"
-                    v-if="platform !== 'win32' && platform !== 'darwin'"
+                    v-if="platform !== 'windows' && platform !== 'macos'"
                   >
                     {{
                       l('settings.notifications.badges.shouldShow.linuxNote')
@@ -652,7 +652,7 @@
                 ></settings-checkbox>
               </div>
             </div>
-            <div class="mb-3" v-if="platform !== 'darwin'">
+            <div class="mb-3" v-if="platform !== 'macos'">
               <div class="d-flex p-2 justify-content-between align-items-start">
                 <div class="w-50">
                   <label class="control-label" for="flashWindow">
@@ -661,7 +661,7 @@
                   <div
                     id="flashWindowNote"
                     class="form-text text-muted"
-                    v-if="platform !== 'win32'"
+                    v-if="platform !== 'windows'"
                   >
                     {{ l('settings.flashWindow.note') }}
                   </div>
@@ -842,7 +842,7 @@
               <div
                 id="logDirNoteOnedrive"
                 class="form-text text-muted"
-                v-if="platform === 'win32'"
+                v-if="platform === 'windows'"
               >
                 <span>{{ `${l('settings.logDir.note.onedrive')} ` }}</span>
               </div>
@@ -1130,7 +1130,7 @@
             <h5>
               {{ l('settings.browserOptionTitle') }}
             </h5>
-            <div class="warning" v-if="platform === 'darwin'">
+            <div class="warning" v-if="platform === 'macos'">
               <h5>{{ l('settings.dangerZone') }}</h5>
 
               <hr />
@@ -1171,11 +1171,9 @@
                   v-model="generalSettings.browserArgs"
                 />
               </div>
-              <small
-                class="form-text text-muted"
-                v-if="platform !== 'darwin'"
-                >{{ l('settings.browserOptionArgumentsHelp') }}</small
-              >
+              <small class="form-text text-muted" v-if="platform !== 'macos'">{{
+                l('settings.browserOptionArgumentsHelp')
+              }}</small>
               <small class="form-text text-muted" v-else>
                 <span>{{ l('settings.browserOptionArgumentsHelp.mac') }} </span>
 
@@ -1205,7 +1203,7 @@
               </small>
             </label>
 
-            <div class="mb-3" v-if="platform !== 'darwin'">
+            <div class="mb-3" v-if="platform !== 'macos'">
               <div class="d-flex p-2 justify-content-between align-items-start">
                 <div class="w-50">
                   <label class="control-label" for="alwaysOpenIncognito">
@@ -2549,7 +2547,7 @@
   import { GeneralSettings } from './general-settings';
   import l, { availableDisplayLanguages, setLanguage } from './localize';
   import { formatLanguage } from './languages';
-  import { SpellcheckLanguage } from './platform';
+  import { PlatformOS, SpellcheckLanguage } from './platform';
   import {
     SmartFilterSettings,
     SmartFilterSelection
@@ -2604,7 +2602,7 @@
         }
       );
 
-      this.platform = process.platform;
+      this.platform = core.platform.getCurrentOS();
     },
     data() {
       const defaultSettings = new DefaultSettings();
@@ -2627,7 +2625,7 @@
         settings: { ...defaultSettings } as DefaultSettings,
         risingFilter: {} as any as SmartFilterSettings,
         hiddenFilter: '',
-        platform: 'win32' || 'darwin' || 'linux',
+        platform: 'unknown' as PlatformOS | 'unknown',
         availableSoundThemes: [] as ReadonlyArray<string>,
         currentSoundThemeDetails: null as any | null,
         liveVolumeMap: {} as { [sound: string]: number },

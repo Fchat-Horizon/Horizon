@@ -4,6 +4,7 @@ import { GeneralSettings } from '../chat/general-settings';
 import {
   DirectoryPickerOptions,
   FilePickerOptions,
+  PlatformOS,
   PlatformServices,
   SpellcheckLanguage
 } from '../chat/platform';
@@ -52,5 +53,15 @@ export default class ElectronPlatformService implements PlatformServices {
     return languages
       .map(code => ({ code, name: formatLanguage(code) }))
       .sort((a, b) => a.name.localeCompare(b.name));
+  }
+  getCurrentOS(): PlatformOS {
+    switch (process.platform) {
+      case 'win32':
+        return 'windows';
+      case 'darwin':
+        return 'macos';
+      default:
+        return 'linux';
+    }
   }
 }
