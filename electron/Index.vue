@@ -979,6 +979,7 @@
             vanillaGenderColors: this.settings.horizonVanillaGenderColors,
             ['force-reduced-motion']: this.settings.reducedMotion || false,
             horizonHighContrast: this.settings.horizonHighContrast || false,
+            horizonHighContrastMatcher: this.isHighContrastMatcherActive(),
             bbcodeGlow: this.settings.horizonBbcodeGlow,
             disableWindowsHighContrast:
               this.settings.risingDisableWindowsHighContrast || false
@@ -993,6 +994,13 @@
               this.settings.risingDisableWindowsHighContrast || false
           };
         }
+      },
+      isHighContrastMatcherActive(): boolean {
+        if (this.isColorblindModeActive()) return false;
+        return (
+          !!this.settings.horizonHighContrast ||
+          !!this.settings.horizonHighContrastMatcher
+        );
       },
       isColorblindModeActive(): boolean {
         const mode = core.state.generalSettings?.horizonColorblindMode;
