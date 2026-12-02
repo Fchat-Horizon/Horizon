@@ -78,30 +78,6 @@ $blue-yellow-genders: if(
   )
 );
 
-$achromatic-genders: if(
-  $cvd-light-theme,
-  (
-    'shemale': #252525,
-    'herm': #4d4d4d,
-    'none': #737373,
-    'female': #737373,
-    'male': #a6a6a6,
-    'male-herm': #bdbdbd,
-    'transgender': #d9d9d9,
-    'cunt-boy': #f0f0f0
-  ),
-  (
-    'shemale': #f0f0f0,
-    'herm': #d9d9d9,
-    'none': #bdbdbd,
-    'female': #bdbdbd,
-    'male': #a6a6a6,
-    'male-herm': #737373,
-    'transgender': #4d4d4d,
-    'cunt-boy': #252525
-  )
-);
-
 @mixin gender-colors($genders) {
   @each $gender, $color in $genders {
     .gender-#{$gender},
@@ -195,6 +171,31 @@ $achromatic-highlight-accent: if($cvd-light-theme, #252525, #f0f0f0);
   .layout-modern
   .message.message-modern.message-highlight {
   border-left-color: $achromatic-highlight-accent;
+}
+
+&.colorblind-achromatopsia .character-kink {
+  > .kink-name::before {
+    font-family: 'Font Awesome 7 Free';
+    font-weight: 900;
+    font-style: normal;
+    margin-right: 0.25rem;
+  }
+
+  &.comparison-favorite > .kink-name::before {
+    content: '\f004'; // fa-heart
+  }
+
+  &.comparison-yes > .kink-name::before {
+    content: '\f164'; // fa-thumbs-up
+  }
+
+  &.comparison-maybe > .kink-name::before {
+    content: '\f059'; // fa-question-circle
+  }
+
+  &.comparison-no > .kink-name::before {
+    content: '\f7a9'; // fa-heart-broken
+  }
 }
 
 .last-read {

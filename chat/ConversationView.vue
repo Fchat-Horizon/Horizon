@@ -606,7 +606,10 @@
         return core.conversations.selectedConversation;
       },
       shouldShowMarker(): boolean {
-        return core.state.settings.horizonShowGenderMarker;
+        return (
+          core.state.settings.horizonShowGenderMarker ||
+          core.state.generalSettings?.horizonColorblindMode === 'achromatopsia'
+        );
       },
       messages(): ReadonlyArray<
         Conversation.Message | Conversation.SFCMessage
