@@ -11,6 +11,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 > We are planning on reworking the character matcher feature(s) considerably in the nearby future. If you have the time to, please fill in [this survey](https://forms.gle/YF4osawLApJXkmCF9) so we can take your opinions into consideration.
 > Thank you for your time.
 
+### Added
+
+- Added a 'High contrast matcher colors' setting under Accessibility, based on the pre-2.5 matcher colours, but with text contrast that meets accessibility guidelines. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/1f4e6b656b401f8b46ca16e7f13b21fbbc5fa966)
+  - This is already included if you have High-contrast mode or a color blind mode enabled, so the setting is locked on in those cases.
+  - The "Great"/ Fave colour is still a bright blue, instead of a bright green though. This is for consistency with the website.
+- Trying to restore a log export from the Logs window (HTML or text files) in the backup importer now tells you why that doesn't work and what to do instead, rather than just saying there's no data to restore. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/a5547f105aa827c768838888ec0023ec6fd25cda)
+
 ### Changed
 
 - Split the 'intersex' smart filter into individual gender options. If you had it enabled, it'll be automatically converted to the new format. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/04fd2d7bb5e33f0b34797c2a4811a1fd21bd52ce)
@@ -21,10 +28,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed auto ads being queued for sending (ie, to prevent them from being sent the exact second you send a message) not being removed from the queue if you end a campaign. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/f3cdcbabd0aa06cc4383bb6e2b88856622654fed)
 - Fixed the quick switcher dying if any of the search result names match a Javascript primitive. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/008e070a561966e4d181dd3d4fe47f1f8cf11dd1)
 - Changed a visual nitpick with the sidebar button colours not matching under some circumstances. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/6d489c743733db438d3fe47952977b8c84ed2ccf)
+- Fixed 'Check for updates' in the menu not doing anything if you had automatic update checks disabled. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/ac4b25da442580c1453372c08040e0fb9a7ca9f7)
 
 ### Merged Pull Requests
 
 - https://github.com/Fchat-Horizon/Horizon/pull/1010 by @CentralSmith
+- https://github.com/Fchat-Horizon/Horizon/pull/1099 by @freenutsxd
 
 Non PR'd changes by @FatCatClient
 
