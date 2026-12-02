@@ -96,7 +96,7 @@
           ></span>
           <span
             class="fas fa-thumbtack pin pin-toggle pinned"
-            @click="unpinConversation(conversation)"
+            @click.stop="unpinConversation(conversation)"
             :aria-label="l('chat.pin.remove')"
             role="button"
           >
