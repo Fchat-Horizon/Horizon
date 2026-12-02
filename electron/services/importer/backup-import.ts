@@ -233,6 +233,20 @@ function updateCharacterInfo(
 }
 
 /**
+ * Detects zips produced by the Logs viewer's export (`yyyy-MM-dd.html` or
+ * `yyyy-MM-dd.txt`, optionally inside a per-conversation folder). Both Horizon
+ * and vanilla F-Chat 3.0 can create these, but they're for reading only.
+ */
+function looksLikeLogViewerExport(entries: IZipEntry[]): boolean {
+  return entries.some(
+    e =>
+      e &&
+      !e.isDirectory &&
+      /(^|[\\/])\d{4}-\d{2}-\d{2}\.(html|txt)$/i.test(e.entryName)
+  );
+}
+
+/**
  * Parses a loaded ZIP archive to determine what data is available for import.
  * Updates VM properties with character list, availability flags, and user selections.
  *
@@ -349,8 +363,9 @@ export function parseImportZip(vm: ExporterVm): void {
   }
 
   if (!vm.importGeneralAvailable && vm.importCharacters.length === 0) {
-    vm.importZipError =
-      "This export doesn't contain any data Horizon can restore.";
+    vm.importZipError = looksLikeLogViewerExport(entries)
+      ? 'This looks like a log export from the Logs window (HTML or text files), which is meant for reading and can\'t be imported back. To move your logs to another install, create a backup with the "Back up data" section and import that instead.'
+      : "This export doesn't contain any data Horizon can restore.";
   }
 }
 
