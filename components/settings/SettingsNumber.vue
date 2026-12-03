@@ -17,13 +17,13 @@
       :value="overrideValue"
       @input="onOverrideInput"
     />
-    <button class="btn btn-outline-secondary" type="button">
-      <i
-        class="fa fa-eraser"
-        aria-hidden="true"
-        @click="emit('update:overrideValue', undefined)"
-      >
-      </i>
+    <button
+      class="btn btn-outline-secondary"
+      type="button"
+      :disabled="disabled"
+      @click="emit('update:overrideValue', undefined)"
+    >
+      <i class="fa fa-eraser" aria-hidden="true"></i>
     </button>
   </div>
 </template>
