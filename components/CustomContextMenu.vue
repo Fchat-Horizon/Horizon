@@ -20,6 +20,8 @@
           if (item.onClick) {
             e.preventDefault();
             item.onClick();
+          } else if (!item.href) {
+            e.preventDefault();
           }
         }
       "
