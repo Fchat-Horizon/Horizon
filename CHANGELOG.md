@@ -22,6 +22,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Split the 'intersex' smart filter into individual gender options. If you had it enabled, it'll be automatically converted to the new format. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/04fd2d7bb5e33f0b34797c2a4811a1fd21bd52ce)
   - We originally said we weren't going to bother try and change things anymore for the old F-Chat Rising smart filer system, and instead would rather put that effort into a full-on rework with better performance and options, but this was an easy enough change and requested by some people.
+- Complete color blind mode now also adds icons to matcher blocks in the kink list. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/84e202a5313eca08617d306d4f0410d402d560ab)
+- Fixed number settings fields' (like font size) override button only working if you clicked the icon inside. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/790d39e8885a3acd02cdc8807319082abd58c3f7)
+- Fixed the Nix flake using the wrong version of Electron. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/628d9cbd8d777d8fee81eeee49e5605ef3e645f9)
 
 ### Fixed
 
@@ -29,6 +32,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed the quick switcher dying if any of the search result names match a Javascript primitive. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/008e070a561966e4d181dd3d4fe47f1f8cf11dd1)
 - Changed a visual nitpick with the sidebar button colours not matching under some circumstances. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/6d489c743733db438d3fe47952977b8c84ed2ccf)
 - Fixed 'Check for updates' in the menu not doing anything if you had automatic update checks disabled. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/ac4b25da442580c1453372c08040e0fb9a7ca9f7)
+- Fixed clicking the pin button for PMs opening the same PM. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/8bb704265911b43029ac8170cda98baf11fa4180)
 
 ### Merged Pull Requests
 
