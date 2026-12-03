@@ -831,6 +831,8 @@
   "settings.horizonForceAsciiProfiles": "Estandarizar las fuentes del perfil",
   "settings.horizonForceAsciiProfiles.note": "Para tecnologías de ayuda o usuarios que no pueden leer semifuentes Unicode, esta opción convierte todo el texto del perfil a ASCII estándar.",
   "settings.horizonHighContrast": "Modo de alto contraste",
+  "settings.horizonHighContrastMatcher": "Colores de alto contraste en las coincidencias",
+  "settings.horizonHighContrastMatcher.locked": "Los cambios de color de las coincidencias ya están contemplados en tu configuración actual de alto contraste o daltonismo.",
   "settings.horizonSaveDraftMessagesToDiskTimer": "Frecuencia con la que se guardan los mensajes en curso en el disco (segundos, mínimo 5; el cambio requiere una nueva pestaña)",
   "settings.horizonUseColorPicker": "Usar el selector de color BBCode rápido y con autocompletado al usar el atajo de teclado.",
   "settings.hwAcceleration": "Habilitar aceleración por hardware (requiere reiniciar)",
