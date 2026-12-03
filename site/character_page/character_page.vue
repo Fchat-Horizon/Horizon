@@ -232,7 +232,7 @@
 
   import { safeAnyAscii } from './safe-ascii';
   import Vue from 'vue';
-  import log from 'electron-log'; //tslint:disable-line:match-default-export-name
+  import log from '../../helpers/log';
 
   import { StandardBBCodeParser } from '../../bbcode/standard';
   import { BBCodeView } from '../../bbcode/view';

@@ -12,7 +12,7 @@
 import throat from 'throat';
 import * as _ from 'lodash';
 
-import log from 'electron-log'; //tslint:disable-line:match-default-export-name
+import log from '../../helpers/log';
 
 import core from '../core';
 import { Conversation } from '../interfaces';
