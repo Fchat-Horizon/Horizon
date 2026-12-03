@@ -1,8 +1,7 @@
 import { ImageUrlMutator } from '../image-url-mutator';
 import { ImagePreviewHelper } from './helper';
 import * as _ from 'lodash';
-import { ipcRenderer } from 'electron';
-import log from 'electron-log'; //tslint:disable-line:match-default-export-name
+import core from '../../core';
 
 export class ExternalImagePreviewHelper extends ImagePreviewHelper {
   protected urlMutator = new ImageUrlMutator(this.parent.debug);
@@ -41,7 +40,7 @@ export class ExternalImagePreviewHelper extends ImagePreviewHelper {
           return mediaUrl.href;
         }
       } catch (err) {
-        if (this.debug) log.warn('imagePreview.url.invalid', content);
+        if (this.debug) console.warn('imagePreview.url.invalid', content);
       }
     }
 
@@ -78,7 +77,7 @@ export class ExternalImagePreviewHelper extends ImagePreviewHelper {
   protected async resolvePreviewMediaUrl(url: string): Promise<string> {
     if (this.parent.isMediaUrl(url)) return url;
 
-    const html: string = await ipcRenderer.invoke('preview-fetch-page', url);
+    const html = await core.platform.fetchPreviewPage(url);
     const mediaUrl = this.getOpenGraphMediaUrl(html, url);
 
     if (!mediaUrl) {
@@ -91,7 +90,7 @@ export class ExternalImagePreviewHelper extends ImagePreviewHelper {
   hide(): void {
     const wasVisible = this.visible;
 
-    if (this.parent.debug) log.debug('imagePreview.webview.hide');
+    if (this.parent.debug) console.log('imagePreview.webview.hide');
 
     if (wasVisible) {
       const webview = this.parent.getWebview();
@@ -100,7 +99,7 @@ export class ExternalImagePreviewHelper extends ImagePreviewHelper {
       webview.stop();
 
       webview.loadURL('about:blank').catch((err: any) => {
-        log.warn('imagePreview.webview.hide.loadFailed', err);
+        console.warn('imagePreview.webview.hide.loadFailed', err);
       });
 
       this.visible = false;
@@ -160,7 +159,7 @@ export class ExternalImagePreviewHelper extends ImagePreviewHelper {
           if (this.url !== url || !this.visible) return;
 
           if (this.debug)
-            log.debug(
+            console.log(
               'imagePreview.webview.load',
               mediaUrl,
               this.url,
@@ -178,9 +177,9 @@ export class ExternalImagePreviewHelper extends ImagePreviewHelper {
             const previewLoaded = this.parent.state === 'loaded';
 
             if (previewLoaded) {
-              log.debug('imagePreview.webview.loadCancelled', err);
+              console.log('imagePreview.webview.loadCancelled', err);
             } else {
-              log.warn('imagePreview.webview.loadFailed', err);
+              console.warn('imagePreview.webview.loadFailed', err);
             }
 
             if (this.url === url && this.visible && !previewLoaded) {
@@ -193,7 +192,7 @@ export class ExternalImagePreviewHelper extends ImagePreviewHelper {
           webview.setAudioMuted(true);
         })
         .catch((err: any) => {
-          log.warn('imagePreview.url.resolveFailed', err);
+          console.warn('imagePreview.url.resolveFailed', err);
 
           if (this.url === url && this.visible) {
             this.parent.setState('error');
@@ -202,7 +201,7 @@ export class ExternalImagePreviewHelper extends ImagePreviewHelper {
 
       // }
     } catch (err) {
-      log.error('imagePreview.webview.reuseFailed', err);
+      console.error('imagePreview.webview.reuseFailed', err);
     }
   }
 

@@ -1,8 +1,7 @@
 import * as _ from 'lodash';
 import Axios from 'axios';
-import { ipcRenderer } from 'electron';
-import log from 'electron-log'; //tslint:disable-line:match-default-export-name
 import { domain } from '../../bbcode/core';
+import core from '../core';
 
 export type UrlSolverCallback = (
   url: string,
@@ -86,17 +85,17 @@ export class ImageUrlMutator {
             }
 
             if (this.debug)
-              log.debug('imagePreview.url.twitter.video', url, videoUrl);
+              console.log('imagePreview.url.twitter.video', url, videoUrl);
 
             return videoUrl;
           }
 
           if (this.debug)
-            log.debug('imagePreview.url.twitter.image', url, imageUrl);
+            console.log('imagePreview.url.twitter.image', url, imageUrl);
 
           return imageUrl;
         } catch (err) {
-          log.error('imagePreview.url.twitter.failed', url, err);
+          console.error('imagePreview.url.twitter.failed', url, err);
           return url;
         }
       }
@@ -167,7 +166,11 @@ export class ImageUrlMutator {
           } catch (err) {
             // attempt token refresh, then fallback to iframe if API fails
             if (refresh && this.debug)
-              log.error('imagePreview.url.redgifs.apiFailed', redgifId, err);
+              console.error(
+                'imagePreview.url.redgifs.apiFailed',
+                redgifId,
+                err
+              );
           }
         }
         return fallback;
@@ -211,7 +214,7 @@ export class ImageUrlMutator {
 
           return imageUrl || url;
         } catch (err) {
-          log.error('imagePreview.url.e621.apiFailed', url, err);
+          console.error('imagePreview.url.e621.apiFailed', url, err);
           return url;
         }
       }
@@ -224,19 +227,18 @@ export class ImageUrlMutator {
 
         try {
           // ^ Fetched from the main process: pixiv's ajax API sends no CORS headers
-          const result = await ipcRenderer.invoke(
-            'preview-fetch-json',
+          const result = await core.platform.fetchPreviewJson(
             `https://www.pixiv.net/ajax/illust/${illustId}`
           );
           const imageUrl = _.get(result, 'body.urls.regular');
 
           if (!imageUrl) return url;
 
-          if (this.debug) log.debug('imagePreview.url.pixiv', url, imageUrl);
+          if (this.debug) console.log('imagePreview.url.pixiv', url, imageUrl);
 
           return imageUrl;
         } catch (err) {
-          log.error('imagePreview.url.pixiv.apiFailed', url, err);
+          console.error('imagePreview.url.pixiv.apiFailed', url, err);
           return url;
         }
       }
@@ -278,11 +280,11 @@ export class ImageUrlMutator {
 
       if (!mediaUrl) return url;
 
-      if (this.debug) log.debug('imagePreview.url.imgur', url, mediaUrl);
+      if (this.debug) console.log('imagePreview.url.imgur', url, mediaUrl);
 
       return mediaUrl;
     } catch (err) {
-      log.error('imagePreview.url.imgur.apiFailed', url, err);
+      console.error('imagePreview.url.imgur.apiFailed', url, err);
       return url;
     }
   }
@@ -297,14 +299,15 @@ export class ImageUrlMutator {
         'https://api.redgifs.com/v2/auth/temporary'
       );
       const token = _.get(response, 'data.token');
-      log.info('imagePreview.url.redgifs.token.fetch');
+      console.info('imagePreview.url.redgifs.token.fetch');
 
       if (token) {
         ImageUrlMutator.redgifsToken = token;
         return token;
       }
     } catch (err) {
-      if (this.debug) log.error('imagePreview.url.redgifs.token.failed', err);
+      if (this.debug)
+        console.error('imagePreview.url.redgifs.token.failed', err);
     }
 
     return '';

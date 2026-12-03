@@ -24,8 +24,6 @@
     "module:path"
   ],
   "chat/preview/ImagePreview.vue": ["tag:webview", "type:Electron"],
-  "chat/preview/assets/browser.pre.js": ["module:electron"],
-  "chat/preview/image-dom-mutator.ts": ["module:url"],
   "chat/tips.ts": ["global:process.platform"],
   "components/Modal.vue": ["global:process.platform"],
   "fchat/connection.ts": ["module:electron-log"],

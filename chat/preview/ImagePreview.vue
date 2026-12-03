@@ -71,7 +71,6 @@
 </template>
 
 <script lang="ts">
-  import log from 'electron-log'; //tslint:disable-line:match-default-export-name
   import * as _ from 'lodash';
   import Vue from 'vue';
   import core from '../core';
@@ -137,7 +136,7 @@
       };
     },
     async mounted(): Promise<void> {
-      log.info('imagePreview.mounted');
+      console.info('imagePreview.mounted');
 
       EventBus.$on('imagepreview-dismiss', (eventData: EventBusEvent) => {
         this.dismiss(this.negotiateUrl((eventData.url as string) || ''));
@@ -467,7 +466,7 @@
       },
       debugLog(...args: any[]): void {
         if (this.debug) {
-          log.debug(...args);
+          console.log(...args);
         }
       },
       toggleStickyMode(): void {

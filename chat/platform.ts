@@ -63,4 +63,16 @@ export interface PlatformServices {
    * If the platform does not support spellcheck or if there are no available languages, the promise resolves to an empty array.
    */
   getSpellcheckLanguages(): Promise<ReadonlyArray<SpellcheckLanguage>>;
+  /**
+   * Fetches the HTML of a public web page for a link preview, bypassing the renderer's CORS restrictions.
+   * @param url The page to fetch.
+   * @returns A promise that resolves to the page's HTML.
+   */
+  fetchPreviewPage(url: string): Promise<string>;
+  /**
+   * Fetches a public JSON resource for a link preview, bypassing the renderer's CORS restrictions.
+   * @param url The resource to fetch.
+   * @returns A promise that resolves to the parsed JSON.
+   */
+  fetchPreviewJson(url: string): Promise<unknown>;
 }

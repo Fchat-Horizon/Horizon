@@ -53,4 +53,12 @@ export default class ElectronPlatformService implements PlatformServices {
       .map(code => ({ code, name: formatLanguage(code) }))
       .sort((a, b) => a.name.localeCompare(b.name));
   }
+
+  async fetchPreviewPage(url: string): Promise<string> {
+    return electron.ipcRenderer.invoke('preview-fetch-page', url);
+  }
+
+  async fetchPreviewJson(url: string): Promise<unknown> {
+    return electron.ipcRenderer.invoke('preview-fetch-json', url);
+  }
 }
