@@ -244,12 +244,12 @@ export class ImageUrlMutator {
     this.add(
       /^https?:\/\/(?:(?:m|www)\.)?imgur\.(?:com|io)\/gallery\/(?:[\w-]+-)?([a-zA-Z0-9]+)/,
       async (url: string, match: RegExpMatchArray): Promise<string> =>
-        this.resolveImgur(url, `gallery/${match[1]}/images`, 'data.data.0')
+        this.resolveImgur(url, `gallery/${match[1]}/images`, 'data.data')
     );
 
-    // imgur serves a still image for direct .gif links
+    // imgur serves a still image for some direct .gif links
     this.add(
-      /^https?:\/\/i\.imgur\.(?:com|io)\/([a-zA-Z0-9]+)\.gifv?(?:[?#].*)?$/,
+      /^https?:\/\/(?:(?:i|m|www)\.)?imgur\.(?:com|io)\/([a-zA-Z0-9]+)\.gifv?(?:[?#].*)?$/,
       async (url: string, match: RegExpMatchArray): Promise<string> =>
         this.resolveImgur(url, `image/${match[1]}`, 'data.data')
     );
@@ -273,8 +273,15 @@ export class ImageUrlMutator {
           Authorization: `Client-ID ${ImageUrlMutator.IMGUR_CLIENT_ID}`
         }
       });
-      const image = _.get(result, imagePath);
-      const mediaUrl: string | undefined = image?.mp4 || image?.link;
+      // single image gallery posts return an object instead of an array
+      const data = _.get(result, imagePath);
+      const image = Array.isArray(data) ? data[0] : data;
+      // old  gifs report an empty mp4 even though one exists
+      const mediaUrl: string | undefined =
+        image?.mp4 ||
+        (image?.animated && image.id
+          ? `https://i.imgur.com/${image.id}.mp4`
+          : image?.link);
 
       if (!mediaUrl) return url;
 
