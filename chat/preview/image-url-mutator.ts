@@ -247,6 +247,13 @@ export class ImageUrlMutator {
         this.resolveImgur(url, `gallery/${match[1]}/images`, 'data.data.0')
     );
 
+    // imgur serves a still image for direct .gif links
+    this.add(
+      /^https?:\/\/i\.imgur\.(?:com|io)\/([a-zA-Z0-9]+)\.gifv?(?:[?#].*)?$/,
+      async (url: string, match: RegExpMatchArray): Promise<string> =>
+        this.resolveImgur(url, `image/${match[1]}`, 'data.data')
+    );
+
     // must be AFTER gallery & album test
     this.add(
       /^https?:\/\/(?:(?:m|www)\.)?imgur\.(?:com|io)\/([a-zA-Z0-9]+)\/?(?:[?#].*)?$/,
