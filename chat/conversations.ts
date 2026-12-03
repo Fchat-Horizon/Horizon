@@ -10,6 +10,7 @@ import {
   messageToString
 } from './common';
 import core, { effectiveList } from './core';
+import { hasCharacterName } from './highlight-users';
 import { Channel, Character, Conversation as Interfaces } from './interfaces';
 import l, { LocaleKey } from './localize';
 import {
@@ -1542,7 +1543,7 @@ export default function (this: any): Interfaces.State {
           time
         )
       );
-    } else if (watchedCharacters.indexOf(data.character) !== -1) {
+    } else if (hasCharacterName(watchedCharacters, data.character)) {
       message.isHighlight = true;
       await core.notifications.notify(
         conversation,

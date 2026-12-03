@@ -36,6 +36,10 @@ import { SiteSession } from '../site/site-session';
 import _ from 'lodash';
 import { preloadTeamData } from './profile_api';
 import { migrateLegacySmartFilters } from '../learn/filter/types';
+import {
+  hasCharacterName,
+  toggleEffectiveHighlightUser
+} from './highlight-users';
 
 /**
  * Helper function that converts old (pre horizon 2.5/ vanilla) character settings to a partial settings object.
@@ -236,6 +240,34 @@ const data = {
     } else {
       hiddenUsersSet.add(name);
       state.hiddenUsers.push(name);
+    }
+  },
+  isHighlightUser(name: string): boolean {
+    return hasCharacterName(effectiveList('horizonHighlightUsers'), name);
+  },
+  toggleHighlightUser(name: string): void {
+    const result = toggleEffectiveHighlightUser(
+      name,
+      state._globalSettings?.horizonHighlightUsers ??
+        state.settings.horizonHighlightUsers,
+      state._characterSettings.horizonHighlightUsers,
+      state._globalExclusions.horizonHighlightUsers
+    );
+    if (result.characterChanged) {
+      const { horizonHighlightUsers: _removed, ...rest } =
+        state._characterSettings;
+      state.characterSettings =
+        result.characterOverrides === undefined
+          ? rest
+          : { ...rest, horizonHighlightUsers: result.characterOverrides };
+    }
+    if (result.exclusionsChanged) {
+      const { horizonHighlightUsers: _removed, ...rest } =
+        state._globalExclusions;
+      state.globalExclusions =
+        result.globalExclusions === undefined
+          ? rest
+          : { ...rest, horizonHighlightUsers: result.globalExclusions };
     }
   },
 
@@ -451,6 +483,8 @@ export interface Core {
 
   isHidden(name: string): boolean;
   toggleHidden(name: string): void;
+  isHighlightUser(name: string): boolean;
+  toggleHighlightUser(name: string): void;
 
   watch<T>(getter: (this: VueState) => T, callback: WatchHandler<T>): void;
   reloadSettings(): Promise<void>;

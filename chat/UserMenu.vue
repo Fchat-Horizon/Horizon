@@ -114,7 +114,8 @@
   } from './common';
   import core from './core';
   import { Dialog } from '../helpers/dialog';
-  import { Channel, Character } from './interfaces';
+  import { Channel, Character, Conversation } from './interfaces';
+  import { hasCharacterName, toggleCharacterInList } from './highlight-users';
   import l from './localize';
   import ReportDialog from './ReportDialog.vue';
   import { MatchReport } from '../learn/matcher';
@@ -169,6 +170,28 @@
       isHidden(): boolean {
         void core.state.hiddenUsers;
         return core.isHidden(this.character!.name);
+      },
+      channelConversation(): Conversation.ChannelConversation | undefined {
+        if (!this.channel) return undefined;
+        const conv = core.conversations.byKey('#' + this.channel.id);
+        return conv !== undefined && Conversation.isChannel(conv)
+          ? conv
+          : undefined;
+      },
+      isNotifiedAllChannels(): boolean {
+        void core.state.characterSettings;
+        void core.state.globalExclusions;
+        void core.state.globalSettings;
+        return core.isHighlightUser(this.character!.name);
+      },
+      isNotifiedThisChannel(): boolean {
+        return (
+          this.channelConversation !== undefined &&
+          hasCharacterName(
+            this.channelConversation.settings.horizonHighlightUsers,
+            this.character!.name
+          )
+        );
       },
       isChatOp(): boolean {
         return core.characters.ownCharacter.isChatOp;
@@ -254,6 +277,53 @@
             }
           }
         );
+
+        if (!isOwnCharacter(this.character.name)) {
+          if (this.channelConversation !== undefined) {
+            items.push({
+              label: this.l('user.notify'),
+              iconClass:
+                this.isNotifiedThisChannel || this.isNotifiedAllChannels
+                  ? 'fas fa-fw fa-bell'
+                  : 'far fa-fw fa-bell',
+              children: [
+                {
+                  label: this.l('user.notify.channel'),
+                  iconClass: this.isNotifiedThisChannel
+                    ? 'fas fa-fw fa-check'
+                    : 'fas fa-fw',
+                  onClick: () => {
+                    this.toggleChannelNotify();
+                    this.close();
+                  }
+                },
+                {
+                  label: this.l('user.notify.allChannels'),
+                  iconClass: this.isNotifiedAllChannels
+                    ? 'fas fa-fw fa-check'
+                    : 'fas fa-fw',
+                  onClick: () => {
+                    this.toggleAllChannelsNotify();
+                    this.close();
+                  }
+                }
+              ]
+            });
+          } else {
+            items.push({
+              label: this.l(
+                this.isNotifiedAllChannels ? 'user.unnotify' : 'user.notify'
+              ),
+              iconClass: this.isNotifiedAllChannels
+                ? 'fas fa-fw fa-bell-slash'
+                : 'far fa-fw fa-bell',
+              onClick: () => {
+                this.toggleAllChannelsNotify();
+                this.close();
+              }
+            });
+          }
+        }
 
         if (!this.isChatOp) {
           items.push({
@@ -372,6 +442,20 @@
       },
       setHidden(): void {
         core.toggleHidden(this.character!.name);
+      },
+      toggleAllChannelsNotify(): void {
+        core.toggleHighlightUser(this.character!.name);
+      },
+      toggleChannelNotify(): void {
+        const conv = this.channelConversation;
+        if (!conv) return;
+        conv.settings = {
+          ...conv.settings,
+          horizonHighlightUsers: toggleCharacterInList(
+            conv.settings.horizonHighlightUsers,
+            this.character!.name
+          )
+        };
       },
       report(): void {
         this.reportDialog.report(this.character!);
