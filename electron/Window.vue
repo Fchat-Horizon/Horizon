@@ -634,7 +634,8 @@
             nodeIntegrationInWorker: true,
             spellcheck: true,
             contextIsolation: false,
-            partition: 'persist:fchat'
+            partition: 'persist:fchat',
+            backgroundThrottling: false
           }
         });
 
