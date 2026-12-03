@@ -1,5 +1,5 @@
 import * as remote from '@electron/remote';
-import log from 'electron-log'; //tslint:disable-line:match-default-export-name
+import log from '../../helpers/log';
 import * as fs from 'fs';
 import * as path from 'path';
 import { FisherYatesShuffle } from '../../chat/common';

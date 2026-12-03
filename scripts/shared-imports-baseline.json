@@ -1,15 +1,8 @@
 {
-  "chat/Chat.vue": ["module:electron-log"],
   "chat/Logs.vue": ["module:adm-zip"],
   "chat/SettingsView.vue": ["global:__dirname", "module:fs", "module:path"],
-  "chat/WebSocket.ts": ["module:electron-log"],
-  "chat/ads/ad-coordinator-guest.ts": [
-    "module:electron",
-    "module:electron-log"
-  ],
-  "chat/ads/ad-coordinator-host.ts": ["module:electron", "module:electron-log"],
-  "chat/ads/ad-manager.ts": ["module:electron-log"],
-  "chat/conversations.ts": ["module:electron-log"],
+  "chat/ads/ad-coordinator-guest.ts": ["module:electron"],
+  "chat/ads/ad-coordinator-host.ts": ["module:electron"],
   "chat/notifications.ts": [
     "global:__dirname",
     "global:window.require",
@@ -19,29 +12,14 @@
   "chat/preview/ImagePreview.vue": ["tag:webview", "type:Electron"],
   "chat/preview/assets/browser.pre.js": ["module:electron"],
   "chat/preview/image-dom-mutator.ts": ["module:url"],
-  "fchat/connection.ts": ["module:electron-log"],
   "helpers/dialog.ts": ["module:@electron/remote"],
-  "learn/cache-manager.ts": ["module:electron-log"],
   "learn/conversation-draft-cache.ts": ["local:electron/filesystem"],
-  "learn/dictionary/WordDefinition.vue": [
-    "module:electron-log",
-    "tag:webview",
-    "type:Electron"
-  ],
+  "learn/dictionary/WordDefinition.vue": ["tag:webview", "type:Electron"],
   "learn/eicon/store.ts": [
     "module:@electron/remote",
-    "module:electron-log",
     "module:fs",
     "module:path"
   ],
-  "learn/filter/smart-filter.ts": ["module:electron-log"],
-  "learn/matcher.ts": ["module:electron-log"],
-  "learn/profile-cache.ts": ["module:@electron/remote", "module:electron-log"],
-  "learn/store/indexed.ts": ["module:electron-log"],
-  "learn/store/worker.ts": ["module:electron-log"],
-  "learn/store/worker/client.ts": ["module:electron-log"],
-  "site/character_page/character_page.vue": ["module:electron-log"],
-  "site/character_page/images.vue": ["module:electron-log"],
-  "site/note-checker.ts": ["module:electron-log"],
-  "site/site-session.ts": ["module:electron-log", "module:request-promise"]
+  "learn/profile-cache.ts": ["module:@electron/remote"],
+  "site/site-session.ts": ["module:request-promise"]
 }

@@ -30,7 +30,7 @@ import { Gender } from './matcher-types';
 import { WorkerStore } from './store/worker';
 import { PermanentIndexedStore } from './store/types';
 
-import log from 'electron-log';
+import log from '../helpers/log';
 import { testSmartFilterForPrivateMessage } from '../chat/conversations'; //tslint:disable-line:match-default-export-name
 
 export interface ProfileCacheQueueEntry {

@@ -1,5 +1,5 @@
 import { WebSocketConnection } from '../fchat';
-import log from 'electron-log'; //tslint:disable-line:match-default-export-name
+import log from '../helpers/log';
 
 export default class Socket implements WebSocketConnection {
   static host = 'wss://chat.f-list.net/chat2';
