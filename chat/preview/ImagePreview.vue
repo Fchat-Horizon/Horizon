@@ -41,7 +41,7 @@
 
     <webview
       src="about:blank"
-      webpreferences="contextIsolation,sandbox,disableDialogs,webSecurity"
+      webpreferences="contextIsolation,sandbox,disableDialogs,webSecurity,javascript=no"
       enableremotemodule="false"
       partition="persist:adblocked"
       id="image-preview-ext"
@@ -181,7 +181,9 @@
 
       const webview = this.getWebview();
 
-      webview.addEventListener('dom-ready', () => this.setState('loaded'));
+      webview.addEventListener('did-finish-load', () =>
+        this.setState('loaded')
+      );
 
       webview.addEventListener('did-fail-load', (event: Event) => {
         const e = event as DidFailLoadEvent;
@@ -597,7 +599,6 @@
       width: 100%;
       height: 100%;
       // pointer-events: none;
-      background-color: black;
     }
 
     .image-preview-local {

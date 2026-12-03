@@ -25,7 +25,7 @@ export class ImageUrlMutator {
 
   private debug: boolean;
 
-  private static SUPPRESSOR_DOMAINS = ['vimeo.com', 'gfycat.com'];
+  private static SUPPRESSOR_DOMAINS = ['vimeo.com'];
 
   constructor(debug: boolean) {
     this.debug = debug;
@@ -183,15 +183,6 @@ export class ImageUrlMutator {
         const giphyUri = match[1];
 
         return `https://i.giphy.com/media/${giphyUri}`;
-      }
-    );
-
-    this.add(
-      /^https?:\/\/(www.)?gfycat.com\/([a-z0-9A-Z\-]+)\/?$/,
-      async (_url: string, match: RegExpMatchArray): Promise<string> => {
-        const gfyId = match[2];
-
-        return `https://gfycat.com/ifr/${gfyId}?controls=0&hd=1`;
       }
     );
 

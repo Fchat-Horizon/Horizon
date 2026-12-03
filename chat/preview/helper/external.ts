@@ -87,6 +87,20 @@ export class ExternalImagePreviewHelper extends ImagePreviewHelper {
     return mediaUrl;
   }
 
+  // Media hosts like imgur redirect to their full page when the media URL is loaded as a document
+  protected getPreviewPage(mediaUrl: string): string {
+    const src = mediaUrl.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+    const media = /\.(mp4|webm|mov|m4v|ogv)$/i.test(new URL(mediaUrl).pathname)
+      ? `<video src="${src}" autoplay loop muted></video>`
+      : `<img src="${src}">`;
+    const html =
+      '<!DOCTYPE html><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src http: https:; media-src http: https:; style-src \'unsafe-inline\'">' +
+      '<style>body{margin:0;overflow:hidden}img,video{display:block;max-width:100vw;max-height:100vh}</style>' +
+      media;
+
+    return `data:text/html;charset=utf-8,${encodeURIComponent(html)}`;
+  }
+
   hide(): void {
     const wasVisible = this.visible;
 
@@ -169,10 +183,7 @@ export class ExternalImagePreviewHelper extends ImagePreviewHelper {
           webview.stop();
 
           try {
-            // * Some image hosts (gelbooru etc.) redirect hotlinks without a same-site referer
-            await webview.loadURL(mediaUrl, {
-              httpReferrer: new URL(mediaUrl).origin
-            });
+            await webview.loadURL(this.getPreviewPage(mediaUrl));
           } catch (err) {
             const previewLoaded = this.parent.state === 'loaded';
 

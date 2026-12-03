@@ -1110,6 +1110,19 @@ async function onReady(): Promise<void> {
   ses.on('will-download', (event, _item, _webContents) => {
     event.preventDefault();
   });
+  // Some image hosts (gelbooru, pixiv, realbooru) redirect hotlinks without a same-site referer
+  ses.webRequest.onBeforeSendHeaders((details, callback) => {
+    const headers = details.requestHeaders;
+
+    if (
+      !headers.Referer &&
+      (details.resourceType === 'image' || details.resourceType === 'media')
+    ) {
+      headers.Referer = `${new URL(details.url).origin}/`;
+    }
+
+    callback({ requestHeaders: headers });
+  });
   configurePermissionPolicy(session.defaultSession, 'default');
   configurePermissionPolicy(
     session.fromPartition('persist:fchat'),
