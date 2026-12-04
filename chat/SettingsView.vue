@@ -2630,7 +2630,7 @@
         }
       );
 
-      this.platform = core.platform.getCurrentOS();
+      this.platform = core.platform.system.getCurrentOS();
     },
     data() {
       const defaultSettings = new DefaultSettings();
@@ -2813,7 +2813,8 @@
 
         const generalSettings = this.generalSettings;
 
-        this.spellcheckLanguages = await core.platform.getSpellcheckLanguages();
+        this.spellcheckLanguages =
+          await core.platform.system.getSpellcheckLanguages();
         this.selectedLang = this.getSafeSpellcheckLanguages(
           generalSettings.spellcheckLang
         );
@@ -2907,7 +2908,7 @@
         if (this.spellcheckLanguages.length > 0) {
           generalSettings.spellcheckLang = this.selectedLang;
         }
-        await core.platform.saveGeneralSettings(generalSettings);
+        await core.platform.settings.saveGeneralSettings(generalSettings);
       },
       formatLanguage(code: string): string {
         return formatLanguage(code);
@@ -2935,7 +2936,7 @@
         const generalSettings = this.generalSettings;
         if (!generalSettings) return;
 
-        const directory = await core.platform.selectDirectory({
+        const directory = await core.platform.dialogs.selectDirectory({
           defaultPath: generalSettings.logDirectory
         });
 
@@ -2952,13 +2953,13 @@
           return;
         }
 
-        await core.platform.updateLogDirectory(directory);
+        await core.platform.settings.updateLogDirectory(directory);
       },
       async browseForPath(): Promise<void> {
         const generalSettings = this.generalSettings;
         if (!generalSettings) return;
 
-        const file = await core.platform.selectFile({
+        const file = await core.platform.dialogs.selectFile({
           defaultPath: generalSettings.browserPath
         });
 
@@ -2966,7 +2967,9 @@
       },
       async openLogDir(): Promise<void> {
         if (!this.generalSettings) return;
-        await core.platform.openDirectory(this.generalSettings.logDirectory);
+        await core.platform.system.openDirectory(
+          this.generalSettings.logDirectory
+        );
       },
       browserReset(): void {
         if (!this.generalSettings) return;
@@ -3037,7 +3040,7 @@
         }
 
         EventBus.$emit('configuration-update', core.state.settings);
-        await core.platform.reloadSettings();
+        await core.platform.settings.reloadSettings();
       },
       async submitCharacterOverrides(): Promise<void> {
         const globalExclusions = _.omitBy(
@@ -3074,7 +3077,7 @@
         }
 
         EventBus.$emit('configuration-update', core.state.settings);
-        await core.platform.reloadSettings();
+        await core.platform.settings.reloadSettings();
       },
       capitalizeThemeName(themeName: string): string {
         return themeName

@@ -14,7 +14,7 @@ const TIP_COUNT = 30;
  * set once initCore() has run, which is after this module is first imported.
  */
 function isMac(): boolean {
-  return core.platform?.getCurrentOS() === 'macos';
+  return core.platform?.system.getCurrentOS() === 'macos';
 }
 /*
  * An array of tip indices to track the current order of tips.

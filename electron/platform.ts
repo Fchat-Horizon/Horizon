@@ -2,15 +2,18 @@ import * as electron from 'electron';
 import * as remote from '@electron/remote';
 import { GeneralSettings } from '../chat/general-settings';
 import {
+  DialogService,
   DirectoryPickerOptions,
   FilePickerOptions,
   PlatformOS,
   PlatformServices,
-  SpellcheckLanguage
+  SettingsService,
+  SpellcheckLanguage,
+  SystemService
 } from '../chat/platform';
 import { formatLanguage } from '../chat/languages';
 
-export default class ElectronPlatformService implements PlatformServices {
+class ElectronSettingsService implements SettingsService {
   async saveGeneralSettings(settings: GeneralSettings): Promise<void> {
     electron.ipcRenderer.send('general-settings-update', settings);
   }
@@ -22,7 +25,9 @@ export default class ElectronPlatformService implements PlatformServices {
   async reloadSettings(): Promise<void> {
     electron.ipcRenderer.send('request-reload-settings');
   }
+}
 
+class ElectronDialogService implements DialogService {
   async selectDirectory(
     options: DirectoryPickerOptions = {}
   ): Promise<string | undefined> {
@@ -40,7 +45,9 @@ export default class ElectronPlatformService implements PlatformServices {
     const result = await electron.ipcRenderer.invoke('browser-option-browse');
     return typeof result === 'string' && result.length > 0 ? result : undefined;
   }
+}
 
+class ElectronSystemService implements SystemService {
   async openDirectory(directory: string): Promise<void> {
     electron.ipcRenderer.send('open-dir', directory);
   }
@@ -54,6 +61,7 @@ export default class ElectronPlatformService implements PlatformServices {
       .map(code => ({ code, name: formatLanguage(code) }))
       .sort((a, b) => a.name.localeCompare(b.name));
   }
+
   getCurrentOS(): PlatformOS {
     switch (process.platform) {
       case 'win32':
@@ -64,4 +72,10 @@ export default class ElectronPlatformService implements PlatformServices {
         return 'linux';
     }
   }
+}
+
+export default class ElectronPlatformService implements PlatformServices {
+  readonly settings = new ElectronSettingsService();
+  readonly dialogs = new ElectronDialogService();
+  readonly system = new ElectronSystemService();
 }

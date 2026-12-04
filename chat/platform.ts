@@ -23,11 +23,9 @@ export type PlatformOS =
   | 'unknown';
 
 /**
- * Interface defining the platform-specific services that can be implemented for different platforms (e.g., Electron, web, etc.).
- * This interface provides methods for saving general settings, reloading settings, selecting directories and files,
- * opening directories, and retrieving available spellcheck languages.
+ * Persisting and reloading the app-wide (general) settings.
  */
-export interface PlatformServices {
+export interface SettingsService {
   /**
    * Saves the provided general settings to the platform-specific storage or configuration.
    * @param settings The general settings to be saved.
@@ -45,6 +43,12 @@ export interface PlatformServices {
    * @returns A promise that resolves when the settings have been successfully reloaded.
    */
   reloadSettings(): Promise<void>;
+}
+
+/**
+ * Native pickers that ask the user to choose something.
+ */
+export interface DialogService {
   /**
    * Opens a directory picker dialog for the user to select a directory.
    * @param options Optional configuration for the directory picker, such as a default path.
@@ -59,6 +63,12 @@ export interface PlatformServices {
    * @returns A promise that resolves to the selected file path, or undefined if the user cancels the operation.
    */
   selectFile(options?: FilePickerOptions): Promise<string | undefined>;
+}
+
+/**
+ * Integration with the host operating system.
+ */
+export interface SystemService {
   /**
    * Opens the specified directory in the platform's file explorer or equivalent application.
    * @param directory The path of the directory to be opened.
@@ -76,4 +86,16 @@ export interface PlatformServices {
    * Returns a normalised string value representing the current OS.
    */
   getCurrentOS(): PlatformOS;
+}
+
+/**
+ * The platform-specific services a build target (e.g., Electron, web, etc.) provides to the shared chat code.
+ * Each target builds one object implementing this interface and passes it to core at init.
+ * Services are split into groups by the capability they provide; add new functionality to the group it fits,
+ * or add a new group, rather than putting methods directly on this interface.
+ */
+export interface PlatformServices {
+  readonly settings: SettingsService;
+  readonly dialogs: DialogService;
+  readonly system: SystemService;
 }
