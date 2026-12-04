@@ -181,7 +181,13 @@ export class ImageUrlMutator {
           const result = await core.platform.fetchPreviewJson(
             `https://www.pixiv.net/ajax/illust/${illustId}`
           );
-          const imageUrl = _.get(result, 'body.urls.regular');
+          // ajax returns null for R-18, but we can still get the full imge by converting the thumbnail URL
+          const imageUrl: string | undefined =
+            _.get(result, 'body.urls.regular') ??
+            _.get(result, ['body', 'userIllusts', illustId, 'url'])
+              ?.replace(/\/c\/[^/]+\//, '/')
+              .replace('/custom-thumb/', '/img-master/')
+              .replace(/_(square|custom)1200\./, '_master1200.');
 
           if (!imageUrl) return url;
 
