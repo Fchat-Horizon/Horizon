@@ -274,7 +274,9 @@
           '.wmv',
           '.m4v',
           '.3gp',
-          '.ogv'
+          '.ogv',
+          '.m3u8',
+          '@jpeg'
         ];
 
         return (

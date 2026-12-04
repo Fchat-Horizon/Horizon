@@ -78,13 +78,23 @@ export class ImageUrlMutator {
       }
     );
 
+    // bluesky uses opengraph for SFW posts, but we need to use the API for NSFW posts. please god don't shut down the API
     this.add(
-      /^https?:\/\/([\w-]*bsky|bskye|bskyx|bsyy)\.app\/(profile\/[\w.:]+\/post\/\w+)/,
+      /^https?:\/\/(?:[\w-]*bsky|bskye|bskyx|bskx|bsyy)\.app\/profile\/([\w.:-]+)\/post\/(\w+)/,
       async (url: string, match: RegExpMatchArray): Promise<string> => {
-        const path = match[2];
+        try {
+          const result = await Axios.get(
+            `https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?depth=0&parentHeight=0&uri=at://${match[1]}/app.bsky.feed.post/${match[2]}`
+          );
+          const embed = _.get(result, 'data.thread.post.embed');
+          const media = embed?.media ?? embed;
+          const image: string | undefined = media?.images?.[0]?.fullsize;
 
-        // https://github.com/Lexedia/VixBluesky/wiki/Features#custom-pds-video-support
-        return `https://r.v.bskx.app/${path}`;
+          return media?.playlist ?? image?.replace(/(@\w+)?$/, '@jpeg') ?? url;
+        } catch (err) {
+          console.error('imagePreview.url.bsky.apiFailed', url, err);
+          return url;
+        }
       }
     );
 

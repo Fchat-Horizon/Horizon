@@ -105,7 +105,9 @@ export class ExternalImagePreviewHelper extends ImagePreviewHelper {
   // Media hosts like imgur redirect to their full page when the media URL is loaded as a document
   protected getPreviewPage(mediaUrl: string): string {
     const src = mediaUrl.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
-    const media = /\.(mp4|webm|mov|m4v|ogv)$/i.test(new URL(mediaUrl).pathname)
+    const media = /\.(mp4|webm|mov|m4v|ogv|m3u8)$/i.test(
+      new URL(mediaUrl).pathname
+    )
       ? `<video src="${src}" autoplay loop muted></video>`
       : `<img src="${src}">`;
     const html =
