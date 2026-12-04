@@ -141,6 +141,26 @@ export class ImageUrlMutator {
       }
     );
 
+    // realbooru has no OpenGraph tags and its API is offline because, quote, "apparently it is broken and no one is able to
+    // articulate what is broken, so it will be shut off indefinitely. Feel free to browse the site the old fashioned way for now."
+    this.add(
+      /^https?:\/\/(?:www\.)?realbooru\.com\/index\.php\?page=post&s=view&id=\d+/,
+      async (url: string): Promise<string> => {
+        try {
+          const html = await core.platform.fetchPreviewPage(url);
+          const src = new DOMParser()
+            .parseFromString(html, 'text/html')
+            .querySelector('#gelcomVideoPlayer source, img#image')
+            ?.getAttribute('src');
+
+          return src ? new URL(src, url).href : url;
+        } catch (err) {
+          console.error('imagePreview.url.realbooru.failed', url, err);
+          return url;
+        }
+      }
+    );
+
     this.add(
       /^https?:\/\/(?:www\.)?pixiv\.net\/(?:[a-z]{2}\/)?artworks\/(\d+)/,
       async (url: string, match: RegExpMatchArray): Promise<string> => {
