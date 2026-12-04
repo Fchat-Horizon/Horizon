@@ -470,7 +470,6 @@
   import Modal from '../components/Modal.vue';
   import QuickJump from './QuickJump.vue';
   import { EventBus } from './preview/event-bus';
-  import { group, log } from 'node:console';
 
   const unreadClasses = {
     [Conversation.UnreadState.None]: '',
@@ -520,7 +519,7 @@
         keydownListener: undefined as any as (e: KeyboardEvent) => void,
         focusListener: undefined as any as () => void,
         blurListener: undefined as any as () => void,
-        isMac: process.platform === 'darwin',
+        isMac: core.platform.system.getCurrentOS() === 'macos',
         channelConversations: core.conversations.channelConversations,
         privateConversations: core.conversations.privateConversations,
         privateCanGlow: !core.conversations.channelConversations?.length,

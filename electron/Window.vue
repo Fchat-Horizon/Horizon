@@ -15,7 +15,7 @@
       `"
       id="window-tabs"
     >
-      <h4 class="window-title" v-if="!hideWindowControls">
+      <h4 class="window-title title-font" v-if="!hideWindowControls">
         {{ l(windowTitleKey) }}
       </h4>
       <div
@@ -170,6 +170,7 @@
   import { GeneralSettings } from './common';
   import { getSafeLanguages, updateSupportedLanguages } from './language';
   import log from 'electron-log';
+  import { setLogLevel } from './logging';
   import { Dialog } from '../helpers/dialog';
 
   const browserWindow = remote.getCurrentWindow();
@@ -324,8 +325,7 @@
 
           this.settings = settings;
 
-          log.transports.file.level = settings.risingSystemLogLevel;
-          log.transports.console.level = settings.risingSystemLogLevel;
+          setLogLevel(settings.risingSystemLogLevel);
         }
       );
 

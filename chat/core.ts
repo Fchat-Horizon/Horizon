@@ -381,7 +381,7 @@ const data = {
       state._globalSettings!,
       state._characterSettings
     );
-    await core.platform.reloadSettings();
+    await core.platform.settings.reloadSettings();
   }
 };
 

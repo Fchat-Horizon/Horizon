@@ -1,4 +1,4 @@
-import log from 'electron-log'; //tslint:disable-line:match-default-export-name
+import log from '../../helpers/log';
 import * as _ from 'lodash';
 
 import {

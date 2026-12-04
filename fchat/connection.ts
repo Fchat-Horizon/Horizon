@@ -2,7 +2,7 @@ import Axios, { AxiosError, AxiosResponse } from 'axios';
 import * as qs from 'qs';
 import { Connection as Interfaces, WebSocketConnection } from './interfaces';
 import ReadyState = WebSocketConnection.ReadyState;
-import log from 'electron-log'; //tslint:disable-line:match-default-export-name
+import log from '../helpers/log';
 import core from '../chat/core';
 import throat from 'throat';
 

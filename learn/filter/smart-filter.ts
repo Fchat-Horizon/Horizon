@@ -12,7 +12,7 @@ import {
 } from '../matcher-types';
 import { SmartFilterSelection, SmartFilterSettings } from './types';
 import { Character } from '../../interfaces';
-import log from 'electron-log';
+import log from '../../helpers/log';
 import core from '../../chat/core';
 
 export interface SmartFilterOpts {

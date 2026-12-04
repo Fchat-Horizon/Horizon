@@ -24,7 +24,7 @@ import MessageType = Interfaces.Message.Type;
 import { EventBus } from './preview/event-bus';
 import throat from 'throat';
 import Bluebird from 'bluebird';
-import log from 'electron-log';
+import log from '../helpers/log';
 import isChannel = Interfaces.isChannel;
 
 /**

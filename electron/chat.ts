@@ -38,6 +38,7 @@
  * @see {@link https://github.com/f-list/exported|GitHub repo}
  */
 
+import { setLogLevel } from './logging';
 import * as electron from 'electron';
 
 import * as remote from '@electron/remote';
@@ -189,8 +190,16 @@ webContents.on('context-menu', (_, props) => {
       label: l('action.copyLink'),
       click(): void {
         if (process.platform === 'darwin')
-          electron.clipboard.writeBookmark(props.linkText, props.linkURL);
-        else electron.clipboard.writeText(props.linkURL);
+          void electron.clipboard.write([
+            new electron.ClipboardItem({
+              'electron application/bookmark': {
+                title: props.linkText,
+                url: props.linkURL
+              },
+              'text/plain': props.linkURL
+            })
+          ]);
+        else void electron.clipboard.writeText(props.linkURL);
       }
     });
 
@@ -331,8 +340,7 @@ if (process.platform === 'win32')
 function onSettings(s: GeneralSettings): void {
   settings = s;
 
-  log.transports.file.level = settings.risingSystemLogLevel;
-  log.transports.console.level = settings.risingSystemLogLevel;
+  setLogLevel(settings.risingSystemLogLevel);
 
   // spellchecker.setDictionary(s.spellcheckLang, dictDir);
   // for(const word of s.customDictionary) spellchecker.add(word);
