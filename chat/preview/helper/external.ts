@@ -183,7 +183,10 @@ export class ExternalImagePreviewHelper extends ImagePreviewHelper {
           webview.stop();
 
           try {
-            await webview.loadURL(this.getPreviewPage(mediaUrl));
+            // CDNs like phncdn and pximg reject media without the source page as Referer
+            await webview.loadURL(this.getPreviewPage(mediaUrl), {
+              baseURLForDataURL: url
+            });
           } catch (err) {
             const previewLoaded = this.parent.state === 'loaded';
 

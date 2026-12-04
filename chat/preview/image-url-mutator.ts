@@ -1,6 +1,5 @@
 import * as _ from 'lodash';
 import Axios from 'axios';
-import { domain } from '../../bbcode/core';
 import core from '../core';
 
 export type UrlSolverCallback = (
@@ -18,14 +17,9 @@ export class ImageUrlMutator {
 
   private static readonly IMGUR_CLIENT_ID = 'd60e27140a73b2e';
 
-  private static readonly IMGUR_IMAGE_URL_REGEX =
-    /^https?:\/\/i.imgur.com\/([a-zA-Z0-9]+)(\.[a-z0-9A-Z]+)(.*)$/;
-
   private static redgifsToken: string | null = null;
 
   private debug: boolean;
-
-  private static SUPPRESSOR_DOMAINS = ['vimeo.com'];
 
   constructor(debug: boolean) {
     this.debug = debug;
@@ -34,23 +28,6 @@ export class ImageUrlMutator {
   }
 
   protected init(): void {
-    this.add(
-      /^https?:\/\/(www\.)?tiktok\.com\//,
-      async (url: string, _match: RegExpMatchArray): Promise<string> => {
-        const result = await Axios.get(
-          `https://www.tiktok.com/oembed?url=${encodeURIComponent(url)}`,
-          {
-            responseType: 'json'
-          }
-        );
-
-        const userId = result.data.author_unique_id;
-        const videoId = result.data.embed_product_id;
-
-        return `https://picuki.com/media/${videoId}`;
-      }
-    );
-
     this.add(
       /^https?:\/\/(?:.*twitter.com|x.com|fixupx.com|fixvx.com|girlcockx.com)\/(\w*\/status\/\d*)(?:\/(photo)\/(\d*))?/,
       async (url: string, match: RegExpMatchArray): Promise<string> => {
@@ -112,23 +89,11 @@ export class ImageUrlMutator {
     );
 
     this.add(
-      /^https?:\/\/rule34video.com\/videos\/([0-9a-zA-Z-_]+)/,
+      /^https?:\/\/rule34video.com\/videos?\/([0-9a-zA-Z-_]+)/,
       async (_url: string, match: RegExpMatchArray): Promise<string> => {
         const videoId = match[1];
 
         return `https://rule34video.com/embed/${videoId}`;
-      }
-    );
-
-    this.add(
-      /^https?:\/\/(www.)?pornhub.com\/view_video.php\?viewkey=([a-z0-9A-Z]+)/,
-      async (_url: string, match: RegExpMatchArray): Promise<string> => {
-        // https://www.pornhub.com/view_video.php?viewkey=ph5e11b975327f2
-        // https://www.pornhub.com/embed/ph5e11b975327f2
-
-        const videoId = match[2];
-
-        return `https://pornhub.com/embed/${videoId}`;
       }
     );
 
@@ -143,9 +108,8 @@ export class ImageUrlMutator {
 
     this.add(
       /^https?:\/\/(www.|v3.)?redgifs.com\/(?:watch|ifr)\/([a-z0-9A-Z]+)/,
-      async (_url: string, match: RegExpMatchArray): Promise<string> => {
+      async (url: string, match: RegExpMatchArray): Promise<string> => {
         const redgifId = match[2];
-        const fallback = `https://www.redgifs.com/ifr/${redgifId}?controls=0%hd=1`;
 
         for (const refresh of [false, true]) {
           try {
@@ -162,9 +126,9 @@ export class ImageUrlMutator {
             );
             const hdUrl = _.get(response, 'data.gif.urls.hd');
 
-            return hdUrl || fallback;
+            return hdUrl || url;
           } catch (err) {
-            // attempt token refresh, then fallback to iframe if API fails
+            // attempt token refresh, then fall back to the page's OpenGraph if API fails
             if (refresh && this.debug)
               console.error(
                 'imagePreview.url.redgifs.apiFailed',
@@ -173,41 +137,7 @@ export class ImageUrlMutator {
               );
           }
         }
-        return fallback;
-      }
-    );
-
-    this.add(
-      /^https?:\/\/media[0-9]?.giphy.com\/media\/(.+)$/,
-      async (_url: string, match: RegExpMatchArray): Promise<string> => {
-        const giphyUri = match[1];
-
-        return `https://i.giphy.com/media/${giphyUri}`;
-      }
-    );
-
-    this.add(
-      /^https?:\/\/e621.net\/(posts|post\/show)\/([0-9]+)/,
-      async (url: string, match: RegExpMatchArray): Promise<string> => {
-        const galleryId = match[2];
-
-        try {
-          const result = await Axios.get(
-            `https://e621.net/posts/${galleryId}.json`,
-            {
-              // headers: {
-              //     'User-Agent': 'F-List-Rising-Client/1.0'
-              // }
-            }
-          );
-
-          const imageUrl = _.get(result, 'data.post.file.url') as string;
-
-          return imageUrl || url;
-        } catch (err) {
-          console.error('imagePreview.url.e621.apiFailed', url, err);
-          return url;
-        }
+        return url;
       }
     );
 
@@ -318,22 +248,6 @@ export class ImageUrlMutator {
     return '';
   }
 
-  getOptimizedImgUrlFromMatch(match: RegExpMatchArray): string {
-    const imageId = match[1];
-    const ext = match[2];
-    const rest = match[3];
-
-    const finalExt = ext === '.gif' || ext === '.gifv' ? '.mp4' : ext;
-
-    return `https://i.imgur.com/${imageId}${imageId.length <= 7 && finalExt !== '.mp4' ? 'l' : ''}${finalExt}${rest}`;
-  }
-
-  getOptimizedImgurUrlFromUrl(url: string): string {
-    const m = url.match(ImageUrlMutator.IMGUR_IMAGE_URL_REGEX);
-
-    return m ? this.getOptimizedImgUrlFromMatch(m) : url;
-  }
-
   setDebug(debug: boolean): void {
     this.debug = debug;
   }
@@ -347,24 +261,8 @@ export class ImageUrlMutator {
       url.match(s.matcher)
     ) as UrlSolver | undefined;
 
-    return this.attachSuppressor(
-      match
-        ? await match.solver(url, url.match(match.matcher) as RegExpMatchArray)
-        : url
-    );
-  }
-
-  attachSuppressor(url: string): string {
-    const host = domain(url);
-
-    if (_.indexOf(ImageUrlMutator.SUPPRESSOR_DOMAINS, host) < 0) {
-      return url;
-    }
-
-    const u = new URL(url);
-
-    u.searchParams.set('__x-suppress__', '1');
-
-    return u.toString();
+    return match
+      ? match.solver(url, url.match(match.matcher) as RegExpMatchArray)
+      : url;
   }
 }
