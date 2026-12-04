@@ -74,18 +74,23 @@
   import { Keys } from '../keys';
   import l from '../chat/localize';
 
+  //sorry for importing core here. let's not pretend like this component is going to be used in a site/ build like it was intended for Maya's 2.0 anyway
+  //besides, we're also importing '../chat/localize', so there's already a dependency on the shared chat module
+  import core from '../chat/core';
+
   const dialogStack: Modal[] = [];
   window.addEventListener('keydown', e => {
     if (getKey(e) === Keys.Escape && dialogStack.length > 0)
       dialogStack[dialogStack.length - 1].hideWithCheck();
   });
-  if (process.platform === 'darwin') {
-    window.addEventListener('keydown', e => {
-      if (e.metaKey && e.key == 'w' && dialogStack.length > 0) {
-        dialogStack[dialogStack.length - 1].hideWithCheck();
-      }
-    });
-  }
+  //I think this happens on iPadOS too?
+  //The OS is checked inside the handler because core.platform isn't set yet when this module is first evaluated.
+  window.addEventListener('keydown', e => {
+    if (!e.metaKey || e.key != 'w' || dialogStack.length === 0) return;
+    const os = core.platform?.getCurrentOS();
+    if (os === 'macos' || os === 'ios')
+      dialogStack[dialogStack.length - 1].hideWithCheck();
+  });
   window.addEventListener(
     'backbutton',
     e => {
