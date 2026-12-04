@@ -87,7 +87,7 @@
   //The OS is checked inside the handler because core.platform isn't set yet when this module is first evaluated.
   window.addEventListener('keydown', e => {
     if (!e.metaKey || e.key != 'w' || dialogStack.length === 0) return;
-    const os = core.platform?.getCurrentOS();
+    const os = core.platform?.system.getCurrentOS();
     if (os === 'macos' || os === 'ios')
       dialogStack[dialogStack.length - 1].hideWithCheck();
   });

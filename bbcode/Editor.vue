@@ -248,7 +248,7 @@
         showToolbar: false,
         showFormatting: false,
         shortcutModifierKey:
-          core.platform.getCurrentOS() == 'macos' ? '⌘' : 'Ctrl',
+          core.platform.system.getCurrentOS() == 'macos' ? '⌘' : 'Ctrl',
         parser: undefined as any as BBCodeParser,
         defaultButtons: defaultButtons,
         isShiftPressed: false,
