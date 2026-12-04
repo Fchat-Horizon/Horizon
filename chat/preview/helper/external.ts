@@ -49,12 +49,27 @@ export class ExternalImagePreviewHelper extends ImagePreviewHelper {
 
   private static readonly RESOLVED_CACHE_LIMIT = 200;
 
-  private resolvedMediaUrls = new Map<string, string>();
+  // some links will expire after a certain period of time, so we only hold it in cache for an hour
+  private static readonly RESOLVED_CACHE_TTL = 60 * 60 * 1000;
+
+  private resolvedMediaUrls = new Map<
+    string,
+    { mediaUrl: string; time: number }
+  >();
 
   protected async resolveMediaUrl(url: string): Promise<string> {
     const cached = this.resolvedMediaUrls.get(url);
 
-    if (cached !== undefined) return cached;
+    if (cached) {
+      if (
+        Date.now() - cached.time <
+        ExternalImagePreviewHelper.RESOLVED_CACHE_TTL
+      ) {
+        return cached.mediaUrl;
+      }
+
+      this.resolvedMediaUrls.delete(url);
+    }
 
     const mediaUrl = await this.resolvePreviewMediaUrl(
       await this.urlMutator.resolve(url)
@@ -69,7 +84,7 @@ export class ExternalImagePreviewHelper extends ImagePreviewHelper {
       if (oldest !== undefined) this.resolvedMediaUrls.delete(oldest);
     }
 
-    this.resolvedMediaUrls.set(url, mediaUrl);
+    this.resolvedMediaUrls.set(url, { mediaUrl, time: Date.now() });
 
     return mediaUrl;
   }
