@@ -3121,8 +3121,7 @@
           this.currentSoundThemeDetails = null;
         }
 
-        const perTheme = (this.settings as any).soundThemeSoundVolumes || {};
-        const saved = perTheme[theme] || {};
+        const saved = generalSettings.soundThemeSoundVolumes?.[theme] || {};
         const newMap: { [sound: string]: number } = {};
 
         if (this.currentSoundThemeDetails?.sounds) {
@@ -3146,11 +3145,11 @@
           Math.min(1, Number(this.liveVolumeMap[sound] ?? 1))
         );
         const volumes = generalSettings.soundThemeSoundVolumes || {};
-        if (!volumes[generalSettings.soundTheme]) {
-          volumes[generalSettings.soundTheme] = {};
-        }
-        volumes[generalSettings.soundTheme][sound] = volume;
-        generalSettings.soundThemeSoundVolumes = volumes;
+        const theme = generalSettings.soundTheme;
+        generalSettings.soundThemeSoundVolumes = {
+          ...volumes,
+          [theme]: { ...volumes[theme], [sound]: volume }
+        };
       },
       handlePercentInput(event: Event, sound: string): void {
         const target = event.target as HTMLInputElement;
