@@ -445,9 +445,6 @@
                   <label class="control-label" for="themeVanillaGenders">
                     {{ l('settings.theme.vanillaGenders') }}
                   </label>
-                  <div id="vanillaGendersNote" class="form-text text-muted">
-                    {{ l('settings.theme.vanillaGenders.note') }}
-                  </div>
                 </div>
                 <settings-checkbox
                   v-model="generalSettings.horizonVanillaGenderColors"
@@ -1386,6 +1383,7 @@
             <settings-override
               :label="l('settings.horizonUseColorPicker')"
               :globalValue="settings.horizonUseColorPicker"
+              :description="settings.horizonUseColorPicker.note"
               :overrideValue="characterOverrides.horizonUseColorPicker"
               :usingGlobal="isUsingGlobal()"
               name="horizonUseColorPicker"
@@ -1504,7 +1502,6 @@
             />
             <settings-override
               :label="l('settings.horizon.persistentMemberFilters')"
-              :description="l('settings.horizon.persistentMemberFilters.help')"
               :globalValue="settings.horizonPersistentMemberFilters"
               :overrideValue="characterOverrides.horizonPersistentMemberFilters"
               :usingGlobal="isUsingGlobal()"
