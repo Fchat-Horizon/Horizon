@@ -2493,7 +2493,7 @@
                     class="form-check-label"
                     for="importOverrideFavoriteEicons"
                   >
-                    {{ l('settings.copyField.favouriteEicons ') }}
+                    {{ l('settings.copyField.favouriteEicons') }}
                   </label>
                 </div>
                 <div class="form-check">
