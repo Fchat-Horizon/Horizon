@@ -500,6 +500,7 @@
   "imagePreview.reload": "Reload Image",
   "imagePreview.reset": "Reset Image Viewer",
   "imagePreview.toggleSticky": "Toggle Stickyness",
+  "imagePreview.unavailable": "No preview available",
   "importer.error": "There was an error importing your settings. The defaults will be used.",
   "importer.importCharacter": "slimCat data for this character has been detected on your computer.\nWould you like to import settings and logs?\nThis may take a while.\nAny existing FChat 3.0 data for this character will be overwritten.",
   "importer.importGeneral": "slimCat data has been detected on your computer.\nWould you like to import general settings?",

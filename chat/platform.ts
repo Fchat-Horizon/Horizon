@@ -75,4 +75,11 @@ export interface PlatformServices {
    * @returns A promise that resolves to the parsed JSON.
    */
   fetchPreviewJson(url: string): Promise<unknown>;
+  /**
+   * Listens for responses to the media a link preview's webview loads.
+   * @param listener Called with the webview's WebContents id, and whether the response succeeded.
+   */
+  onPreviewMediaResponse(
+    listener: (webContentsId: number, ok: boolean) => void
+  ): void;
 }

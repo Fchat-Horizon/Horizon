@@ -1123,6 +1123,22 @@ async function onReady(): Promise<void> {
 
     callback({ requestHeaders: headers });
   });
+  // The preview page has no JS, so its embedder learns from here whether the media arrived
+  ses.webRequest.onResponseStarted(details => {
+    if (
+      details.webContentsId === undefined ||
+      (details.resourceType !== 'image' && details.resourceType !== 'media')
+    )
+      return;
+
+    electron.webContents
+      .fromId(details.webContentsId)
+      ?.hostWebContents?.send(
+        'preview-media-response',
+        details.webContentsId,
+        details.statusCode < 400
+      );
+  });
   configurePermissionPolicy(session.defaultSession, 'default');
   configurePermissionPolicy(
     session.fromPartition('persist:fchat'),

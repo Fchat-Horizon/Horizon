@@ -3,14 +3,51 @@ import { ImagePreviewHelper } from './helper';
 import * as _ from 'lodash';
 import core from '../../core';
 
+export interface PreviewPage {
+  mediaUrl?: string;
+  title?: string;
+  description?: string;
+}
+
 export class ExternalImagePreviewHelper extends ImagePreviewHelper {
   protected urlMutator = new ImageUrlMutator(this.parent.debug);
 
+  protected getPageText(
+    document: Document,
+    selectors: string[]
+  ): string | undefined {
+    for (const selector of selectors) {
+      const element = document.querySelector(selector);
+      const text = (
+        element?.getAttribute('content') ?? element?.textContent
+      )?.trim();
+
+      if (text) return text;
+    }
+
+    return undefined;
+  }
+
+  // age gates and login walls are usually titled with just the site's name
+  protected isSiteName(
+    title: string,
+    document: Document,
+    url: string
+  ): boolean {
+    const name = title.toLowerCase().replace(/[^a-z0-9]/g, '');
+
+    return (
+      title === this.getPageText(document, ['meta[property="og:site_name"]']) ||
+      new URL(url).hostname
+        .split('.')
+        .some(label => label.replace(/-/g, '') === name)
+    );
+  }
+
   protected getOpenGraphMediaUrl(
-    html: string,
+    document: Document,
     sourceUrl: string
   ): string | undefined {
-    const document = new DOMParser().parseFromString(html, 'text/html');
     const videoType = document
       .querySelector('meta[property="og:video:type"]')
       ?.getAttribute('content');
@@ -25,7 +62,7 @@ export class ExternalImagePreviewHelper extends ImagePreviewHelper {
           ]
         : []),
       'meta[property="og:image"]',
-      'meta[name="twitter:image"]'
+      'meta[name="twitter:image" i]'
     ];
 
     for (const selector of selectors) {
@@ -52,62 +89,79 @@ export class ExternalImagePreviewHelper extends ImagePreviewHelper {
   // some links will expire after a certain period of time, so we only hold it in cache for an hour
   private static readonly RESOLVED_CACHE_TTL = 60 * 60 * 1000;
 
-  private resolvedMediaUrls = new Map<
+  private resolvedPages = new Map<
     string,
-    { mediaUrl: string; time: number }
+    { page: PreviewPage; time: number }
   >();
 
-  protected async resolveMediaUrl(url: string): Promise<string> {
-    const cached = this.resolvedMediaUrls.get(url);
+  protected async resolvePage(url: string): Promise<PreviewPage> {
+    const cached = this.resolvedPages.get(url);
 
     if (cached) {
       if (
         Date.now() - cached.time <
         ExternalImagePreviewHelper.RESOLVED_CACHE_TTL
       ) {
-        return cached.mediaUrl;
+        return cached.page;
       }
 
-      this.resolvedMediaUrls.delete(url);
+      this.resolvedPages.delete(url);
     }
 
-    const mediaUrl = await this.resolvePreviewMediaUrl(
+    const page = await this.resolvePreviewPage(
       await this.urlMutator.resolve(url)
     );
 
-    if (
-      this.resolvedMediaUrls.size >=
-      ExternalImagePreviewHelper.RESOLVED_CACHE_LIMIT
-    ) {
-      const oldest = this.resolvedMediaUrls.keys().next().value;
+    // a page without media may be behind an age gate or login wall that clears later
+    if (!page.mediaUrl) return page;
 
-      if (oldest !== undefined) this.resolvedMediaUrls.delete(oldest);
+    if (
+      this.resolvedPages.size >= ExternalImagePreviewHelper.RESOLVED_CACHE_LIMIT
+    ) {
+      const oldest = this.resolvedPages.keys().next().value;
+
+      if (oldest !== undefined) this.resolvedPages.delete(oldest);
     }
 
-    this.resolvedMediaUrls.set(url, { mediaUrl, time: Date.now() });
+    this.resolvedPages.set(url, { page, time: Date.now() });
 
-    return mediaUrl;
+    return page;
   }
 
-  protected async resolvePreviewMediaUrl(url: string): Promise<string> {
-    if (this.parent.isMediaUrl(url)) return url;
+  protected async resolvePreviewPage(url: string): Promise<PreviewPage> {
+    if (this.parent.isMediaUrl(url)) return { mediaUrl: url };
 
-    const html = await core.platform.fetchPreviewPage(url);
-    const mediaUrl = this.getOpenGraphMediaUrl(html, url);
+    const document = new DOMParser().parseFromString(
+      await core.platform.fetchPreviewPage(url),
+      'text/html'
+    );
 
-    if (!mediaUrl) {
-      throw new Error('No OpenGraph media found');
-    }
+    const title = this.getPageText(document, [
+      'meta[property="og:title"]',
+      'meta[name="twitter:title" i]',
+      'title'
+    ]);
 
-    return mediaUrl;
+    return {
+      mediaUrl: this.getOpenGraphMediaUrl(document, url),
+      title:
+        title && !this.isSiteName(title, document, url) ? title : undefined,
+      description: this.getPageText(document, [
+        'meta[property="og:description"]',
+        'meta[name="twitter:description" i]',
+        'meta[name="description" i]'
+      ])
+    };
+  }
+
+  protected isVideo(mediaUrl: string): boolean {
+    return /\.(mp4|webm|mov|m4v|ogv|m3u8)$/i.test(new URL(mediaUrl).pathname);
   }
 
   // Media hosts like imgur redirect to their full page when the media URL is loaded as a document
   protected getPreviewPage(mediaUrl: string): string {
     const src = mediaUrl.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
-    const media = /\.(mp4|webm|mov|m4v|ogv|m3u8)$/i.test(
-      new URL(mediaUrl).pathname
-    )
+    const media = this.isVideo(mediaUrl)
       ? `<video src="${src}" autoplay loop muted></video>`
       : `<img src="${src}">`;
     const html =
@@ -135,6 +189,13 @@ export class ExternalImagePreviewHelper extends ImagePreviewHelper {
 
       this.visible = false;
     }
+  }
+
+  reload(): void {
+    if (!this.url) return;
+
+    this.resolvedPages.delete(this.url);
+    this.show(this.url);
   }
 
   getName(): string {
@@ -176,6 +237,7 @@ export class ExternalImagePreviewHelper extends ImagePreviewHelper {
 
     this.url = url;
     this.visible = true;
+    this.parent.page = null;
 
     try {
       this.ratio = null;
@@ -185,9 +247,18 @@ export class ExternalImagePreviewHelper extends ImagePreviewHelper {
 
       // Broken promise chain on purpose
       // tslint:disable-next-line:no-floating-promises
-      void this.resolveMediaUrl(url)
-        .then(async (mediaUrl: string) => {
+      void this.resolvePage(url)
+        .then(async (page: PreviewPage) => {
           if (this.url !== url || !this.visible) return;
+
+          this.parent.page = page;
+
+          const mediaUrl = page.mediaUrl;
+
+          if (!mediaUrl) {
+            this.parent.setState('error');
+            return;
+          }
 
           if (this.debug)
             console.log(
@@ -198,6 +269,22 @@ export class ExternalImagePreviewHelper extends ImagePreviewHelper {
             );
 
           webview.stop();
+
+          // video controls show their own loading indicator once the page is up
+          if (this.isVideo(mediaUrl)) {
+            webview.addEventListener(
+              'dom-ready',
+              () => {
+                if (
+                  this.url === url &&
+                  this.visible &&
+                  this.parent.state === 'loading'
+                )
+                  this.parent.setState('loaded');
+              },
+              { once: true }
+            );
+          }
 
           try {
             // CDNs like phncdn and pximg reject media without the source page as Referer

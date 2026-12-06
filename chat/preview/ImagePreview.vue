@@ -4,39 +4,71 @@
     class="image-preview-wrapper"
     :class="{ interactive: sticky, visible: visible }"
   >
-    <div
-      class="image-preview-toolbar gap-2 p-2 rounded"
-      v-show="sticky || debug"
-    >
-      <a
-        class="btn btn-sm flex-fill"
-        @click="toggleDevMode()"
-        :class="[
-          debug ? 'btn-primary' : 'btn-light',
-          { disabled: !debug && !canDebug }
-        ]"
-        :title="l('imagePreview.debug')"
-        ><i class="fa fa-terminal"></i
-      ></a>
-      <a
-        class="btn btn-sm btn-light flex-fill"
-        @click="reloadUrl()"
-        :title="l('imagePreview.reload')"
-        ><i class="fa fa-redo-alt"></i
-      ></a>
-      <a
-        class="btn btn-sm btn-light flex-fill"
-        @click="reset()"
-        :title="l('imagePreview.reset')"
-        ><i class="fa fa-recycle"></i
-      ></a>
-      <a
-        class="btn btn-sm flex-fill"
-        @click="toggleStickyMode()"
-        :class="sticky ? 'btn-primary' : 'btn-light'"
-        :title="l('imagePreview.toggleSticky')"
-        ><i class="fa fa-thumbtack"></i
-      ></a>
+    <div class="image-preview-overlay">
+      <div
+        class="image-preview-toolbar gap-2 p-2 rounded"
+        v-show="sticky || debug"
+      >
+        <a
+          class="btn btn-sm flex-fill"
+          @click="toggleDevMode()"
+          :class="[
+            debug ? 'btn-primary' : 'btn-light',
+            { disabled: !debug && !canDebug }
+          ]"
+          :title="l('imagePreview.debug')"
+          ><i class="fa fa-terminal"></i
+        ></a>
+        <a
+          class="btn btn-sm btn-light flex-fill"
+          @click="reloadUrl()"
+          :title="l('imagePreview.reload')"
+          ><i class="fa fa-redo-alt"></i
+        ></a>
+        <a
+          class="btn btn-sm btn-light flex-fill"
+          @click="reset()"
+          :title="l('imagePreview.reset')"
+          ><i class="fa fa-recycle"></i
+        ></a>
+        <a
+          class="btn btn-sm flex-fill"
+          @click="toggleStickyMode()"
+          :class="sticky ? 'btn-primary' : 'btn-light'"
+          :title="l('imagePreview.toggleSticky')"
+          ><i class="fa fa-thumbtack"></i
+        ></a>
+      </div>
+
+      <div
+        class="image-preview-status rounded gap-1"
+        :class="{ 'image-preview-page p-3 fs-6 text-break': shouldShowError }"
+        v-show="shouldShowSpinner || shouldShowError"
+      >
+        <div class="spinner-border" v-show="shouldShowSpinner"></div>
+        <template v-if="shouldShowError">
+          <div
+            class="image-preview-page-title fs-5 fw-bold"
+            v-if="page && page.title"
+          >
+            {{ page.title }}
+          </div>
+          <div
+            class="image-preview-page-title fs-5 fw-bold"
+            v-else-if="!hasPageText"
+          >
+            <i class="fas fa-times redText"></i>
+            {{ l('imagePreview.unavailable') }}
+          </div>
+          <div
+            class="image-preview-page-description opacity-75"
+            v-if="page && page.description"
+          >
+            {{ page.description }}
+          </div>
+          <div class="image-preview-page-url small opacity-50">{{ url }}</div>
+        </template>
+      </div>
     </div>
 
     <webview
@@ -47,6 +79,7 @@
       id="image-preview-ext"
       ref="imagePreviewExt"
       class="image-preview-external"
+      :class="{ invisible: state === 'error' }"
       :style="previewStyles.ExternalImagePreviewHelper"
     >
     </webview>
@@ -60,13 +93,6 @@
       :style="previewStyles.CharacterPreviewHelper"
       ref="characterPreview"
     ></character-preview>
-
-    <i
-      id="preview-spinner"
-      class="fas fa-circle-notch fa-spin"
-      v-show="shouldShowSpinner"
-    ></i>
-    <i id="preview-error" class="fas fa-times" v-show="shouldShowError"></i>
   </div>
 </template>
 
@@ -88,6 +114,7 @@
 
   import CharacterPreview from './CharacterPreview.vue';
   import l from '../localize';
+  import { PreviewPage } from './helper/external';
 
   type TimerHandle = ReturnType<typeof setTimeout>;
 
@@ -121,6 +148,7 @@
         sticky: false,
         debug: false,
         state: 'hidden',
+        page: null as PreviewPage | null,
         shouldShowSpinner: false,
         shouldShowError: true,
         canDebug: false,
@@ -181,9 +209,9 @@
 
       const webview = this.getWebview();
 
-      webview.addEventListener('did-finish-load', () =>
-        this.setState('loaded')
-      );
+      webview.addEventListener('did-finish-load', () => {
+        if (this.state === 'loading') this.setState('loaded');
+      });
 
       webview.addEventListener('did-fail-load', (event: Event) => {
         const e = event as DidFailLoadEvent;
@@ -191,6 +219,11 @@
         if (e.isMainFrame && e.errorCode !== -3 && this.state !== 'loaded') {
           this.setState('error');
         }
+      });
+
+      core.platform.onPreviewMediaResponse((webContentsId, ok) => {
+        if (this.visible && webContentsId === webview.getWebContentsId())
+          this.setState(ok ? 'loaded' : 'error');
       });
 
       setInterval(() => {
@@ -223,6 +256,11 @@
       window.addEventListener('pointermove', this.pointerMoveListener, {
         passive: true
       });
+    },
+    computed: {
+      hasPageText(): boolean {
+        return !!(this.page && (this.page.title || this.page.description));
+      }
     },
     beforeDestroy(): void {
       this.cancelExitTimer();
@@ -481,12 +519,13 @@
       reloadUrl(): void {
         const helper = this.previewManager.getVisiblePreview();
 
-        if (!helper || !helper.usesWebView()) {
+        if (!(helper instanceof ExternalImagePreviewHelper)) {
           return;
         }
 
-        // helper.reload();
-        this.getWebview().reload();
+        // reloading does a full lookup in case a stale URL was cached and needs to be refetched
+        this.setState('loading');
+        helper.reload();
       },
       getWebview(): Electron.WebviewTag {
         return this.$refs.imagePreviewExt as Electron.WebviewTag;
@@ -540,7 +579,7 @@
       },
       testSpinner(): boolean {
         return this.visibleSince > 0
-          ? this.state === 'loading' && Date.now() - this.visibleSince > 1000
+          ? this.state === 'loading' && Date.now() - this.visibleSince > 250
           : false;
       },
       testError(): boolean {
@@ -570,8 +609,8 @@
     z-index: 10000;
     display: none;
     position: absolute;
-    left: 0;
-    top: 0;
+    left: 1rem;
+    top: 1rem;
     width: 50%;
     height: 70%;
     pointer-events: none;
@@ -618,41 +657,63 @@
       // background-color: black;
     }
 
-    .image-preview-toolbar {
+    .image-preview-overlay {
       display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
       position: absolute;
       left: 0;
       top: 0;
-      margin: 1rem;
-      width: 15rem;
-      -webkit-backdrop-filter: blur(10px);
-      backdrop-filter: blur(10px);
-      box-shadow: var(--bs-box-shadow-sm);
+      margin: 0.5rem;
+      width: 20rem;
       z-index: 1000;
     }
 
-    #preview-spinner {
-      color: white;
-      opacity: 0.5;
-      transition:
-        visibility 0.25s,
-        opacity 0.25s;
-      font-size: 30pt;
-      position: absolute;
-      left: 1rem;
-      top: 1rem;
-      transform: translateX(-50%), translateY(-50%);
-      text-shadow: 0 0 2px #b3b3b3;
+    .image-preview-toolbar,
+    .image-preview-status {
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--bs-box-shadow-sm);
     }
 
-    #preview-error {
-      color: red;
-      transition: all 0.25s;
-      font-size: 180pt;
-      position: absolute;
-      left: 2rem;
-      top: 0;
-      opacity: 0.8;
+    .image-preview-toolbar {
+      display: flex;
+    }
+
+    .image-preview-status {
+      height: 7rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--bs-body-color);
+
+      &.image-preview-page {
+        height: auto;
+        align-items: stretch;
+      }
+
+      .image-preview-page-title,
+      .image-preview-page-description,
+      .image-preview-page-url {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .image-preview-page-title,
+      .image-preview-page-url {
+        -webkit-line-clamp: 2;
+      }
+
+      .image-preview-page-description {
+        -webkit-line-clamp: 4;
+      }
+
+      .spinner-border {
+        width: 3.5rem;
+        height: 3.5rem;
+      }
     }
   }
 </style>

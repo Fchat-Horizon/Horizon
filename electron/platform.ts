@@ -61,4 +61,14 @@ export default class ElectronPlatformService implements PlatformServices {
   async fetchPreviewJson(url: string): Promise<unknown> {
     return electron.ipcRenderer.invoke('preview-fetch-json', url);
   }
+
+  onPreviewMediaResponse(
+    listener: (webContentsId: number, ok: boolean) => void
+  ): void {
+    electron.ipcRenderer.on(
+      'preview-media-response',
+      (_event, webContentsId: number, ok: boolean) =>
+        listener(webContentsId, ok)
+    );
+  }
 }
