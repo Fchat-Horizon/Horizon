@@ -5,6 +5,8 @@ import core from '../../core';
 
 export interface PreviewPage {
   mediaUrl?: string;
+  // og:video URLs sometimes have no file extension to tell them apart
+  video?: boolean;
   title?: string;
   description?: string;
 }
@@ -28,7 +30,7 @@ export class ExternalImagePreviewHelper extends ImagePreviewHelper {
     return undefined;
   }
 
-  // age gates and login walls are usually titled with just the site's name
+  // age gates and login walls are usually titled with just the site's name. we don't need to show those
   protected isSiteName(
     title: string,
     document: Document,
@@ -44,28 +46,28 @@ export class ExternalImagePreviewHelper extends ImagePreviewHelper {
     );
   }
 
-  protected getOpenGraphMediaUrl(
+  protected getOpenGraphMedia(
     document: Document,
     sourceUrl: string
-  ): string | undefined {
+  ): PreviewPage {
     const videoType = document
       .querySelector('meta[property="og:video:type"]')
       ?.getAttribute('content');
     // * YouTube and others publish an embed page as og:video (type text/html)
     const videoIsMedia = !videoType || videoType.startsWith('video/');
-    const selectors = [
-      ...(videoIsMedia
-        ? [
-            'meta[property="og:video:secure_url"]',
-            'meta[property="og:video:url"]',
-            'meta[property="og:video"]'
-          ]
-        : []),
+    const videoSelectors = videoIsMedia
+      ? [
+          'meta[property="og:video:secure_url"]',
+          'meta[property="og:video:url"]',
+          'meta[property="og:video"]'
+        ]
+      : [];
+
+    for (const selector of [
+      ...videoSelectors,
       'meta[property="og:image"]',
       'meta[name="twitter:image" i]'
-    ];
-
-    for (const selector of selectors) {
+    ]) {
       const content = document.querySelector(selector)?.getAttribute('content');
 
       if (!content) continue;
@@ -74,14 +76,18 @@ export class ExternalImagePreviewHelper extends ImagePreviewHelper {
         const mediaUrl = new URL(content, sourceUrl);
 
         if (mediaUrl.protocol === 'http:' || mediaUrl.protocol === 'https:') {
-          return mediaUrl.href;
+          return {
+            mediaUrl: mediaUrl.href,
+            video:
+              videoSelectors.includes(selector) || this.isVideo(mediaUrl.href)
+          };
         }
       } catch (err) {
         if (this.debug) console.warn('imagePreview.url.invalid', content);
       }
     }
 
-    return undefined;
+    return {};
   }
 
   private static readonly RESOLVED_CACHE_LIMIT = 200;
@@ -129,7 +135,8 @@ export class ExternalImagePreviewHelper extends ImagePreviewHelper {
   }
 
   protected async resolvePreviewPage(url: string): Promise<PreviewPage> {
-    if (this.parent.isMediaUrl(url)) return { mediaUrl: url };
+    if (this.parent.isMediaUrl(url))
+      return { mediaUrl: url, video: this.isVideo(url) };
 
     const document = new DOMParser().parseFromString(
       await core.platform.fetchPreviewPage(url),
@@ -143,7 +150,7 @@ export class ExternalImagePreviewHelper extends ImagePreviewHelper {
     ]);
 
     return {
-      mediaUrl: this.getOpenGraphMediaUrl(document, url),
+      ...this.getOpenGraphMedia(document, url),
       title:
         title && !this.isSiteName(title, document, url) ? title : undefined,
       description: this.getPageText(document, [
@@ -159,9 +166,9 @@ export class ExternalImagePreviewHelper extends ImagePreviewHelper {
   }
 
   // Media hosts like imgur redirect to their full page when the media URL is loaded as a document
-  protected getPreviewPage(mediaUrl: string): string {
+  protected getPreviewPage(mediaUrl: string, video: boolean): string {
     const src = mediaUrl.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
-    const media = this.isVideo(mediaUrl)
+    const media = video
       ? `<video src="${src}" autoplay loop muted></video>`
       : `<img src="${src}">`;
     const html =
@@ -253,7 +260,7 @@ export class ExternalImagePreviewHelper extends ImagePreviewHelper {
 
           this.parent.page = page;
 
-          const mediaUrl = page.mediaUrl;
+          const { mediaUrl, video = false } = page;
 
           if (!mediaUrl) {
             this.parent.setState('error');
@@ -271,7 +278,7 @@ export class ExternalImagePreviewHelper extends ImagePreviewHelper {
           webview.stop();
 
           // video controls show their own loading indicator once the page is up
-          if (this.isVideo(mediaUrl)) {
+          if (video) {
             webview.addEventListener(
               'dom-ready',
               () => {
@@ -288,7 +295,7 @@ export class ExternalImagePreviewHelper extends ImagePreviewHelper {
 
           try {
             // CDNs like phncdn and pximg reject media without the source page as Referer
-            await webview.loadURL(this.getPreviewPage(mediaUrl), {
+            await webview.loadURL(this.getPreviewPage(mediaUrl, video), {
               baseURLForDataURL: url
             });
           } catch (err) {
