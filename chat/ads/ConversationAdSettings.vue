@@ -88,7 +88,6 @@
   import l from '../localize';
   import { Editor } from '../bbcode';
   import core from '../core';
-  import { Dialog } from '../../helpers/dialog';
   import _ from 'lodash';
 
   export default CustomDialog.extend({
@@ -136,8 +135,8 @@
       addAd(): void {
         this.ads.push('');
       },
-      removeAd(index: number): void {
-        if (Dialog.confirmDialog(l('admgr.confirmRemoveAd'))) {
+      async removeAd(index: number): Promise<void> {
+        if (await core.platform.dialogs.confirm(l('admgr.confirmRemoveAd'))) {
           this.ads.splice(index, 1);
         }
       },

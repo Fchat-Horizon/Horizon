@@ -124,7 +124,6 @@
   } from './channelDragDropHighlight';
   import { Conversation } from './interfaces';
   import l from './localize';
-  import { Dialog } from '../helpers/dialog';
 
   const unreadClasses = {
     [Conversation.UnreadState.None]: '',
@@ -272,13 +271,13 @@
       cancelRename() {
         this.renaming = false;
       },
-      deleteGroup(e: MouseEvent) {
+      async deleteGroup(e: MouseEvent) {
         if (
           e.getModifierState('Shift') ||
           this.group.channels.length < 1 ||
-          Dialog.confirmDialog(
+          (await core.platform.dialogs.confirm(
             l('channel.group.delete.confirm', { name: this.group.name || '' })
-          )
+          ))
         ) {
           core.conversations.deleteChannelGroup(this.group.id);
         }

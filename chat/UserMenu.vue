@@ -113,7 +113,6 @@
     profileLink
   } from './common';
   import core from './core';
-  import { Dialog } from '../helpers/dialog';
   import { Channel, Character } from './interfaces';
   import l from './localize';
   import ReportDialog from './ReportDialog.vue';
@@ -382,21 +381,26 @@
           character: this.character!.name
         });
       },
-      channelBan(): void {
+      async channelBan(): Promise<void> {
+        // If we don't do this, we can run into dumb issues where you can alt+↑/↓ between channels to try and ban someone from another room
+        // or you can get dumb shit where the dialog stays open, the user somehow requests another user to be banned and then they start mixing users up
+        const channel = this.channel;
+        const character = this.character;
         if (
           this.displayName &&
-          this.channel &&
-          Dialog.confirmDialog(
+          channel &&
+          character &&
+          (await core.platform.dialogs.confirm(
             l('user.channelBan.confirm', {
               character: this.displayName,
-              channel: this.channel.name
+              channel: channel.name
             }),
-            true
-          )
+            { defaultNo: true }
+          ))
         ) {
           core.connection.send('CBU', {
-            channel: this.channel!.id,
-            character: this.character!.name
+            channel: channel.id,
+            character: character.name
           });
         }
       },
