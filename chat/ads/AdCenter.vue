@@ -79,7 +79,6 @@
   import l from '../localize';
   import { Editor } from '../bbcode';
   import core from '../core';
-  import { Dialog } from '../../helpers/dialog';
   import InputTag from 'vue-input-tag';
   import { Ad } from './ad-center';
   import _ from 'lodash';
@@ -119,8 +118,8 @@
           tags: []
         });
       },
-      removeAd(index: number): void {
-        if (Dialog.confirmDialog(l('admgr.confirmRemoveAd'))) {
+      async removeAd(index: number): Promise<void> {
+        if (await core.platform.dialogs.confirm(l('admgr.confirmRemoveAd'))) {
           this.ads.splice(index, 1);
         }
       },

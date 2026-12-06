@@ -9,6 +9,19 @@ export interface FilePickerOptions {
   extensions?: string[];
 }
 
+/**
+ * Options to be passed to a confirmation dialog.
+ * This is implemented as a specific interface instead of a single variable,
+ * because in the future we might want to selectively override certain fields as well (title?).
+ */
+export interface ConfirmOptions {
+  /**
+   * Makes "No" the default button instead of "Yes".
+   * Assume this either selects the button by default, or highlights it with a different colour depending on the platform.
+   */
+  defaultNo?: boolean;
+}
+
 export interface SpellcheckLanguage {
   code: string;
   name: string;
@@ -63,6 +76,13 @@ export interface DialogService {
    * @returns A promise that resolves to the selected file path, or undefined if the user cancels the operation.
    */
   selectFile(options?: FilePickerOptions): Promise<string | undefined>;
+  /**
+   * Asks the user a yes/no question.
+   * @param message The question to show.
+   * @param options Optional configuration, such as which button is the default.
+   * @returns A promise that resolves to true if the user chose "Yes", or false if they chose "No" or dismissed the dialog.
+   */
+  confirm(message: string, options?: ConfirmOptions): Promise<boolean>;
 }
 
 /**

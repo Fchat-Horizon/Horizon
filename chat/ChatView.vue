@@ -460,7 +460,6 @@
   import PrivateConversation = Conversation.PrivateConversation;
   import * as _ from 'lodash';
   import NoteStatus from '../site/NoteStatus.vue';
-  import { Dialog } from '../helpers/dialog';
   import AdCenterDialog from './ads/AdCenter.vue';
   import AdLauncherDialog from './ads/AdLauncher.vue';
   import ChannelGroupSection from './ChannelGroupSection.vue';
@@ -988,8 +987,8 @@
         );
       },
 
-      logOut(): void {
-        if (Dialog.confirmDialog(l('chat.confirmLeave')))
+      async logOut(): Promise<void> {
+        if (await core.platform.dialogs.confirm(l('chat.confirmLeave')))
           core.connection.close();
       },
 

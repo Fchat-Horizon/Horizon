@@ -127,7 +127,7 @@
 
 <script lang="ts">
   import CustomDialog from '../../components/custom_dialog';
-  import { Dialog } from '../../helpers/dialog';
+  import core from '../../chat/core';
   import Modal from '../../components/Modal.vue';
   import * as Utils from '../utils';
   import { methods } from './data_store';
@@ -182,7 +182,7 @@
       },
       async dissolve(friendship: Friend): Promise<void> {
         if (
-          Dialog.confirmDialog(
+          await core.platform.dialogs.confirm(
             l('friends.remove.confirm', { character: friendship.target.name })
           )
         ) {

@@ -25,7 +25,6 @@
     ContextMenuItemProps
   } from '../components/CustomContextMenu.vue';
   import l from './localize';
-  import { Dialog } from '../helpers/dialog';
   import core from './core';
 
   export default Vue.extend({
@@ -112,16 +111,16 @@
             label: l('channel.group.delete'),
             iconClass: 'fas fa-fw fa-trash',
             dangerous: true,
-            onClick: () => {
+            onClick: async () => {
+              const group = this.channelGroup;
+              if (!group) return;
               if (
-                (this.channelGroup && this.channelGroup?.channels.length < 1) ||
-                Dialog.confirmDialog(
-                  l('channel.group.delete.confirm', {
-                    name: this.channelGroup?.name || ''
-                  })
-                )
+                group.channels.length < 1 ||
+                (await core.platform.dialogs.confirm(
+                  l('channel.group.delete.confirm', { name: group.name || '' })
+                ))
               ) {
-                core.conversations.deleteChannelGroup(this.channelGroup!.id);
+                core.conversations.deleteChannelGroup(group.id);
                 this.close();
               }
             }

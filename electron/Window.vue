@@ -171,7 +171,7 @@
   import { getSafeLanguages, updateSupportedLanguages } from './language';
   import log from 'electron-log';
   import { setLogLevel } from './logging';
-  import { Dialog } from '../helpers/dialog';
+  import { Dialog } from './dialog';
 
   const browserWindow = remote.getCurrentWindow();
 

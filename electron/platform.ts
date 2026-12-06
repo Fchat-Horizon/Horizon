@@ -2,6 +2,7 @@ import * as electron from 'electron';
 import * as remote from '@electron/remote';
 import { GeneralSettings } from '../chat/general-settings';
 import {
+  ConfirmOptions,
   DialogService,
   DirectoryPickerOptions,
   FilePickerOptions,
@@ -12,6 +13,7 @@ import {
   SystemService
 } from '../chat/platform';
 import { formatLanguage } from '../chat/languages';
+import { Dialog } from './dialog';
 
 class ElectronSettingsService implements SettingsService {
   async saveGeneralSettings(settings: GeneralSettings): Promise<void> {
@@ -44,6 +46,13 @@ class ElectronDialogService implements DialogService {
   ): Promise<string | undefined> {
     const result = await electron.ipcRenderer.invoke('browser-option-browse');
     return typeof result === 'string' && result.length > 0 ? result : undefined;
+  }
+
+  async confirm(
+    message: string,
+    options: ConfirmOptions = {}
+  ): Promise<boolean> {
+    return Dialog.confirm(message, options.defaultNo);
   }
 }
 
