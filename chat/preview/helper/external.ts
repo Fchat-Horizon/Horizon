@@ -162,7 +162,9 @@ export class ExternalImagePreviewHelper extends ImagePreviewHelper {
   }
 
   protected isVideo(mediaUrl: string): boolean {
-    return /\.(mp4|webm|mov|m4v|ogv|m3u8)$/i.test(new URL(mediaUrl).pathname);
+    return /\.(mp4|webm|mov|mkv|m4v|ogv|m3u8)$/i.test(
+      new URL(mediaUrl).pathname
+    );
   }
 
   // Media hosts like imgur redirect to their full page when the media URL is loaded as a document

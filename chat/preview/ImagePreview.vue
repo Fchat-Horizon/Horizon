@@ -74,7 +74,6 @@
     <webview
       src="about:blank"
       webpreferences="contextIsolation,sandbox,disableDialogs,webSecurity,javascript=no"
-      enableremotemodule="false"
       partition="persist:adblocked"
       id="image-preview-ext"
       ref="imagePreviewExt"
@@ -300,18 +299,15 @@
           '.png',
           '.gif',
           '.webp',
+          '.avif',
           '.svg',
           '.bmp',
           '.ico',
           '.mp4',
           '.webm',
           '.mov',
-          '.avi',
           '.mkv',
-          '.flv',
-          '.wmv',
           '.m4v',
-          '.3gp',
           '.ogv',
           '.m3u8',
           '@jpeg'
