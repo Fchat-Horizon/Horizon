@@ -1,5 +1,5 @@
 import _ from 'lodash';
-import log from 'electron-log'; //tslint:disable-line:match-default-export-name
+import log from '../helpers/log';
 import throat from 'throat';
 import { NoteChecker } from './note-checker';
 
