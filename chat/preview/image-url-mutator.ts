@@ -45,18 +45,13 @@ export class ImageUrlMutator {
           //Everything else is just sanity checking
           const photoNum = match[3] ? Number.parseInt(match[3]) : 1; // default to 1 if not provided
           const photoIndex = photoNum - 1;
-          const imageUrl = _.get(
-            result,
-            `data.tweet.media.photos.${photoIndex}.url`,
-            null
-          );
+          // quote tweets without media of their own show the quoted tweet's media
+          const tweet = result.data.tweet;
+          const media = tweet?.media ?? tweet?.quote?.media;
+          const imageUrl = _.get(media, `photos.${photoIndex}.url`, null);
 
           if (!imageUrl) {
-            const videoUrl = _.get(
-              result,
-              'data.tweet.media.videos.0.url',
-              null
-            );
+            const videoUrl = _.get(media, 'videos.0.url', null);
             if (!videoUrl) {
               return url;
             }
