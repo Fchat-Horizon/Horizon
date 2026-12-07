@@ -78,6 +78,13 @@ export class ImageUrlMutator {
       }
     );
 
+    // pbs.twimg media links put the extension in the query
+    this.add(
+      /^https?:\/\/pbs\.twimg\.com\/media\/([\w-]+)\?(?:.*&)?format=(\w+)/,
+      async (url: string, match: RegExpMatchArray): Promise<string> =>
+        `https://pbs.twimg.com/media/${match[1]}.${match[2]}?name=${new URL(url).searchParams.get('name') ?? 'large'}`
+    );
+
     // bluesky uses opengraph for SFW posts, but we need to use the API for NSFW posts. please god don't shut down the API
     this.add(
       /^https?:\/\/(?:[\w-]*bsky|bskye|bskyx|bskx|bsyy)\.app\/profile\/([\w.:-]+)\/post\/(\w+)/,
