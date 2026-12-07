@@ -158,6 +158,7 @@
         mouseMoveToken: 0,
         pointerMoveListener: null as EventListener | null,
         shouldDismiss: false,
+        hoverSource: null as Element | null,
         visibleSince: 0,
         previewStyles: {} as Record<string, RenderStyle>
       };
@@ -182,6 +183,11 @@
         }
 
         this.show(url);
+
+        if (this.url === url) {
+          const hovered = document.querySelectorAll(':hover');
+          this.hoverSource = hovered[hovered.length - 1] ?? null;
+        }
       });
 
       EventBus.$on(
@@ -226,6 +232,15 @@
       });
 
       setInterval(() => {
+        // i could only replicate #1097 twice intentionally, but this seems to fix it
+        if (
+          this.url &&
+          this.hoverSource &&
+          this.hasMouseMovedSince() &&
+          !this.hoverSource.matches(':hover')
+        )
+          this.dismiss(this.url);
+
         if (
           (this.visible && !this.exitInterval && !this.shouldDismiss) ||
           this.interval
@@ -343,6 +358,7 @@
         this.cancelExitTimer();
 
         this.url = null;
+        this.hoverSource = null;
         this.visible = false;
 
         this.previewManager.hide();
