@@ -82,4 +82,11 @@ export interface PlatformServices {
   onPreviewMediaResponse(
     listener: (webContentsId: number, ok: boolean) => void
   ): void;
+  /**
+   * Listens for the size the media in a link preview's webview is shown at.
+   * @param listener Called with the webview's WebContents id, and the media's width and height in CSS pixels.
+   */
+  onPreviewMediaSize(
+    listener: (webContentsId: number, width: number, height: number) => void
+  ): void;
 }

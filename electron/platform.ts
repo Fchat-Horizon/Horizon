@@ -71,4 +71,14 @@ export default class ElectronPlatformService implements PlatformServices {
         listener(webContentsId, ok)
     );
   }
+
+  onPreviewMediaSize(
+    listener: (webContentsId: number, width: number, height: number) => void
+  ): void {
+    electron.ipcRenderer.on(
+      'preview-media-size',
+      (_event, webContentsId: number, width: number, height: number) =>
+        listener(webContentsId, width, height)
+    );
+  }
 }

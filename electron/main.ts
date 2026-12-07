@@ -1126,6 +1126,33 @@ async function onReady(): Promise<void> {
         details.statusCode < 400
       );
   });
+  // the preview page has no JS, so main reads the media's shown size for pinned previews
+  app.on('web-contents-created', (_event, contents) => {
+    if (contents.getType() !== 'webview') return;
+
+    const sendSize = async () => {
+      const size = await contents
+        .executeJavaScriptInIsolatedWorld(1, [
+          {
+            code: `(media => {
+              if (!media || !(media.naturalWidth || media.videoWidth)) return null;
+              return [media.offsetWidth, media.offsetHeight];
+            })(document.querySelector('img, video'))`
+          }
+        ])
+        .catch(() => null);
+
+      if (size)
+        contents.hostWebContents?.send(
+          'preview-media-size',
+          contents.id,
+          ...size
+        );
+    };
+
+    contents.on('did-finish-load', sendSize);
+    contents.on('media-started-playing', sendSize);
+  });
   configurePermissionPolicy(session.defaultSession, 'default');
   configurePermissionPolicy(
     session.fromPartition('persist:fchat'),

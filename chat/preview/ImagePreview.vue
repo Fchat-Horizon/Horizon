@@ -231,6 +231,18 @@
           this.setState(ok ? 'loaded' : 'error');
       });
 
+      core.platform.onPreviewMediaSize((webContentsId, width, height) => {
+        if (this.visible && webContentsId === webview.getWebContentsId())
+          this.previewStyles = {
+            ...this.previewStyles,
+            ExternalImagePreviewHelper: {
+              ...this.previewStyles.ExternalImagePreviewHelper,
+              width: `${width}px`,
+              height: `${height}px`
+            }
+          };
+      });
+
       setInterval(() => {
         // i could only replicate #1097 twice intentionally, but this seems to fix it
         if (
