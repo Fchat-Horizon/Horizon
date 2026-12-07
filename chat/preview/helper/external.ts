@@ -7,6 +7,7 @@ export interface PreviewPage {
   mediaUrl?: string;
   // og:video URLs sometimes have no file extension to tell them apart
   video?: boolean;
+  source?: string;
   title?: string;
   description?: string;
 }
@@ -114,9 +115,12 @@ export class ExternalImagePreviewHelper extends ImagePreviewHelper {
       this.resolvedPages.delete(url);
     }
 
-    const page = await this.resolvePreviewPage(
-      await this.urlMutator.resolve(url)
-    );
+    // solvers can hand off to another site's page (reddit link posts > redgifs). we need to pass on the referer
+    const resolved = await this.urlMutator.resolve(url);
+    const page = {
+      ...(await this.resolvePreviewPage(resolved)),
+      source: this.parent.isMediaUrl(resolved) ? url : resolved
+    };
 
     // a page without media may be behind an age gate or login wall that clears later
     if (!page.mediaUrl) return page;
@@ -298,7 +302,7 @@ export class ExternalImagePreviewHelper extends ImagePreviewHelper {
           try {
             // CDNs like phncdn and pximg reject media without the source page as Referer
             await webview.loadURL(this.getPreviewPage(mediaUrl, video), {
-              baseURLForDataURL: url
+              baseURLForDataURL: page.source ?? url
             });
           } catch (err) {
             const previewLoaded = this.parent.state === 'loaded';

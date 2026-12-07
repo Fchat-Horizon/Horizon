@@ -178,6 +178,68 @@ export class ImageUrlMutator {
       }
     );
 
+    // reddit posts have no OG tags, but the embed page lists their media without JS.
+    // i already didn't like reddit that much, but now i hate it even more
+    this.add(
+      /^https?:\/\/(?:\w+\.)?reddit\.com\/(r|u|user)\/([\w-]+)\/(comments|s)\/(\w+)/,
+      async (url: string, match: RegExpMatchArray): Promise<string> => {
+        try {
+          const path =
+            match[3] === 's'
+              ? new DOMParser()
+                  .parseFromString(
+                    await core.platform.fetchPreviewPage(url),
+                    'text/html'
+                  )
+                  .querySelector('form[action*="/comments/"]')
+                  ?.getAttribute('action')
+              : `/${match[1] === 'r' ? 'r' : 'user'}/${match[2]}/comments/${match[4]}/`;
+
+          if (!path) return url;
+
+          const document = new DOMParser().parseFromString(
+            await core.platform.fetchPreviewPage(
+              `https://embed.reddit.com${path}`
+            ),
+            'text/html'
+          );
+          const post = JSON.parse(
+            document
+              .querySelector('shreddit-screenview-data')
+              ?.getAttribute('data') ?? '{}'
+          ).post;
+
+          // ready-made mp4s, smallest first. link posts to video sites like redgifs get them too
+          const videos = document
+            .querySelector('shreddit-player')
+            ?.getAttribute('packaged-media-json');
+
+          if (videos)
+            return JSON.parse(videos).playbackMp4s.permutations.pop().source
+              .url;
+
+          if (post?.type === 'gallery')
+            return (
+              document
+                .querySelector('gallery-carousel li img')
+                ?.getAttribute('srcset')
+                ?.split(',')
+                .pop()
+                ?.trim()
+                .split(' ')[0] ?? url
+            );
+
+          // other links are previewed from that site's page, and text posts link back to themselves
+          return post?.url && !post.url.includes('reddit.com/')
+            ? post.url
+            : url;
+        } catch (err) {
+          console.error('imagePreview.url.reddit.failed', url, err);
+          return url;
+        }
+      }
+    );
+
     this.add(
       /^https?:\/\/(?:www\.)?pixiv\.net\/(?:[a-z]{2}\/)?artworks\/(\d+)/,
       async (url: string, match: RegExpMatchArray): Promise<string> => {
