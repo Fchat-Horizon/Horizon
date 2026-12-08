@@ -427,8 +427,7 @@ async function startChat(): Promise<void> {
   new Index({
     el: '#app',
     data: {
-      settings,
-      hasCompletedUpgrades: JSON.parse(params['hasCompletedUpgrades']!)
+      settings
     }
   });
 

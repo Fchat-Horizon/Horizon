@@ -445,9 +445,6 @@
                   <label class="control-label" for="themeVanillaGenders">
                     {{ l('settings.theme.vanillaGenders') }}
                   </label>
-                  <div id="vanillaGendersNote" class="form-text text-muted">
-                    {{ l('settings.theme.vanillaGenders.note') }}
-                  </div>
                 </div>
                 <settings-checkbox
                   v-model="generalSettings.horizonVanillaGenderColors"
@@ -1384,6 +1381,7 @@
             <settings-override
               :label="l('settings.horizonUseColorPicker')"
               :globalValue="settings.horizonUseColorPicker"
+              :description="settings.horizonUseColorPicker.note"
               :overrideValue="characterOverrides.horizonUseColorPicker"
               :usingGlobal="isUsingGlobal()"
               name="horizonUseColorPicker"
@@ -1502,7 +1500,6 @@
             />
             <settings-override
               :label="l('settings.horizon.persistentMemberFilters')"
-              :description="l('settings.horizon.persistentMemberFilters.help')"
               :globalValue="settings.horizonPersistentMemberFilters"
               :overrideValue="characterOverrides.horizonPersistentMemberFilters"
               :usingGlobal="isUsingGlobal()"
@@ -2494,7 +2491,7 @@
                     class="form-check-label"
                     for="importOverrideFavoriteEicons"
                   >
-                    {{ l('settings.copyField.favouriteEicons ') }}
+                    {{ l('settings.copyField.favouriteEicons') }}
                   </label>
                 </div>
                 <div class="form-check">
@@ -3122,8 +3119,7 @@
           this.currentSoundThemeDetails = null;
         }
 
-        const perTheme = (this.settings as any).soundThemeSoundVolumes || {};
-        const saved = perTheme[theme] || {};
+        const saved = generalSettings.soundThemeSoundVolumes?.[theme] || {};
         const newMap: { [sound: string]: number } = {};
 
         if (this.currentSoundThemeDetails?.sounds) {
@@ -3147,11 +3143,11 @@
           Math.min(1, Number(this.liveVolumeMap[sound] ?? 1))
         );
         const volumes = generalSettings.soundThemeSoundVolumes || {};
-        if (!volumes[generalSettings.soundTheme]) {
-          volumes[generalSettings.soundTheme] = {};
-        }
-        volumes[generalSettings.soundTheme][sound] = volume;
-        generalSettings.soundThemeSoundVolumes = volumes;
+        const theme = generalSettings.soundTheme;
+        generalSettings.soundThemeSoundVolumes = {
+          ...volumes,
+          [theme]: { ...volumes[theme], [sound]: volume }
+        };
       },
       handlePercentInput(event: Event, sound: string): void {
         const target = event.target as HTMLInputElement;
