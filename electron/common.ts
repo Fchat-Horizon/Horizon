@@ -74,6 +74,7 @@ export class GeneralSettings implements GeneralSettingsInterface {
   soundThemeSoundVolumes: { [theme: string]: { [sound: string]: number } } = {};
   horizonAutoLogin: boolean = false;
   horizonWindowTitleCharacter: boolean = false;
+  horizonRule34ApiKey: string = '';
   use12HourTime: boolean = false;
   showSeconds: boolean = false;
   fuzzyDates: boolean = true;

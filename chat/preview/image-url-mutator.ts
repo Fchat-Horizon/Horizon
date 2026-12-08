@@ -173,6 +173,50 @@ export class ImageUrlMutator {
       }
     );
 
+    // rule34.xxx hates VPN users and will serve them a CAPTCHA, but using the API will bypass it.
+    // their admins requested we require users to provide their own API credentials, but it's an easy copy+paste
+    this.add(
+      /^https?:\/\/(?:www\.)?rule34\.xxx\/index\.php\?page=post&s=view&id=(\d+)/,
+      async (url: string, match: RegExpMatchArray): Promise<string> => {
+        try {
+          const src = new DOMParser()
+            .parseFromString(
+              await core.platform.fetchPreviewPage(url),
+              'text/html'
+            )
+            .querySelector('#gelcomVideoPlayer source, img#image')
+            ?.getAttribute('src');
+
+          if (src) return new URL(src, url).href;
+        } catch (err) {
+          if (this.debug)
+            console.log('imagePreview.url.rule34.pageFailed', url, err);
+        }
+
+        const credentials = core.state.generalSettings?.horizonRule34ApiKey;
+
+        if (!credentials) return url;
+
+        try {
+          const posts = await core.platform.fetchPreviewJson(
+            `https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&json=1&id=${match[1]}&${new URLSearchParams(credentials)}`
+          );
+
+          return _.get(posts, '0.file_url') ?? url;
+        } catch (err) {
+          console.error('imagePreview.url.rule34.apiFailed', url, err);
+          return url;
+        }
+      }
+    );
+
+    // direct links on wimg and the like hit the same CAPTCHA, so we need the API for those too
+    this.add(
+      /^https?:\/\/[\w-]+\.rule34\.xxx\/+(images\/.+)/,
+      async (_url: string, match: RegExpMatchArray): Promise<string> =>
+        `https://api-cdn-mp4.rule34.xxx/${match[1]}`
+    );
+
     // reddit posts have no OG tags, but the embed page lists their media without JS.
     // i already didn't like reddit that much, but now i hate it even more
     this.add(

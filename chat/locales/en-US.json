@@ -962,6 +962,8 @@
   "settings.preview": "Preview",
   "settings.preview.character": "Show a character preview when the mouse hovers over a character name",
   "settings.preview.link": "Show a link/ image preview when the mouse hovers over a link",
+  "settings.preview.rule34ApiKey": "rule34.xxx API credentials",
+  "settings.preview.rule34ApiKey.note": "Used to preview rule34.xxx links when the post page can't be loaded, such as while using a VPN. Copy the full string from My Account → Options on rule34.xxx, under \"API Access Credentials\".",
   "settings.profile": "Profile",
   "settings.profile.autoCompareKinks": "Automatically compare kinks when viewing a character profile",
   "settings.profile.autoExpandCustoms": "Automatically expand custom kinks",

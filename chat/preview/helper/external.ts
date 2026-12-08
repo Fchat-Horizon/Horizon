@@ -1,6 +1,5 @@
 import { ImageUrlMutator } from '../image-url-mutator';
 import { ImagePreviewHelper } from './helper';
-import * as _ from 'lodash';
 import core from '../../core';
 
 export interface PreviewPage {
@@ -216,7 +215,7 @@ export class ExternalImagePreviewHelper extends ImagePreviewHelper {
   }
 
   reactsToSizeUpdates(): boolean {
-    return true;
+    return false;
   }
 
   shouldTrackLoading(): boolean {
@@ -253,8 +252,6 @@ export class ExternalImagePreviewHelper extends ImagePreviewHelper {
     this.parent.page = null;
 
     try {
-      this.ratio = null;
-
       webview.stop();
       webview.setAudioMuted(true);
 
@@ -348,8 +345,6 @@ export class ExternalImagePreviewHelper extends ImagePreviewHelper {
   }
 
   renderStyle(): Record<string, any> {
-    return this.isVisible()
-      ? _.merge({ display: 'flex' }, this.determineScalingRatio())
-      : { display: 'none' };
+    return this.isVisible() ? { display: 'flex' } : { display: 'none' };
   }
 }
