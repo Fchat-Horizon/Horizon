@@ -482,7 +482,7 @@
           this.$refs['reconnecting'] as InstanceType<typeof CustomDialog>
         ).hide();
         this.error = '';
-        await core.cache.start((core.state as any).generalSettings, true);
+        await core.cache.start((core.state as any).generalSettings, false);
         this.connecting = false;
         this.connected = true;
         core.notifications.playSound('login');
