@@ -1010,8 +1010,6 @@ async function onReady(): Promise<void> {
     return;
   }
 
-  let hasCompletedUpgrades = false;
-
   const logLevel = process.env.NODE_ENV === 'production' ? 'info' : 'silly';
 
   log.transports.file.level = settings.risingSystemLogLevel || logLevel;
@@ -1468,15 +1466,14 @@ async function onReady(): Promise<void> {
           {
             label: l('action.newWindow'),
             click: () => {
-              if (hasCompletedUpgrades)
-                browserWindows.createMainWindow(settings, 'none', baseDir);
+              browserWindows.createMainWindow(settings, 'none', baseDir);
             },
             accelerator: 'CmdOrCtrl+n'
           },
           {
             label: l('action.newTab'),
             click: (_m: electron.MenuItem, w: electron.BrowserWindow) => {
-              if (hasCompletedUpgrades) browserWindows.openTab(w);
+              browserWindows.openTab(w);
             },
             id: 'newTab',
             accelerator: 'CmdOrCtrl+Shift+T'
@@ -1841,13 +1838,6 @@ async function onReady(): Promise<void> {
   electron.ipcMain.on('request-send-ad', (event: IpcMainEvent, adId: string) =>
     adCoordinator.processAdRequest(event, adId)
   );
-
-  electron.ipcMain.on('rising-upgrade-complete', () => {
-    // console.log('RISING COMPLETE SHARE');
-    hasCompletedUpgrades = true;
-    for (const w of electron.webContents.getAllWebContents())
-      w.send('rising-upgrade-complete');
-  });
 
   electron.ipcMain.on('update-zoom', (_e, zl: number) => {
     // log.info('MENU ZOOM UPDATE', zoomLevel);

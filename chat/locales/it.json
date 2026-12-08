@@ -513,8 +513,6 @@
   "importer.vanillaSuccess_many": "Dati importati di {count} personaggi: {names}",
   "importer.vanillaSuccess_one": "Dati importati di {count} personaggio: {names}",
   "importer.vanillaSuccess_other": "Dati importati di {count} personaggi: {names}",
-  "initializer.subtitle": "Dovresti riscontrare questo ritardo solo una volta per aggiornamento",
-  "initializer.title": "Preparazione in corso, attendi. . .",
   "login.account": "Nome utente",
   "login.advanced": "Mostra impostazioni avanzate",
   "login.alreadyLoggedIn": "Sei già collegato con questo personaggio in un'altra scheda o finestra.",

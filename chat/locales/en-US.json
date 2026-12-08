@@ -511,8 +511,6 @@
   "importer.vanillaNoData": "No F-Chat 3.0 logs or settings were found to import.",
   "importer.vanillaSuccess_one": "Imported data for {count} character: {names}",
   "importer.vanillaSuccess_other": "Imported data for {count} characters: {names}",
-  "initializer.subtitle": "You should only experience this delay once per software update",
-  "initializer.title": "Getting ready, please wait…",
   "login.account": "Username",
   "login.advanced": "Show advanced settings",
   "login.alreadyLoggedIn": "You are already logged in on this character in another tab or window.",

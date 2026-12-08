@@ -502,8 +502,6 @@
   "importer.vanillaNoData": "Keine F-Chat 3.0 Logs oder Einstellungen zum importieren gefunden.",
   "importer.vanillaSuccess_one": "Dateien für {count} Charakter importiert: {names}",
   "importer.vanillaSuccess_other": "Dateien für {count} Charaktere importiert: {names}",
-  "initializer.subtitle": "Diese Verzögerung sollte nur ein mal pro Software-Update auftreten.",
-  "initializer.title": "Wird vorbereitet, bitte warten…",
   "login.account": "Nutzername",
   "login.advanced": "Erweiterte Optionen anzeigen",
   "login.alreadyLoggedIn": "Du bist mit diesem Charakter bereits in einem anderen Fenster oder Tab verbunden.",

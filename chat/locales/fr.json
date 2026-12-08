@@ -509,8 +509,6 @@
   "importer.vanillaSuccess_many": "Données de {count} personnages importées : {names}",
   "importer.vanillaSuccess_one": "Données de {count} personnage importées : {names}",
   "importer.vanillaSuccess_other": "Données de {count} personnages importées : {names}",
-  "initializer.subtitle": "Vous ne devriez expérimenter ce délai qu'une fois par mise à jour",
-  "initializer.title": "Préparation en cours, veuillez patienter…",
   "login.account": "Nom d'utilisateur",
   "login.advanced": "Afficher les paramètres avancés",
   "login.alreadyLoggedIn": "Vous êtes déjà connecté sur ce personnage dans un(e) autre onglet / fenêtre.",

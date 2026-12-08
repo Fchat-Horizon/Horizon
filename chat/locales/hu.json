@@ -511,8 +511,6 @@
   "importer.vanillaNoData": "Nem található F-Chat 3.0 napló vagy beállítás importáláshoz.",
   "importer.vanillaSuccess_one": "Adatok importálva {count} karakterhez: {names}",
   "importer.vanillaSuccess_other": "Adatok importálva {count} karakterhez: {names}",
-  "initializer.subtitle": "Ezt a késleltetést szofterfrissítésenként egyszer kell tapasztalnod",
-  "initializer.title": "Felkészülés, kérjük várj…",
   "login.account": "Felhasználónév",
   "login.advanced": "Haladó beállítások megjelenítése",
   "login.alreadyLoggedIn": "Már be vagy jelentkezve ezzel a karakterrel egy másik lapon vagy ablakban.",

@@ -123,11 +123,7 @@
             </a>
           </li>
         </transition>
-        <li
-          v-show="canOpenTab && hasCompletedUpgrades"
-          class="addTab nav-item"
-          id="addTab"
-        >
+        <li v-show="canOpenTab" class="addTab nav-item" id="addTab">
           <a href="#" @click.prevent="addTab()" class="nav-link"
             ><i class="fa fa-plus"></i
           ></a>
@@ -255,7 +251,6 @@
         updateDownloaded: false,
         platform: process.platform,
         lockTab: false,
-        hasCompletedUpgrades: false,
         windowTitleKey: (process.env.NODE_ENV === 'production'
           ? 'title'
           : 'title.dev') as 'title' | 'title.dev',
@@ -329,10 +324,6 @@
         }
       );
 
-      electron.ipcRenderer.on('rising-upgrade-complete', () => {
-        // console.log('RISING COMPLETE RECV');
-        this.hasCompletedUpgrades = true;
-      });
       electron.ipcRenderer.on(
         'allow-new-tabs',
         (_e: Electron.IpcRendererEvent, allow: boolean) =>
@@ -688,7 +679,6 @@
           slashes: true,
           query: {
             settings: JSON.stringify(this.settings),
-            hasCompletedUpgrades: JSON.stringify(this.hasCompletedUpgrades),
             import: this.importHint || ''
           }
         });
