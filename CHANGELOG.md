@@ -7,11 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [2.5.4] - 2026-12-03
-
 > [!NOTE]  
 > We are planning on reworking the character matcher feature(s) considerably in the nearby future. If you have the time to, please fill in [this survey](https://forms.gle/YF4osawLApJXkmCF9) so we can take your opinions into consideration.
 > Thank you for your time.
+
+### Changed
+
+- High contrast mode now applies to even more places, like many generic buttons, text blocks, or custom menu items. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/fe178523d5bd046494f78e9a0905f995bb846d47)
+
+### Fixed
+
+- Fixed sound theme volumes always resetting to 100% after reopening the settings window. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/69ac9216a3974a0568e3911194bbf763c2ea6bdd)
+- Removed the old F-Chat Rising profile cache upgrade spinner that showed at after a new update. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/a2e2965131610c85433234c2613a16f39201cf35)
+  - This should reduce cases where idle GPU usage would go up, especially if the window was visible but not in focus. Yes, really. I wish this was a joke.
+- Fixed issues where text and buttons in the character select screen tips would clip weirdly when changing screen sizes. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/b220a2116a58a4163b08418bfe71112731805328)
+
+## [2.5.4] - 2026-12-03
 
 ### Added
 
