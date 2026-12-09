@@ -18,7 +18,7 @@
         </transition>
       </div>
     </div>
-    <div class="d-flex align-items-center gap-1">
+    <div class="d-flex align-items-center gap-1 flex-shrink-0">
       <div class="tip-nav d-flex flex-column">
         <button
           type="button"
@@ -104,8 +104,18 @@
 
       watch(currentTip, calculateHeight);
 
+      // resize observer for the tips block.
+      // Why ae we not just doing this through CSS, I don't remember, but I added this stupid thing to resolve the text clipping outside the box's vertical dimensions after the window becomes more narrow
+      // -Fatcat
+      const resizeObserver = new ResizeObserver(() => calculateHeight());
+
       onMounted(() => {
         calculateHeight();
+        if (tipContent.value) resizeObserver.observe(tipContent.value);
+      });
+
+      onBeforeUnmount(() => {
+        resizeObserver.disconnect();
       });
 
       return {
