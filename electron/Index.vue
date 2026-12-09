@@ -9,22 +9,6 @@
   >
     <div v-html="styling"></div>
 
-    <!-- Startup/upgrade initializer overlay -->
-    <div
-      class="initializer"
-      :class="{
-        visible: !hasCompletedUpgrades,
-        complete: hasCompletedUpgrades,
-        shouldShow: shouldShowSpinner
-      }"
-    >
-      <div class="title">
-        {{ l('initializer.title') }}
-        <small>{{ l('initializer.subtitle') }}</small>
-      </div>
-      <i class="fas fa-circle-notch fa-spin search-spinner"></i>
-    </div>
-
     <BBCodeTester v-show="false"></BBCodeTester>
 
     <!-- Login card -->
@@ -39,7 +23,7 @@
     >
       <div class="card bg-light" style="width: 400px">
         <h3 class="card-header" style="margin-top: 0; display: flex">
-          {{ l(titleKey) }}
+          <span class="title-font">{{ l(titleKey) }}</span>
 
           <span style="flex: 1; text-align: right">
             <a
@@ -441,7 +425,6 @@
         l: l,
         settings: undefined as any as GeneralSettings,
         osIsDark: remote.nativeTheme.shouldUseDarkColors as boolean,
-        hasCompletedUpgrades: undefined as any as boolean,
         importProgress: 0,
         profileName: '',
         profileStatus: '',
@@ -449,7 +432,6 @@
         fixCharacters: [] as ReadonlyArray<string>,
         fixCharacter: '',
         wordDefinitionLookup: '',
-        shouldShowSpinner: false,
         profileNameHistory: [] as string[],
         profilePointer: 0,
         isDevMode: (process.env.NODE_ENV !== 'production') as boolean,
@@ -548,7 +530,7 @@
           );
       });
 
-      await this.startAndUpgradeCache();
+      void EIconStore.getSharedStore(); // intentionally background
 
       if (this.settings.account.length > 0) this.saveLogin = true;
 
@@ -702,24 +684,6 @@
         );
       },
 
-      async startAndUpgradeCache(): Promise<void> {
-        log.debug('init.chat.cache.start');
-
-        const timer = setTimeout(() => {
-          this.shouldShowSpinner = true;
-        }, 250);
-
-        void EIconStore.getSharedStore(); // intentionally background
-
-        log.debug('init.eicons.update.done');
-
-        clearTimeout(timer);
-
-        parent.send('rising-upgrade-complete');
-        electron.ipcRenderer.send('rising-upgrade-complete');
-
-        this.hasCompletedUpgrades = true;
-      },
       async login(): Promise<void> {
         if (this.loggingIn) return;
         this.loggingIn = true;
@@ -1229,55 +1193,6 @@
         display: block;
         max-height: 3em;
         overflow: auto;
-      }
-    }
-  }
-
-  .initializer {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    backdrop-filter: blur(3px) grayscale(35%);
-
-    &.shouldShow {
-      transition: all 0.25s;
-
-      &.visible {
-        opacity: 1;
-      }
-    }
-
-    &.complete {
-      pointer-events: none !important;
-    }
-
-    i {
-      font-size: 130pt;
-      top: 50%;
-      right: 50%;
-      transform: translate(-50%, -50%);
-      width: fit-content;
-    }
-
-    .title {
-      position: absolute;
-      top: 0;
-      background: rgba(147, 255, 215, 0.6);
-      width: 100%;
-      text-align: center;
-      padding-top: 20px;
-      padding-bottom: 20px;
-      font-weight: bold;
-
-      small {
-        display: block;
-        opacity: 0.8;
       }
     }
   }

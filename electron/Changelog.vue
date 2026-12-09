@@ -271,7 +271,6 @@
         l,
         platform: process.platform,
         isMac: process.platform === 'darwin',
-        hasCompletedUpgrades: false,
         logoSrc,
         autoDownloadChecked: false
       };

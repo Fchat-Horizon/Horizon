@@ -226,12 +226,12 @@
         }
       });
 
-      core.platform.onPreviewMediaResponse((webContentsId, ok) => {
+      core.platform.previews.onMediaResponse((webContentsId, ok) => {
         if (this.visible && webContentsId === webview.getWebContentsId())
           this.setState(ok ? 'loaded' : 'error');
       });
 
-      core.platform.onPreviewMediaSize((webContentsId, width, height) => {
+      core.platform.previews.onMediaSize((webContentsId, width, height) => {
         if (this.visible && webContentsId === webview.getWebContentsId())
           this.previewStyles = {
             ...this.previewStyles,

@@ -15,7 +15,7 @@
       `"
       id="window-tabs"
     >
-      <h4 class="window-title" v-if="!hideWindowControls">
+      <h4 class="window-title title-font" v-if="!hideWindowControls">
         {{ l(windowTitleKey) }}
       </h4>
       <div
@@ -123,11 +123,7 @@
             </a>
           </li>
         </transition>
-        <li
-          v-show="canOpenTab && hasCompletedUpgrades"
-          class="addTab nav-item"
-          id="addTab"
-        >
+        <li v-show="canOpenTab" class="addTab nav-item" id="addTab">
           <a href="#" @click.prevent="addTab()" class="nav-link"
             ><i class="fa fa-plus"></i
           ></a>
@@ -170,7 +166,8 @@
   import { GeneralSettings } from './common';
   import { getSafeLanguages, updateSupportedLanguages } from './language';
   import log from 'electron-log';
-  import { Dialog } from '../helpers/dialog';
+  import { setLogLevel } from './logging';
+  import { Dialog } from './dialog';
 
   const browserWindow = remote.getCurrentWindow();
 
@@ -255,7 +252,6 @@
         updateDownloaded: false,
         platform: process.platform,
         lockTab: false,
-        hasCompletedUpgrades: false,
         windowTitleKey: (process.env.NODE_ENV === 'production'
           ? 'title'
           : 'title.dev') as 'title' | 'title.dev',
@@ -324,15 +320,10 @@
 
           this.settings = settings;
 
-          log.transports.file.level = settings.risingSystemLogLevel;
-          log.transports.console.level = settings.risingSystemLogLevel;
+          setLogLevel(settings.risingSystemLogLevel);
         }
       );
 
-      electron.ipcRenderer.on('rising-upgrade-complete', () => {
-        // console.log('RISING COMPLETE RECV');
-        this.hasCompletedUpgrades = true;
-      });
       electron.ipcRenderer.on(
         'allow-new-tabs',
         (_e: Electron.IpcRendererEvent, allow: boolean) =>
@@ -688,7 +679,6 @@
           slashes: true,
           query: {
             settings: JSON.stringify(this.settings),
-            hasCompletedUpgrades: JSON.stringify(this.hasCompletedUpgrades),
             import: this.importHint || ''
           }
         });

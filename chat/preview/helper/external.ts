@@ -142,7 +142,7 @@ export class ExternalImagePreviewHelper extends ImagePreviewHelper {
       return { mediaUrl: url, video: this.isVideo(url) };
 
     const document = new DOMParser().parseFromString(
-      await core.platform.fetchPreviewPage(url),
+      await core.platform.previews.fetchPage(url),
       'text/html'
     );
 

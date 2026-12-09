@@ -159,7 +159,7 @@ export class ImageUrlMutator {
       /^https?:\/\/(?:www\.)?realbooru\.com\/index\.php\?page=post&s=view&id=\d+/,
       async (url: string): Promise<string> => {
         try {
-          const html = await core.platform.fetchPreviewPage(url);
+          const html = await core.platform.previews.fetchPage(url);
           const src = new DOMParser()
             .parseFromString(html, 'text/html')
             .querySelector('#gelcomVideoPlayer source, img#image')
@@ -181,7 +181,7 @@ export class ImageUrlMutator {
         try {
           const src = new DOMParser()
             .parseFromString(
-              await core.platform.fetchPreviewPage(url),
+              await core.platform.previews.fetchPage(url),
               'text/html'
             )
             .querySelector('#gelcomVideoPlayer source, img#image')
@@ -198,7 +198,7 @@ export class ImageUrlMutator {
         if (!credentials) return url;
 
         try {
-          const posts = await core.platform.fetchPreviewJson(
+          const posts = await core.platform.previews.fetchJson(
             `https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&json=1&id=${match[1]}&${new URLSearchParams(credentials)}`
           );
 
@@ -227,7 +227,7 @@ export class ImageUrlMutator {
             match[3] === 's'
               ? new DOMParser()
                   .parseFromString(
-                    await core.platform.fetchPreviewPage(url),
+                    await core.platform.previews.fetchPage(url),
                     'text/html'
                   )
                   .querySelector('form[action*="/comments/"]')
@@ -237,7 +237,7 @@ export class ImageUrlMutator {
           if (!path) return url;
 
           const document = new DOMParser().parseFromString(
-            await core.platform.fetchPreviewPage(
+            await core.platform.previews.fetchPage(
               `https://embed.reddit.com${path}`
             ),
             'text/html'
@@ -286,7 +286,7 @@ export class ImageUrlMutator {
 
         try {
           // ^ Fetched from the main process: pixiv's ajax API sends no CORS headers
-          const result = await core.platform.fetchPreviewJson(
+          const result = await core.platform.previews.fetchJson(
             `https://www.pixiv.net/ajax/illust/${illustId}`
           );
           // ajax returns null for R-18, but we can still get the full imge by converting the thumbnail URL

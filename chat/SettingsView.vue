@@ -445,9 +445,6 @@
                   <label class="control-label" for="themeVanillaGenders">
                     {{ l('settings.theme.vanillaGenders') }}
                   </label>
-                  <div id="vanillaGendersNote" class="form-text text-muted">
-                    {{ l('settings.theme.vanillaGenders.note') }}
-                  </div>
                 </div>
                 <settings-checkbox
                   v-model="generalSettings.horizonVanillaGenderColors"
@@ -617,7 +614,7 @@
                   <div
                     id="horizonShowNotificationBadgeNote"
                     class="form-text text-muted"
-                    v-if="platform !== 'win32' && platform !== 'darwin'"
+                    v-if="platform !== 'windows' && platform !== 'macos'"
                   >
                     {{
                       l('settings.notifications.badges.shouldShow.linuxNote')
@@ -652,7 +649,7 @@
                 ></settings-checkbox>
               </div>
             </div>
-            <div class="mb-3" v-if="platform !== 'darwin'">
+            <div class="mb-3" v-if="platform !== 'macos'">
               <div class="d-flex p-2 justify-content-between align-items-start">
                 <div class="w-50">
                   <label class="control-label" for="flashWindow">
@@ -661,7 +658,7 @@
                   <div
                     id="flashWindowNote"
                     class="form-text text-muted"
-                    v-if="platform !== 'win32'"
+                    v-if="platform !== 'windows'"
                   >
                     {{ l('settings.flashWindow.note') }}
                   </div>
@@ -842,7 +839,7 @@
               <div
                 id="logDirNoteOnedrive"
                 class="form-text text-muted"
-                v-if="platform === 'win32'"
+                v-if="platform === 'windows'"
               >
                 <span>{{ `${l('settings.logDir.note.onedrive')} ` }}</span>
               </div>
@@ -1178,7 +1175,7 @@
             <h5>
               {{ l('settings.browserOptionTitle') }}
             </h5>
-            <div class="warning" v-if="platform === 'darwin'">
+            <div class="warning" v-if="platform === 'macos'">
               <h5>{{ l('settings.dangerZone') }}</h5>
 
               <hr />
@@ -1219,11 +1216,9 @@
                   v-model="generalSettings.browserArgs"
                 />
               </div>
-              <small
-                class="form-text text-muted"
-                v-if="platform !== 'darwin'"
-                >{{ l('settings.browserOptionArgumentsHelp') }}</small
-              >
+              <small class="form-text text-muted" v-if="platform !== 'macos'">{{
+                l('settings.browserOptionArgumentsHelp')
+              }}</small>
               <small class="form-text text-muted" v-else>
                 <span>{{ l('settings.browserOptionArgumentsHelp.mac') }} </span>
 
@@ -1253,7 +1248,7 @@
               </small>
             </label>
 
-            <div class="mb-3" v-if="platform !== 'darwin'">
+            <div class="mb-3" v-if="platform !== 'macos'">
               <div class="d-flex p-2 justify-content-between align-items-start">
                 <div class="w-50">
                   <label class="control-label" for="alwaysOpenIncognito">
@@ -1406,6 +1401,7 @@
             <settings-override
               :label="l('settings.horizonUseColorPicker')"
               :globalValue="settings.horizonUseColorPicker"
+              :description="settings.horizonUseColorPicker.note"
               :overrideValue="characterOverrides.horizonUseColorPicker"
               :usingGlobal="isUsingGlobal()"
               name="horizonUseColorPicker"
@@ -1524,7 +1520,6 @@
             />
             <settings-override
               :label="l('settings.horizon.persistentMemberFilters')"
-              :description="l('settings.horizon.persistentMemberFilters.help')"
               :globalValue="settings.horizonPersistentMemberFilters"
               :overrideValue="characterOverrides.horizonPersistentMemberFilters"
               :usingGlobal="isUsingGlobal()"
@@ -2516,7 +2511,7 @@
                     class="form-check-label"
                     for="importOverrideFavoriteEicons"
                   >
-                    {{ l('settings.copyField.favouriteEicons ') }}
+                    {{ l('settings.copyField.favouriteEicons') }}
                   </label>
                 </div>
                 <div class="form-check">
@@ -2597,7 +2592,7 @@
   import { GeneralSettings } from './general-settings';
   import l, { availableDisplayLanguages, setLanguage } from './localize';
   import { formatLanguage } from './languages';
-  import { SpellcheckLanguage } from './platform';
+  import { PlatformOS, SpellcheckLanguage } from './platform';
   import {
     SmartFilterSettings,
     SmartFilterSelection
@@ -2652,7 +2647,7 @@
         }
       );
 
-      this.platform = process.platform;
+      this.platform = core.platform.system.getCurrentOS();
     },
     data() {
       const defaultSettings = new DefaultSettings();
@@ -2675,7 +2670,7 @@
         settings: { ...defaultSettings } as DefaultSettings,
         risingFilter: {} as any as SmartFilterSettings,
         hiddenFilter: '',
-        platform: 'win32' || 'darwin' || 'linux',
+        platform: 'unknown' as PlatformOS | 'unknown',
         availableSoundThemes: [] as ReadonlyArray<string>,
         currentSoundThemeDetails: null as any | null,
         liveVolumeMap: {} as { [sound: string]: number },
@@ -2835,7 +2830,8 @@
 
         const generalSettings = this.generalSettings;
 
-        this.spellcheckLanguages = await core.platform.getSpellcheckLanguages();
+        this.spellcheckLanguages =
+          await core.platform.system.getSpellcheckLanguages();
         this.selectedLang = this.getSafeSpellcheckLanguages(
           generalSettings.spellcheckLang
         );
@@ -2929,7 +2925,7 @@
         if (this.spellcheckLanguages.length > 0) {
           generalSettings.spellcheckLang = this.selectedLang;
         }
-        await core.platform.saveGeneralSettings(generalSettings);
+        await core.platform.settings.saveGeneralSettings(generalSettings);
       },
       formatLanguage(code: string): string {
         return formatLanguage(code);
@@ -2957,7 +2953,7 @@
         const generalSettings = this.generalSettings;
         if (!generalSettings) return;
 
-        const directory = await core.platform.selectDirectory({
+        const directory = await core.platform.dialogs.selectDirectory({
           defaultPath: generalSettings.logDirectory
         });
 
@@ -2974,13 +2970,13 @@
           return;
         }
 
-        await core.platform.updateLogDirectory(directory);
+        await core.platform.settings.updateLogDirectory(directory);
       },
       async browseForPath(): Promise<void> {
         const generalSettings = this.generalSettings;
         if (!generalSettings) return;
 
-        const file = await core.platform.selectFile({
+        const file = await core.platform.dialogs.selectFile({
           defaultPath: generalSettings.browserPath
         });
 
@@ -2988,7 +2984,9 @@
       },
       async openLogDir(): Promise<void> {
         if (!this.generalSettings) return;
-        await core.platform.openDirectory(this.generalSettings.logDirectory);
+        await core.platform.system.openDirectory(
+          this.generalSettings.logDirectory
+        );
       },
       browserReset(): void {
         if (!this.generalSettings) return;
@@ -3059,7 +3057,7 @@
         }
 
         EventBus.$emit('configuration-update', core.state.settings);
-        await core.platform.reloadSettings();
+        await core.platform.settings.reloadSettings();
       },
       async submitCharacterOverrides(): Promise<void> {
         const globalExclusions = _.omitBy(
@@ -3096,7 +3094,7 @@
         }
 
         EventBus.$emit('configuration-update', core.state.settings);
-        await core.platform.reloadSettings();
+        await core.platform.settings.reloadSettings();
       },
       capitalizeThemeName(themeName: string): string {
         return themeName
@@ -3141,8 +3139,7 @@
           this.currentSoundThemeDetails = null;
         }
 
-        const perTheme = (this.settings as any).soundThemeSoundVolumes || {};
-        const saved = perTheme[theme] || {};
+        const saved = generalSettings.soundThemeSoundVolumes?.[theme] || {};
         const newMap: { [sound: string]: number } = {};
 
         if (this.currentSoundThemeDetails?.sounds) {
@@ -3166,11 +3163,11 @@
           Math.min(1, Number(this.liveVolumeMap[sound] ?? 1))
         );
         const volumes = generalSettings.soundThemeSoundVolumes || {};
-        if (!volumes[generalSettings.soundTheme]) {
-          volumes[generalSettings.soundTheme] = {};
-        }
-        volumes[generalSettings.soundTheme][sound] = volume;
-        generalSettings.soundThemeSoundVolumes = volumes;
+        const theme = generalSettings.soundTheme;
+        generalSettings.soundThemeSoundVolumes = {
+          ...volumes,
+          [theme]: { ...volumes[theme], [sound]: volume }
+        };
       },
       handlePercentInput(event: Event, sound: string): void {
         const target = event.target as HTMLInputElement;

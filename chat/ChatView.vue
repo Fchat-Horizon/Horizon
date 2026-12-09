@@ -460,7 +460,6 @@
   import PrivateConversation = Conversation.PrivateConversation;
   import * as _ from 'lodash';
   import NoteStatus from '../site/NoteStatus.vue';
-  import { Dialog } from '../helpers/dialog';
   import AdCenterDialog from './ads/AdCenter.vue';
   import AdLauncherDialog from './ads/AdLauncher.vue';
   import ChannelGroupSection from './ChannelGroupSection.vue';
@@ -470,7 +469,6 @@
   import Modal from '../components/Modal.vue';
   import QuickJump from './QuickJump.vue';
   import { EventBus } from './preview/event-bus';
-  import { group, log } from 'node:console';
 
   const unreadClasses = {
     [Conversation.UnreadState.None]: '',
@@ -520,7 +518,7 @@
         keydownListener: undefined as any as (e: KeyboardEvent) => void,
         focusListener: undefined as any as () => void,
         blurListener: undefined as any as () => void,
-        isMac: process.platform === 'darwin',
+        isMac: core.platform.system.getCurrentOS() === 'macos',
         channelConversations: core.conversations.channelConversations,
         privateConversations: core.conversations.privateConversations,
         privateCanGlow: !core.conversations.channelConversations?.length,
@@ -989,8 +987,8 @@
         );
       },
 
-      logOut(): void {
-        if (Dialog.confirmDialog(l('chat.confirmLeave')))
+      async logOut(): Promise<void> {
+        if (await core.platform.dialogs.confirm(l('chat.confirmLeave')))
           core.connection.close();
       },
 

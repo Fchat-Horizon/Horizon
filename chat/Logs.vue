@@ -279,7 +279,6 @@
   import MessageView from './message_view';
   import VirtualList from '../components/VirtualList.vue';
   import AdmZip from 'adm-zip';
-  import { Dialog } from '../helpers/dialog';
 
   function formatDate(this: void, date: Date): string {
     return format(date, 'yyyy-MM-dd');
@@ -625,14 +624,14 @@
         return sanitizedName;
       },
 
-      downloadDay(): void {
+      async downloadDay(): Promise<void> {
         if (
           this.selectedConversation === undefined ||
           this.selectedDate === undefined ||
           this.messages.length === 0
         )
           return;
-        const html = Dialog.confirmDialog(l('logs.html'));
+        const html = await core.platform.dialogs.confirm(l('logs.html'));
         const name = `${this.sanitizeConversationName(this.selectedConversation.name)}-${formatDate(new Date(this.selectedDate))}.${html ? 'html' : 'txt'}`;
         this.download(
           name,
@@ -643,7 +642,7 @@
       async downloadConversation(): Promise<void> {
         if (this.selectedConversation === undefined) return;
         const zip = new AdmZip();
-        const html = Dialog.confirmDialog(l('logs.html'));
+        const html = await core.platform.dialogs.confirm(l('logs.html'));
         for (const date of this.dates) {
           const messages = await core.logs.getLogs(
             this.selectedCharacter,
@@ -664,13 +663,13 @@
       async downloadCharacter(): Promise<void> {
         if (
           this.selectedCharacter === '' ||
-          !Dialog.confirmDialog(
+          !(await core.platform.dialogs.confirm(
             l('logs.confirmExport', { character: this.selectedCharacter })
-          )
+          ))
         )
           return;
         const zip = new AdmZip();
-        const html = Dialog.confirmDialog(l('logs.html'));
+        const html = await core.platform.dialogs.confirm(l('logs.html'));
         const existingConversationNames = new Array<string>();
         for (const conv of this.conversations) {
           const dates = await core.logs.getLogDates(
@@ -825,11 +824,11 @@
         }
 
         if (
-          !Dialog.confirmDialog(
+          !(await core.platform.dialogs.confirm(
             lp('logs.selectConfirm', this.selectedMessages.size, {
               character: targetName
             })
-          )
+          ))
         )
           return;
 

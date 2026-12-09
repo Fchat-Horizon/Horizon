@@ -9,17 +9,36 @@ export interface FilePickerOptions {
   extensions?: string[];
 }
 
+/**
+ * Options to be passed to a confirmation dialog.
+ * This is implemented as a specific interface instead of a single variable,
+ * because in the future we might want to selectively override certain fields as well (title?).
+ */
+export interface ConfirmOptions {
+  /**
+   * Makes "No" the default button instead of "Yes".
+   * Assume this either selects the button by default, or highlights it with a different colour depending on the platform.
+   */
+  defaultNo?: boolean;
+}
+
 export interface SpellcheckLanguage {
   code: string;
   name: string;
 }
 
+export type PlatformOS =
+  | 'windows'
+  | 'linux'
+  | 'macos'
+  | 'android'
+  | 'ios'
+  | 'unknown';
+
 /**
- * Interface defining the platform-specific services that can be implemented for different platforms (e.g., Electron, web, etc.).
- * This interface provides methods for saving general settings, reloading settings, selecting directories and files,
- * opening directories, and retrieving available spellcheck languages.
+ * Persisting and reloading the app-wide (general) settings.
  */
-export interface PlatformServices {
+export interface SettingsService {
   /**
    * Saves the provided general settings to the platform-specific storage or configuration.
    * @param settings The general settings to be saved.
@@ -37,6 +56,12 @@ export interface PlatformServices {
    * @returns A promise that resolves when the settings have been successfully reloaded.
    */
   reloadSettings(): Promise<void>;
+}
+
+/**
+ * Native pickers that ask the user to choose something.
+ */
+export interface DialogService {
   /**
    * Opens a directory picker dialog for the user to select a directory.
    * @param options Optional configuration for the directory picker, such as a default path.
@@ -52,6 +77,19 @@ export interface PlatformServices {
    */
   selectFile(options?: FilePickerOptions): Promise<string | undefined>;
   /**
+   * Asks the user a yes/no question.
+   * @param message The question to show.
+   * @param options Optional configuration, such as which button is the default.
+   * @returns A promise that resolves to true if the user chose "Yes", or false if they chose "No" or dismissed the dialog.
+   */
+  confirm(message: string, options?: ConfirmOptions): Promise<boolean>;
+}
+
+/**
+ * Integration with the host operating system.
+ */
+export interface SystemService {
+  /**
    * Opens the specified directory in the platform's file explorer or equivalent application.
    * @param directory The path of the directory to be opened.
    * @returns A promise that resolves when the directory has been successfully opened.
@@ -63,30 +101,52 @@ export interface PlatformServices {
    * If the platform does not support spellcheck or if there are no available languages, the promise resolves to an empty array.
    */
   getSpellcheckLanguages(): Promise<ReadonlyArray<SpellcheckLanguage>>;
+
+  /**
+   * Returns a normalised string value representing the current OS.
+   */
+  getCurrentOS(): PlatformOS;
+}
+
+/**
+ * Fetching and loading for link previews.
+ */
+export interface PreviewService {
   /**
    * Fetches the HTML of a public web page for a link preview, bypassing the renderer's CORS restrictions.
    * @param url The page to fetch.
    * @returns A promise that resolves to the page's HTML.
    */
-  fetchPreviewPage(url: string): Promise<string>;
+  fetchPage(url: string): Promise<string>;
   /**
    * Fetches a public JSON resource for a link preview, bypassing the renderer's CORS restrictions.
    * @param url The resource to fetch.
    * @returns A promise that resolves to the parsed JSON.
    */
-  fetchPreviewJson(url: string): Promise<unknown>;
+  fetchJson(url: string): Promise<unknown>;
   /**
    * Listens for responses to the media a link preview's webview loads.
    * @param listener Called with the webview's WebContents id, and whether the response succeeded.
    */
-  onPreviewMediaResponse(
-    listener: (webContentsId: number, ok: boolean) => void
-  ): void;
+  onMediaResponse(listener: (webContentsId: number, ok: boolean) => void): void;
   /**
    * Listens for the size the media in a link preview's webview is shown at.
    * @param listener Called with the webview's WebContents id, and the media's width and height in CSS pixels.
    */
-  onPreviewMediaSize(
+  onMediaSize(
     listener: (webContentsId: number, width: number, height: number) => void
   ): void;
+}
+
+/**
+ * The platform-specific services a build target (e.g., Electron, web, etc.) provides to the shared chat code.
+ * Each target builds one object implementing this interface and passes it to core at init.
+ * Services are split into groups by the capability they provide; add new functionality to the group it fits,
+ * or add a new group, rather than putting methods directly on this interface.
+ */
+export interface PlatformServices {
+  readonly settings: SettingsService;
+  readonly dialogs: DialogService;
+  readonly system: SystemService;
+  readonly previews: PreviewService;
 }

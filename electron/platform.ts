@@ -2,14 +2,21 @@ import * as electron from 'electron';
 import * as remote from '@electron/remote';
 import { GeneralSettings } from '../chat/general-settings';
 import {
+  ConfirmOptions,
+  DialogService,
   DirectoryPickerOptions,
   FilePickerOptions,
+  PlatformOS,
   PlatformServices,
-  SpellcheckLanguage
+  PreviewService,
+  SettingsService,
+  SpellcheckLanguage,
+  SystemService
 } from '../chat/platform';
 import { formatLanguage } from '../chat/languages';
+import { Dialog } from './dialog';
 
-export default class ElectronPlatformService implements PlatformServices {
+class ElectronSettingsService implements SettingsService {
   async saveGeneralSettings(settings: GeneralSettings): Promise<void> {
     electron.ipcRenderer.send('general-settings-update', settings);
   }
@@ -21,7 +28,9 @@ export default class ElectronPlatformService implements PlatformServices {
   async reloadSettings(): Promise<void> {
     electron.ipcRenderer.send('request-reload-settings');
   }
+}
 
+class ElectronDialogService implements DialogService {
   async selectDirectory(
     options: DirectoryPickerOptions = {}
   ): Promise<string | undefined> {
@@ -40,6 +49,15 @@ export default class ElectronPlatformService implements PlatformServices {
     return typeof result === 'string' && result.length > 0 ? result : undefined;
   }
 
+  async confirm(
+    message: string,
+    options: ConfirmOptions = {}
+  ): Promise<boolean> {
+    return Dialog.confirm(message, options.defaultNo);
+  }
+}
+
+class ElectronSystemService implements SystemService {
   async openDirectory(directory: string): Promise<void> {
     electron.ipcRenderer.send('open-dir', directory);
   }
@@ -54,15 +72,28 @@ export default class ElectronPlatformService implements PlatformServices {
       .sort((a, b) => a.name.localeCompare(b.name));
   }
 
-  async fetchPreviewPage(url: string): Promise<string> {
+  getCurrentOS(): PlatformOS {
+    switch (process.platform) {
+      case 'win32':
+        return 'windows';
+      case 'darwin':
+        return 'macos';
+      default:
+        return 'linux';
+    }
+  }
+}
+
+class ElectronPreviewService implements PreviewService {
+  async fetchPage(url: string): Promise<string> {
     return electron.ipcRenderer.invoke('preview-fetch-page', url);
   }
 
-  async fetchPreviewJson(url: string): Promise<unknown> {
+  async fetchJson(url: string): Promise<unknown> {
     return electron.ipcRenderer.invoke('preview-fetch-json', url);
   }
 
-  onPreviewMediaResponse(
+  onMediaResponse(
     listener: (webContentsId: number, ok: boolean) => void
   ): void {
     electron.ipcRenderer.on(
@@ -72,7 +103,7 @@ export default class ElectronPlatformService implements PlatformServices {
     );
   }
 
-  onPreviewMediaSize(
+  onMediaSize(
     listener: (webContentsId: number, width: number, height: number) => void
   ): void {
     electron.ipcRenderer.on(
@@ -81,4 +112,11 @@ export default class ElectronPlatformService implements PlatformServices {
         listener(webContentsId, width, height)
     );
   }
+}
+
+export default class ElectronPlatformService implements PlatformServices {
+  readonly settings = new ElectronSettingsService();
+  readonly dialogs = new ElectronDialogService();
+  readonly system = new ElectronSystemService();
+  readonly previews = new ElectronPreviewService();
 }
