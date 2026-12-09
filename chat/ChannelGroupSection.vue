@@ -326,7 +326,7 @@
     cursor: pointer;
     font-size: 0.8rem;
     letter-spacing: 0.05em;
-    opacity: 0.8;
+    opacity: var(--horizon-muted-opacity, 0.8);
   }
   .channel-group-header:hover {
     opacity: 1;
@@ -354,7 +354,7 @@
     opacity: 0;
   }
   .channel-group-header:hover .channel-group-delete {
-    opacity: 0.7;
+    opacity: var(--horizon-control-opacity, 0.7);
   }
   .channel-group-delete:hover,
   .channel-group-delete:focus-visible {

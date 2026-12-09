@@ -79,12 +79,18 @@
               <i
                 v-if="s.option.key === '_'"
                 class="fas fa-home fa-fw"
-                style="margin-right: 6px; opacity: 0.5"
+                style="
+                  margin-right: 6px;
+                  opacity: var(--horizon-muted-opacity, 0.5);
+                "
               ></i>
               <i
                 v-else-if="s.option.key[0] === '#'"
                 class="fas fa-hashtag fa-fw"
-                style="margin-right: 6px; opacity: 0.5"
+                style="
+                  margin-right: 6px;
+                  opacity: var(--horizon-muted-opacity, 0.5);
+                "
               ></i>
               <img
                 v-else

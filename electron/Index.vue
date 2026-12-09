@@ -1170,7 +1170,7 @@
 
   .profileRefreshSpinner {
     font-size: 12pt;
-    opacity: 0.5;
+    opacity: var(--horizon-muted-opacity, 0.5);
   }
 
   .profile-viewer {

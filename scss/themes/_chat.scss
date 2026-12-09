@@ -314,9 +314,35 @@ $highContrastNoBg: high-contrast-no-bg();
     )};
 }
 
+$highContrastFg: color-contrast($body-bg, #000, #fff);
+
 .horizonHighContrast {
   --bs-border-color: var(--bs-body-color);
   --bs-border-color-translucent: var(--bs-border-color);
+  --horizon-muted-opacity: 1;
+  --horizon-control-opacity: 1;
+  --horizon-muted-text-color: #{$highContrastFg};
+  --bs-secondary-color: var(--horizon-muted-text-color);
+  --horizon-focus-ring-color: #{$highContrastFg};
+  --horizon-focus-box-shadow:
+    0 0 0 2px var(--bs-body-bg), 0 0 0 4px var(--horizon-focus-ring-color);
+  --horizon-last-read-color: #{$highContrastFg};
+  --horizon-last-read-width: 3px;
+
+  :is(.form-control, .form-select, .form-check-input):focus,
+  .vue-input-tag-wrapper:focus-within {
+    border-color: var(--horizon-focus-ring-color);
+    box-shadow: var(--horizon-focus-box-shadow);
+  }
+
+  :is(.btn-outline-primary, .btn-outline-secondary) {
+    --bs-btn-color: #{$highContrastFg};
+    --bs-btn-border-color: #{$highContrastFg};
+  }
+
+  ::placeholder {
+    color: color-mix(in srgb, #{$highContrastFg} 65%, var(--bs-body-bg));
+  }
 }
 
 :is(.platform-win32, .platform-linux) * {

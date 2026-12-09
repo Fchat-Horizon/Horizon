@@ -2,7 +2,10 @@
   textarea {
     min-height: 150px;
     &:focus {
-      box-shadow: 0 0 0 ($input-btn-focus-width / 2) $input-btn-focus-color;
+      box-shadow: var(
+        --horizon-focus-box-shadow,
+        0 0 0 ($input-btn-focus-width / 2) $input-btn-focus-color
+      );
     }
     resize: none;
   }
@@ -208,7 +211,7 @@
     top: 3px;
     right: 3px;
     font-size: 0.55em;
-    opacity: 0.6;
+    opacity: var(--horizon-control-opacity, 0.6);
     transition: transform 0.15s ease;
   }
   &.active .aa-indicator {
@@ -221,8 +224,10 @@
   .bbcode-editor.has-toolbar .chat-text-box {
     border-top-right-radius: 0;
     &:focus {
-      box-shadow: inset 0 0 0 ($input-btn-focus-width / 2)
-        $input-btn-focus-color;
+      box-shadow: var(
+        --horizon-focus-box-shadow,
+        inset 0 0 0 ($input-btn-focus-width / 2) $input-btn-focus-color
+      );
     }
   }
 }

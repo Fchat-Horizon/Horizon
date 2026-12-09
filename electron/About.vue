@@ -832,7 +832,7 @@
     top: 2px;
     right: 3px;
     font-size: 0.5em;
-    opacity: 0.65;
+    opacity: var(--horizon-muted-opacity, 0.65);
     pointer-events: none;
   }
 

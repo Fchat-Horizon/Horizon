@@ -406,7 +406,7 @@
       right: var(--spacing);
       top: var(--spacing);
       border-radius: 90px;
-      opacity: 0.5;
+      opacity: var(--horizon-control-opacity, 0.5);
       &:hover {
         opacity: 1;
       }

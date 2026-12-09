@@ -773,7 +773,7 @@
         }
 
         .status-text {
-          opacity: 0.75;
+          opacity: var(--horizon-muted-opacity, 0.75);
           padding-left: 4px;
           max-height: 5.5em;
           height: 100%;

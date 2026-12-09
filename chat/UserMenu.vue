@@ -624,7 +624,7 @@
   }
 
   .userInfo-status {
-    opacity: 0.7;
+    opacity: var(--horizon-muted-opacity, 0.7);
   }
 
   .userInfo-name {

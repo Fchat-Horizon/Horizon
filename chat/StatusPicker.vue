@@ -311,7 +311,7 @@
 
         &:not(.pin-toggle) {
           color: inherit;
-          opacity: 0.5;
+          opacity: var(--horizon-control-opacity, 0.5);
         }
 
         &:hover {

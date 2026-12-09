@@ -1228,7 +1228,7 @@
         text-transform: uppercase;
         font-weight: bold;
         font-size: 80%;
-        opacity: 0.7;
+        opacity: var(--horizon-muted-opacity, 0.7);
       }
     }
   }
