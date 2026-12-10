@@ -1217,6 +1217,9 @@
 
     .send-ads-switcher a {
       padding: 3px 10px;
+      white-space: nowrap;
+      min-width: 125px;
+      text-align: center;
     }
 
     .auto-ads-action {
