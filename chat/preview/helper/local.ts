@@ -35,7 +35,7 @@ export class LocalImagePreviewHelper extends ImagePreviewHelper {
     return false;
   }
 
-  usesWebView(): boolean {
+  usesMediaFrame(): boolean {
     return false;
   }
 

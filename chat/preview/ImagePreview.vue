@@ -71,17 +71,14 @@
       </div>
     </div>
 
-    <webview
-      src="about:blank"
-      webpreferences="contextIsolation,sandbox,disableDialogs,webSecurity,javascript=no"
-      partition="persist:adblocked"
-      id="image-preview-ext"
-      ref="imagePreviewExt"
+    <!-- ! the platform's media frame puts its stuff in here, don't put anything else inside -->
+    <div
+      v-if="hasMediaFrame"
+      ref="mediaFrameHost"
       class="image-preview-external"
       :class="{ invisible: state === 'error' }"
       :style="previewStyles.ExternalImagePreviewHelper"
-    >
-    </webview>
+    ></div>
 
     <div
       class="image-preview-local"
@@ -114,6 +111,7 @@
   import CharacterPreview from './CharacterPreview.vue';
   import l from '../localize';
   import { PreviewPage } from './helper/external';
+  import { MediaFrame } from './media-frame';
 
   type TimerHandle = ReturnType<typeof setTimeout>;
 
@@ -121,10 +119,15 @@
     /https?:\/\/(www.)?f-list.net\/c\/([a-zA-Z0-9+%_.!~*'()-]+)\/?/
   );
 
-  interface DidFailLoadEvent extends Event {
-    errorCode: number;
-    errorDescription: string;
-    isMainFrame: boolean;
+  function createPreviewManager(parent: any): PreviewManager {
+    return new PreviewManager(parent, [
+      ...(core.platform.previews.createMediaFrame
+        ? [new ExternalImagePreviewHelper(parent)]
+        : []),
+      new LocalImagePreviewHelper(parent),
+      new CharacterPreviewHelper(parent)
+      // new ChannelPreviewHelper(this)
+    ]);
   }
 
   export default Vue.extend({
@@ -136,12 +139,7 @@
         l: l,
         MinTimePreviewVisible: 100,
         visible: false,
-        previewManager: new PreviewManager(this as any, [
-          new ExternalImagePreviewHelper(this as any),
-          new LocalImagePreviewHelper(this as any),
-          new CharacterPreviewHelper(this as any)
-          // new ChannelPreviewHelper(this)
-        ]),
+        previewManager: createPreviewManager(this),
         url: null as string | null,
         domain: undefined as string | undefined,
         sticky: false,
@@ -160,11 +158,25 @@
         shouldDismiss: false,
         hoverSource: null as Element | null,
         visibleSince: 0,
-        previewStyles: {} as Record<string, RenderStyle>
+        previewStyles: {} as Record<string, RenderStyle>,
+        mediaFrame: null as Readonly<MediaFrame> | null
       };
     },
     async mounted(): Promise<void> {
       console.info('imagePreview.mounted');
+
+      const host = this.$refs.mediaFrameHost as HTMLElement | undefined;
+
+      if (host && core.platform.previews.createMediaFrame) {
+        // ^ frozen so vue doesn't try to make it reactive
+        this.mediaFrame = Object.freeze(
+          core.platform.previews.createMediaFrame(host, {
+            loaded: () => this.onMediaLoaded(),
+            error: () => this.onMediaError(),
+            size: (width, height) => this.onMediaSize(width, height)
+          })
+        );
+      }
 
       EventBus.$on('imagepreview-dismiss', (eventData: EventBusEvent) => {
         this.dismiss(this.negotiateUrl((eventData.url as string) || ''));
@@ -212,37 +224,6 @@
         }
       );
 
-      const webview = this.getWebview();
-
-      webview.addEventListener('did-finish-load', () => {
-        if (this.state === 'loading') this.setState('loaded');
-      });
-
-      webview.addEventListener('did-fail-load', (event: Event) => {
-        const e = event as DidFailLoadEvent;
-
-        if (e.isMainFrame && e.errorCode !== -3 && this.state !== 'loaded') {
-          this.setState('error');
-        }
-      });
-
-      core.platform.previews.onMediaResponse((webContentsId, ok) => {
-        if (this.visible && webContentsId === webview.getWebContentsId())
-          this.setState(ok ? 'loaded' : 'error');
-      });
-
-      core.platform.previews.onMediaSize((webContentsId, width, height) => {
-        if (this.visible && webContentsId === webview.getWebContentsId())
-          this.previewStyles = {
-            ...this.previewStyles,
-            ExternalImagePreviewHelper: {
-              ...this.previewStyles.ExternalImagePreviewHelper,
-              width: `${width}px`,
-              height: `${height}px`
-            }
-          };
-      });
-
       setInterval(() => {
         // i could only replicate #1097 twice intentionally, but this seems to fix it
         if (
@@ -284,6 +265,9 @@
       });
     },
     computed: {
+      hasMediaFrame(): boolean {
+        return !!core.platform.previews.createMediaFrame;
+      },
       hasPageText(): boolean {
         return !!(this.page && (this.page.title || this.page.description));
       }
@@ -291,6 +275,8 @@
     beforeDestroy(): void {
       this.cancelExitTimer();
       this.cancelTimer();
+      this.mediaFrame?.destroy();
+      this.mediaFrame = null;
 
       if (!this.pointerMoveListener) {
         return;
@@ -525,8 +511,8 @@
         if (this.debug) {
           const helper = this.previewManager.getVisiblePreview();
 
-          if (helper && helper.usesWebView()) {
-            this.getWebview().openDevTools();
+          if (helper && helper.usesMediaFrame()) {
+            this.getMediaFrame()?.openDevTools?.();
           }
         }
       },
@@ -551,19 +537,32 @@
         this.setState('loading');
         helper.reload();
       },
-      getWebview(): Electron.WebviewTag {
-        return this.$refs.imagePreviewExt as Electron.WebviewTag;
+      getMediaFrame(): MediaFrame | undefined {
+        return this.mediaFrame ?? undefined;
+      },
+      onMediaLoaded(): void {
+        if (this.visible && this.state === 'loading') this.setState('loaded');
+      },
+      onMediaError(): void {
+        if (this.visible) this.setState('error');
+      },
+      onMediaSize(width: number, height: number): void {
+        if (!this.visible) return;
+
+        this.previewStyles = {
+          ...this.previewStyles,
+          ExternalImagePreviewHelper: {
+            ...this.previewStyles.ExternalImagePreviewHelper,
+            width: `${width}px`,
+            height: `${height}px`
+          }
+        };
       },
       getCharacterPreview(): any {
         return this.$refs.characterPreview as any;
       },
       reset(): void {
-        this.previewManager = new PreviewManager(this as any, [
-          new ExternalImagePreviewHelper(this as any),
-          new LocalImagePreviewHelper(this as any),
-          new CharacterPreviewHelper(this as any)
-          // new ChannelPreviewHelper(this)
-        ]);
+        this.previewManager = createPreviewManager(this);
 
         this.url = null;
         this.domain = undefined;
@@ -609,7 +608,7 @@
       testError(): boolean {
         const helper = this.previewManager.getVisiblePreview();
 
-        if (!helper || !helper.usesWebView()) {
+        if (!helper || !helper.usesMediaFrame()) {
           return false;
         }
 
@@ -618,7 +617,11 @@
       testDebug(): boolean {
         const helper = this.previewManager.getVisiblePreview();
 
-        return !!helper && helper.usesWebView();
+        return (
+          !!helper &&
+          helper.usesMediaFrame() &&
+          !!this.getMediaFrame()?.openDevTools
+        );
       }
     }
   });

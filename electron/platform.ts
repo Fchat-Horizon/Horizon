@@ -15,6 +15,7 @@ import {
 } from '../chat/platform';
 import { formatLanguage } from '../chat/languages';
 import { Dialog } from './dialog';
+import { createPreviewMediaFrame } from './preview-media-frame';
 
 class ElectronSettingsService implements SettingsService {
   async saveGeneralSettings(settings: GeneralSettings): Promise<void> {
@@ -93,25 +94,7 @@ class ElectronPreviewService implements PreviewService {
     return electron.ipcRenderer.invoke('preview-fetch-json', url);
   }
 
-  onMediaResponse(
-    listener: (webContentsId: number, ok: boolean) => void
-  ): void {
-    electron.ipcRenderer.on(
-      'preview-media-response',
-      (_event, webContentsId: number, ok: boolean) =>
-        listener(webContentsId, ok)
-    );
-  }
-
-  onMediaSize(
-    listener: (webContentsId: number, width: number, height: number) => void
-  ): void {
-    electron.ipcRenderer.on(
-      'preview-media-size',
-      (_event, webContentsId: number, width: number, height: number) =>
-        listener(webContentsId, width, height)
-    );
-  }
+  createMediaFrame = createPreviewMediaFrame;
 }
 
 export default class ElectronPlatformService implements PlatformServices {

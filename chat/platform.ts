@@ -1,4 +1,5 @@
 import { GeneralSettings } from './general-settings';
+import { MediaFrame, MediaFrameEvents } from './preview/media-frame';
 
 export interface DirectoryPickerOptions {
   defaultPath?: string;
@@ -125,17 +126,15 @@ export interface PreviewService {
    */
   fetchJson(url: string): Promise<unknown>;
   /**
-   * Listens for responses to the media a link preview's webview loads.
-   * @param listener Called with the webview's WebContents id, and whether the response succeeded.
+   * Creates the frame that shows a link preview's media inside `container`.
+   * Targets without one get character and F-List image previews, but no external link previews.
+   * @param container The element the frame fills; it must contain nothing else.
+   * @param events Callbacks for the frame's current load.
    */
-  onMediaResponse(listener: (webContentsId: number, ok: boolean) => void): void;
-  /**
-   * Listens for the size the media in a link preview's webview is shown at.
-   * @param listener Called with the webview's WebContents id, and the media's width and height in CSS pixels.
-   */
-  onMediaSize(
-    listener: (webContentsId: number, width: number, height: number) => void
-  ): void;
+  createMediaFrame?(
+    container: HTMLElement,
+    events: MediaFrameEvents
+  ): MediaFrame;
 }
 
 /**

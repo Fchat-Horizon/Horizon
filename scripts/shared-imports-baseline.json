@@ -9,7 +9,6 @@
     "module:fs",
     "module:path"
   ],
-  "chat/preview/ImagePreview.vue": ["tag:webview", "type:Electron"],
   "learn/conversation-draft-cache.ts": ["local:electron/filesystem"],
   "learn/dictionary/WordDefinition.vue": ["tag:webview", "type:Electron"],
   "learn/eicon/store.ts": [

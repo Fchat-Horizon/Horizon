@@ -170,35 +170,11 @@ export class ExternalImagePreviewHelper extends ImagePreviewHelper {
     );
   }
 
-  // Media hosts like imgur redirect to their full page when the media URL is loaded as a document
-  protected getPreviewPage(mediaUrl: string, video: boolean): string {
-    const src = mediaUrl.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
-    const media = video
-      ? `<video src="${src}" autoplay loop muted></video>`
-      : `<img src="${src}">`;
-    const html =
-      '<!DOCTYPE html><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src http: https:; media-src http: https:; style-src \'unsafe-inline\'">' +
-      '<style>body{margin:0;overflow:hidden}img,video{display:block;max-width:100vw;max-height:100vh}</style>' +
-      media;
-
-    return `data:text/html;charset=utf-8,${encodeURIComponent(html)}`;
-  }
-
   hide(): void {
-    const wasVisible = this.visible;
+    if (this.parent.debug) console.log('imagePreview.frame.hide');
 
-    if (this.parent.debug) console.log('imagePreview.webview.hide');
-
-    if (wasVisible) {
-      const webview = this.parent.getWebview();
-
-      // tslint:disable-next-line:no-floating-promises
-      webview.stop();
-
-      webview.loadURL('about:blank').catch((err: any) => {
-        console.warn('imagePreview.webview.hide.loadFailed', err);
-      });
-
+    if (this.visible) {
+      this.parent.getMediaFrame()?.clear();
       this.visible = false;
     }
   }
@@ -222,7 +198,7 @@ export class ExternalImagePreviewHelper extends ImagePreviewHelper {
     return true;
   }
 
-  usesWebView(): boolean {
+  usesMediaFrame(): boolean {
     return true;
   }
 
@@ -233,14 +209,10 @@ export class ExternalImagePreviewHelper extends ImagePreviewHelper {
   }
 
   show(url: string | undefined): void {
-    const webview = this.parent.getWebview();
+    const frame = this.parent.getMediaFrame();
 
-    if (!this.parent) {
-      throw new Error('Empty parent v2');
-    }
-
-    if (!webview) {
-      throw new Error('Empty webview!');
+    if (!frame) {
+      throw new Error('No media frame!');
     }
 
     if (!url) {
@@ -251,86 +223,49 @@ export class ExternalImagePreviewHelper extends ImagePreviewHelper {
     this.visible = true;
     this.parent.page = null;
 
-    try {
-      webview.stop();
-      webview.setAudioMuted(true);
+    // ! clear first. resolving can take a while and we don't want the last link's events landing on this one
+    frame.clear();
 
-      // Broken promise chain on purpose
-      // tslint:disable-next-line:no-floating-promises
-      void this.resolvePage(url)
-        .then(async (page: PreviewPage) => {
-          if (this.url !== url || !this.visible) return;
+    // Broken promise chain on purpose
+    // tslint:disable-next-line:no-floating-promises
+    void this.resolvePage(url)
+      .then(async (page: PreviewPage) => {
+        if (this.url !== url || !this.visible) return;
 
-          this.parent.page = page;
+        this.parent.page = page;
 
-          const { mediaUrl, video = false } = page;
+        const { mediaUrl, video = false } = page;
 
-          if (!mediaUrl) {
-            this.parent.setState('error');
-            return;
+        if (!mediaUrl) {
+          this.parent.setState('error');
+          return;
+        }
+
+        if (this.debug) console.log('imagePreview.frame.load', mediaUrl, url);
+
+        try {
+          await frame.load({ mediaUrl, video, referrer: page.source ?? url });
+        } catch (err) {
+          const previewLoaded = this.parent.state === 'loaded';
+
+          if (previewLoaded) {
+            console.log('imagePreview.frame.loadCancelled', err);
+          } else {
+            console.warn('imagePreview.frame.loadFailed', err);
           }
 
-          if (this.debug)
-            console.log(
-              'imagePreview.webview.load',
-              mediaUrl,
-              this.url,
-              webview.getURL()
-            );
-
-          webview.stop();
-
-          // video controls show their own loading indicator once the page is up
-          if (video) {
-            webview.addEventListener(
-              'dom-ready',
-              () => {
-                if (
-                  this.url === url &&
-                  this.visible &&
-                  this.parent.state === 'loading'
-                )
-                  this.parent.setState('loaded');
-              },
-              { once: true }
-            );
-          }
-
-          try {
-            // CDNs like phncdn and pximg reject media without the source page as Referer
-            await webview.loadURL(this.getPreviewPage(mediaUrl, video), {
-              baseURLForDataURL: page.source ?? url
-            });
-          } catch (err) {
-            const previewLoaded = this.parent.state === 'loaded';
-
-            if (previewLoaded) {
-              console.log('imagePreview.webview.loadCancelled', err);
-            } else {
-              console.warn('imagePreview.webview.loadFailed', err);
-            }
-
-            if (this.url === url && this.visible && !previewLoaded) {
-              this.parent.setState('error');
-            }
-
-            return;
-          }
-
-          webview.setAudioMuted(true);
-        })
-        .catch((err: any) => {
-          console.warn('imagePreview.url.resolveFailed', err);
-
-          if (this.url === url && this.visible) {
+          if (this.url === url && this.visible && !previewLoaded) {
             this.parent.setState('error');
           }
-        });
+        }
+      })
+      .catch((err: any) => {
+        console.warn('imagePreview.url.resolveFailed', err);
 
-      // }
-    } catch (err) {
-      console.error('imagePreview.webview.reuseFailed', err);
-    }
+        if (this.url === url && this.visible) {
+          this.parent.setState('error');
+        }
+      });
   }
 
   match(domainName: string | undefined, url: string | undefined): boolean {
