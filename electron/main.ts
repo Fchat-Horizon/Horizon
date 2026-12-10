@@ -1120,6 +1120,24 @@ async function onReady(): Promise<void> {
         details.statusCode < 400
       );
   });
+  // ! blocked or unreachable media never gets a response, so it'd count as loaded otherwise.
+  // aborts are skipped, those are just the frame moving on to the next link
+  ses.webRequest.onErrorOccurred(details => {
+    if (
+      details.webContentsId === undefined ||
+      (details.resourceType !== 'image' && details.resourceType !== 'media') ||
+      details.error === 'net::ERR_ABORTED'
+    )
+      return;
+
+    electron.webContents
+      .fromId(details.webContentsId)
+      ?.hostWebContents?.send(
+        'preview-media-response',
+        details.webContentsId,
+        false
+      );
+  });
   // the preview page has no JS, so main reads the media's shown size for pinned previews
   app.on('web-contents-created', (_event, contents) => {
     if (contents.getType() !== 'webview') return;
