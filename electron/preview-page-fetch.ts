@@ -103,6 +103,12 @@ export async function fetchPreviewPage(url: string): Promise<string> {
   const contentType = String(response.headers['content-type'] ?? '');
 
   if (!contentType.includes('html')) {
+    const media = contentType.match(/^(image|video)\//i)?.[1].toLowerCase();
+    const src = url.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+
+    // media links without a file extension get a page the OG parser can read
+    if (media) return `<meta property="og:${media}" content="${src}">`;
+
     throw new Error(`Not an HTML page: ${contentType || 'unknown'}`);
   }
 
