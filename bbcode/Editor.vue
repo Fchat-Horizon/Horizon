@@ -258,6 +258,7 @@
         awaitingColorKey: false as boolean,
         awaitingNoMatch: false as boolean,
         awaitingNoMatchTimer: null as number | null,
+        undoInterval: null as number | null,
         awaitingBuffer: '' as string,
         //tslint:disable:strict-boolean-expressions
         resizeListener: undefined as any as () => void
@@ -320,7 +321,7 @@
       const styles = getComputedStyle(this.element);
       this.maxHeight = parseInt(styles.maxHeight, 10) || 250;
       this.minHeight = parseInt(styles.minHeight, 10) || 60;
-      setInterval(() => {
+      this.undoInterval = window.setInterval(() => {
         if (
           Date.now() - this.lastInput >= 500 &&
           this.text !== this.undoStack[0] &&
@@ -347,6 +348,8 @@
 
     destroyed(): void {
       window.removeEventListener('resize', this.resizeListener);
+      if (this.undoInterval) window.clearInterval(this.undoInterval);
+      this.undoInterval = null;
     },
     methods: {
       getMatches(prefix: string): string[] {
