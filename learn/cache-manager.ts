@@ -394,7 +394,7 @@ export class CacheManager {
     // );
 
     const scheduleNextFetch = () => {
-      this.profileTimer = setTimeout(async () => {
+      const timer = setTimeout(async () => {
         // const d = Date.now();
         const next = this.consumeNextInQueue();
 
@@ -446,8 +446,10 @@ export class CacheManager {
           // console.log('Completed', next.name, (Date.now() - d) / 1000.0);
         }
 
-        scheduleNextFetch();
+        // stop() or a newer start() may have replaced this chain while we were fetching
+        if (this.profileTimer === timer) scheduleNextFetch();
       }, CacheManager.PROFILE_QUERY_DELAY);
+      this.profileTimer = timer;
     };
 
     scheduleNextFetch();
