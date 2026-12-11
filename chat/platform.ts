@@ -109,6 +109,57 @@ export interface SystemService {
   getCurrentOS(): PlatformOS;
 }
 
+export interface HttpRequest {
+  method: 'GET' | 'POST';
+  /** Absolute URL to request. */
+  url: string;
+  /**
+   * Fields to send as an `application/x-www-form-urlencoded` body.
+   */
+  form?: Record<string, string>;
+  /**
+   * Set to false to get a redirect back as-is, so its status code (e.g., 302)
+   * can be inspected, instead of following it.
+   */
+  followRedirects?: boolean;
+}
+
+export interface HttpResponse {
+  /** The HTTP status code of the final response. */
+  status: number;
+  /** The response body, decoded as text. */
+  body: string;
+}
+
+/**
+ * A series of HTTP requests that share their cookies, like a browser session.
+ */
+export interface HttpSession {
+  /**
+   * Sends a request within this session.
+   * Cookies set by earlier responses in this session are sent along,
+   * and cookies set by this response are stored for later requests.
+   * @param request The request to send.
+   * @returns A promise that resolves to the response for any HTTP status code.
+   * It only rejects when no response could be received at all (e.g., a network error),
+   * so callers must check `status` themselves.
+   */
+  request(request: HttpRequest): Promise<HttpResponse>;
+}
+
+/**
+ * Making HTTP requests that need more than a plain one-off fetch, such as
+ * logging into the F-List website and keeping its session cookies.
+ */
+export interface HttpService {
+  /**
+   * Starts a new session. Where the platform keeps cookie jars itself,
+   * the new session gets an empty jar that no other session shares.
+   * @returns The new session.
+   */
+  createSession(): HttpSession;
+}
+
 /**
  * Fetching and loading for link previews.
  */
@@ -148,4 +199,5 @@ export interface PlatformServices {
   readonly dialogs: DialogService;
   readonly system: SystemService;
   readonly previews: PreviewService;
+  readonly http: HttpService;
 }

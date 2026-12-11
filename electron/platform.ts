@@ -1,11 +1,16 @@
 import * as electron from 'electron';
 import * as remote from '@electron/remote';
+import request from 'request-promise';
 import { GeneralSettings } from '../chat/general-settings';
 import {
   ConfirmOptions,
   DialogService,
   DirectoryPickerOptions,
   FilePickerOptions,
+  HttpRequest,
+  HttpResponse,
+  HttpService,
+  HttpSession,
   PlatformOS,
   PlatformServices,
   PreviewService,
@@ -96,10 +101,34 @@ class ElectronPreviewService implements PreviewService {
 
   createMediaFrame = createPreviewMediaFrame;
 }
+class ElectronHttpSession implements HttpSession {
+  private readonly client = request.defaults({ jar: request.jar() });
+
+  async request(req: HttpRequest): Promise<HttpResponse> {
+    const res = await this.client({
+      method: req.method,
+      uri: req.url,
+      form: req.form,
+      followRedirect: req.followRedirects !== false,
+      // Resolve for every status code; callers check `status` themselves.
+      simple: false,
+      resolveWithFullResponse: true
+    });
+
+    return { status: res.statusCode, body: res.body };
+  }
+}
+
+class ElectronHttpService implements HttpService {
+  createSession(): HttpSession {
+    return new ElectronHttpSession();
+  }
+}
 
 export default class ElectronPlatformService implements PlatformServices {
   readonly settings = new ElectronSettingsService();
   readonly dialogs = new ElectronDialogService();
   readonly system = new ElectronSystemService();
   readonly previews = new ElectronPreviewService();
+  readonly http = new ElectronHttpService();
 }
