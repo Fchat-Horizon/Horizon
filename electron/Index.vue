@@ -131,6 +131,7 @@
                 class="form-check-input"
                 id="save"
                 v-model="saveLogin"
+                @change="onSaveLoginChange"
               />
               <label class="form-check-label" for="save">
                 {{ l('login.save') }}
@@ -532,13 +533,17 @@
 
       void EIconStore.getSharedStore(); // intentionally background
 
-      if (this.settings.account.length > 0) this.saveLogin = true;
+      this.saveLogin =
+        this.settings.saveLogin ?? this.settings.account.length > 0;
 
       // load auto-login flag from global settings
-      if (this.settings.horizonAutoLogin) this.autoLogin = true;
+      if (this.saveLogin && this.settings.horizonAutoLogin)
+        this.autoLogin = true;
 
-      this.password =
-        (await keyStore.getPassword('f-list.net', this.settings.account)) || '';
+      if (this.saveLogin)
+        this.password =
+          (await keyStore.getPassword('f-list.net', this.settings.account)) ||
+          '';
 
       log.debug('init.chat.keystore.get.done');
 
@@ -732,13 +737,14 @@
             return;
           }
           electron.ipcRenderer.send('login-succeeded', this.settings.account);
+          electron.ipcRenderer.send(
+            'save-login',
+            this.settings.account,
+            this.settings.host,
+            this.settings.proxy,
+            this.saveLogin
+          );
           if (this.saveLogin) {
-            electron.ipcRenderer.send(
-              'save-login',
-              this.settings.account,
-              this.settings.host,
-              this.settings.proxy
-            );
             await keyStore.setPassword(
               'f-list.net',
               this.settings.account,
@@ -850,6 +856,15 @@
       },
       resetProxy(): void {
         this.settings.proxy = '';
+      },
+      async onSaveLoginChange(): Promise<void> {
+        this.settings.saveLogin = this.saveLogin;
+        if (!this.saveLogin) {
+          this.autoLogin = false;
+          this.settings.horizonAutoLogin = false;
+          await keyStore.deletePassword('f-list.net', this.settings.account);
+        }
+        electron.ipcRenderer.send('general-settings-update', this.settings);
       },
       onAutoLoginChange(): void {
         // Only allow auto-login if saveLogin is enabled

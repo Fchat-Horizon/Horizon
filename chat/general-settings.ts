@@ -13,6 +13,7 @@ export type ColorblindMode =
 
 export interface GeneralSettings {
   account: string;
+  saveLogin?: boolean;
   closeToTray: boolean;
   profileViewer: boolean;
   profileViewerGalleryType: ProfileViewerGalleryType;
