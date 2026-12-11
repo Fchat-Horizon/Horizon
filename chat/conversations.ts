@@ -536,6 +536,7 @@ class ChannelConversation
   private _mode!: Channel.Mode;
   private adEnteredText = '';
   private chatEnteredText = '';
+  private readonly unwatchMode: () => void;
   private logPromise = core.logs.getBacklog(this).then(messages => {
     this.both.unshift(...messages);
     this.chat.unshift(...this.both.filter(x => x.type !== MessageType.Ad));
@@ -547,7 +548,7 @@ class ChannelConversation
 
   constructor(readonly channel: Channel) {
     super(`#${channel.id.replace(/[^\w- ]/gi, '')}`, false);
-    core.watch<Channel.Mode | undefined>(
+    this.unwatchMode = core.watch<Channel.Mode | undefined>(
       function (): Channel.Mode | undefined {
         const c = this.channels.getChannel(channel.id);
         return c !== undefined ? c.mode : undefined;
@@ -667,6 +668,7 @@ class ChannelConversation
 
   onLeft(): void {
     clearInterval(this.cacheInterval);
+    this.unwatchMode();
     state.removeFromNavigationHistory(this);
   }
 
@@ -1362,7 +1364,10 @@ export default function (this: any): Interfaces.State {
   connection.onEvent('connecting', async isReconnect => {
     state.pinnedCleanupArmed = false;
     clearTimeout(state.pinnedCleanupTimer);
-    for (const conv of state.channelConversations) conv.stopDraftCache();
+    for (const conv of state.channelConversations) {
+      conv.stopDraftCache();
+      conv.onLeft();
+    }
     state.channelConversations = [];
     state.channelMap = emptyMap();
     if (!isReconnect) {
