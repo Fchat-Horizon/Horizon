@@ -6,6 +6,8 @@ on:
     types: [completed]
   issues:
     types: [labeled]
+  milestone:
+    types: [closed]
 
 permissions:
   actions: read
