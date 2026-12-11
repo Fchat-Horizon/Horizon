@@ -3,12 +3,16 @@
 const createContext = require('./context');
 const { createBoard } = require('./board');
 const { wantsHighPriority, onIssueLabeled } = require('./priority');
+const { readPrEvent, onPullRequest } = require('./pull-requests');
 
 const DEFAULT_PROJECT_NUMBER = 2;
 
 module.exports = async ({ github, context, core }) => {
   const { eventName, payload } = context;
 
+  const prEvent = eventName === 'workflow_run' ? readPrEvent() : null;
+  // * body edits are the only edits that can change which issues a PR closes
+  if (prEvent?.action === 'edited' && !prEvent.bodyChanged) return;
   if (eventName === 'issues' && !wantsHighPriority(payload)) return;
 
   const ctx = createContext({ github, context, core });
@@ -21,6 +25,8 @@ module.exports = async ({ github, context, core }) => {
   switch (eventName) {
     case 'issues':
       return onIssueLabeled(ctx, board);
+    case 'workflow_run':
+      return onPullRequest(ctx, board, prEvent);
     default:
       core.notice(`Ignoring ${eventName} event`);
   }

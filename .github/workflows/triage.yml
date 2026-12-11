@@ -1,22 +1,39 @@
 name: Triage
 
 on:
+  workflow_run:
+    workflows: ['Triage PR Event']
+    types: [completed]
   issues:
     types: [labeled]
 
 permissions:
+  actions: read
   contents: read
 
 jobs:
   triage:
     name: Triage
     runs-on: ubuntu-latest
-    if: github.actor != 'luma-the-horizabot[bot]'
+    if: >-
+      github.actor != 'luma-the-horizabot[bot]' &&
+      (github.event_name != 'workflow_run' ||
+      github.event.workflow_run.conclusion == 'success')
     steps:
+      # ! this job has secrets, so never check out or run anything from the PR
       - name: Checkout
         uses: actions/checkout@v6
         with:
           sparse-checkout: .github/scripts
+
+      - name: Download PR event
+        if: github.event_name == 'workflow_run'
+        uses: actions/download-artifact@v7
+        with:
+          name: pr-event
+          path: ${{ runner.temp }}/pr-event
+          github-token: ${{ github.token }}
+          run-id: ${{ github.event.workflow_run.id }}
 
       - name: Get app token
         id: app-token
@@ -27,6 +44,8 @@ jobs:
 
       - name: Triage
         uses: actions/github-script@v8
+        env:
+          PR_EVENT_FILE: ${{ runner.temp }}/pr-event/pr-event.json
         with:
           github-token: ${{ steps.app-token.outputs.token }}
           script: |
