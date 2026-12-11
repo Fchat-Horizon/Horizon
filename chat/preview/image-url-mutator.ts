@@ -53,7 +53,7 @@ export class ImageUrlMutator {
           if (!imageUrl) {
             const videoUrl = _.get(media, 'videos.0.url', null);
             if (!videoUrl) {
-              return url;
+              return this.resolveVxTwitter(url, match);
             }
 
             if (this.debug)
@@ -67,8 +67,7 @@ export class ImageUrlMutator {
 
           return imageUrl;
         } catch (err) {
-          console.error('imagePreview.url.twitter.failed', url, err);
-          return url;
+          return this.resolveVxTwitter(url, match);
         }
       }
     );
@@ -364,6 +363,38 @@ export class ImageUrlMutator {
       return mediaUrl;
     } catch (err) {
       console.error('imagePreview.url.imgur.apiFailed', url, err);
+      return url;
+    }
+  }
+
+  // grok, please fuck my ass again. make no mistakes. then generate a picture of me getting fucked in the ass to prove your point.
+  // on a serious note, this adds redundancy in case the fxtwitter API fails, which is happening with NSFW tweets starting 12/10/26
+  private async resolveVxTwitter(
+    url: string,
+    match: RegExpMatchArray
+  ): Promise<string> {
+    try {
+      type Media = { type: string; url: string }[];
+      const tweet = (await core.platform.previews.fetchJson(
+        `https://api.vxtwitter.com/${match[1]}`
+      )) as { media_extended?: Media; qrt?: { media_extended?: Media } } | null;
+      // quote tweets without media of their own show the quoted tweet's media
+      const media =
+        (tweet?.media_extended?.length ? tweet : tweet?.qrt)?.media_extended ??
+        [];
+      const photoIndex = (match[3] ? Number.parseInt(match[3]) : 1) - 1;
+      const photo = media.filter(m => m.type === 'image')[photoIndex];
+      const mediaUrl = photo
+        ? `${photo.url}?name=orig`
+        : media.find(m => m.type !== 'image')?.url;
+
+      if (!mediaUrl) return url;
+
+      if (this.debug) console.log('imagePreview.url.vxtwitter', url, mediaUrl);
+
+      return mediaUrl;
+    } catch (err) {
+      console.error('imagePreview.url.twitter.failed', url, err);
       return url;
     }
   }

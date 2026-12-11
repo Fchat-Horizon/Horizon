@@ -1105,6 +1105,7 @@ async function onReady(): Promise<void> {
     event.preventDefault();
   });
   // The preview page has no JS, so its embedder learns from here whether the media arrived
+  const responded = new Set<number>();
   ses.webRequest.onResponseStarted(details => {
     if (
       details.webContentsId === undefined ||
@@ -1112,6 +1113,7 @@ async function onReady(): Promise<void> {
     )
       return;
 
+    responded.add(details.id);
     electron.webContents
       .fromId(details.webContentsId)
       ?.hostWebContents?.send(
@@ -1123,7 +1125,11 @@ async function onReady(): Promise<void> {
   // ! blocked or unreachable media never gets a response, so it'd count as loaded otherwise.
   // aborts are skipped, those are just the frame moving on to the next link
   ses.webRequest.onErrorOccurred(details => {
+    // errors after a response are just videos switching byte ranges, not failures
+    const hadResponse = responded.delete(details.id);
+
     if (
+      hadResponse ||
       details.webContentsId === undefined ||
       (details.resourceType !== 'image' && details.resourceType !== 'media') ||
       details.error === 'net::ERR_ABORTED'
@@ -1138,6 +1144,7 @@ async function onReady(): Promise<void> {
         false
       );
   });
+  ses.webRequest.onCompleted(details => responded.delete(details.id));
   // the preview page has no JS, so main reads the media's shown size for pinned previews
   app.on('web-contents-created', (_event, contents) => {
     if (contents.getType() !== 'webview') return;
