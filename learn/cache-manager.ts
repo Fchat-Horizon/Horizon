@@ -329,6 +329,8 @@ export class CacheManager {
   async start(settings: GeneralSettings, skipFlush: boolean): Promise<void> {
     await this.stop();
 
+    const previousStore = this.profileStore;
+
     this.profileStore = await WorkerStore.open(
       //This might have been used at some point, but for now we don't care.
       //path.join(/*electron.remote.app.getAppPath(),*/ 'storeWorkerEndpoint.js')
@@ -336,6 +338,7 @@ export class CacheManager {
     ); // await IndexedStore.open();
 
     this.profileCache.setStore(this.profileStore);
+    previousStore?.close();
 
     if (!skipFlush) {
       const days = Number(settings.risingCacheExpiryDays);
