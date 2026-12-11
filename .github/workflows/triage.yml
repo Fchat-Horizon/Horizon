@@ -8,6 +8,18 @@ on:
     types: [labeled]
   milestone:
     types: [closed]
+  schedule:
+    - cron: '23,53 * * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Only log what would change
+        type: boolean
+        default: true
+      project:
+        description: Project board number (6 is the test board)
+        type: number
+        default: 2
 
 permissions:
   actions: read
@@ -47,6 +59,8 @@ jobs:
       - name: Triage
         uses: actions/github-script@v8
         env:
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}
+          PROJECT_NUMBER: ${{ inputs.project || '2' }}
           PR_EVENT_FILE: ${{ runner.temp }}/pr-event/pr-event.json
         with:
           github-token: ${{ steps.app-token.outputs.token }}

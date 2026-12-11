@@ -5,6 +5,7 @@ const { createBoard } = require('./board');
 const { wantsHighPriority, onIssueLabeled } = require('./priority');
 const { readPrEvent, onPullRequest } = require('./pull-requests');
 const { onMilestoneClosed } = require('./milestones');
+const { sweep } = require('./sweep');
 
 const DEFAULT_PROJECT_NUMBER = 2;
 
@@ -30,6 +31,9 @@ module.exports = async ({ github, context, core }) => {
       return onPullRequest(ctx, board, prEvent);
     case 'milestone':
       return onMilestoneClosed(ctx, board);
+    case 'schedule':
+    case 'workflow_dispatch':
+      return sweep(ctx, board);
     default:
       core.notice(`Ignoring ${eventName} event`);
   }
