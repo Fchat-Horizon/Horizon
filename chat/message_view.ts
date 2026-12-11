@@ -290,14 +290,6 @@ export default Vue.extend({
                   expand.addEventListener('click', function (): void {
                     const ad = this.parentElement!;
                     ad.className += ' expanded';
-                    // * Restart eicon GIF animations so mosaics re-sync
-                    const eicons =
-                      ad.querySelectorAll<HTMLImageElement>('img.eicon');
-                    for (const eicon of eicons) {
-                      const src = eicon.src;
-                      eicon.src = '';
-                      eicon.src = src;
-                    }
                   });
                   elm.appendChild(expand);
                 }

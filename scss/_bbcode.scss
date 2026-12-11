@@ -221,9 +221,23 @@ div.indentText {
   @media (prefers-reduced-motion: reduce) {
     transition: none;
   }
-  &.loading {
-    opacity: 0;
+}
+
+.eicon-sync {
+  display: inline-block;
+  position: relative;
+  // ! keeps the wrapper exactly img-sized so mosaics don't pick up gaps
+  line-height: 0;
+  > .eicon-pending,
+  > .eicon-synced {
     visibility: hidden;
+  }
+  > .eicon-frame {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
   }
 }
 

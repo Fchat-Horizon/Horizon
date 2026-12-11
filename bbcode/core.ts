@@ -9,6 +9,7 @@ import { default as IconView } from '../bbcode/IconView.vue';
 import UrlTagView from './UrlTagView.vue';
 import { normalizeCharacterName } from '../chat/common';
 import core from '../chat/core';
+import { supported, syncEicon } from './eicon-sync';
 
 const urlFormat = '((?:https?|ftps?|irc)://[^\\s/$.?#"\']+\\.[^\\s"]+)';
 export const findUrlRegex = new RegExp(`(\\[url[=\\]]\\s*)?${urlFormat}`, 'gi');
@@ -117,24 +118,17 @@ export class CoreBBCodeParser extends BBCodeParser {
         img.src = `https://static.f-list.net/images/eicon/${content.toLowerCase()}${extension}`;
         img.title = img.alt = content;
         img.className = 'character-avatar eicon';
-        if (Utils.settings.animateEicons && Utils.settings.smoothMosaics) {
-          img.classList.add('loading');
-          const syncMosaic = () => {
-            // * Walk up to the .bbcode container so eicons sync together
-            // * even when nested inside different BBCode tags (e.g. [color], [b])
-            const container = img.closest('.bbcode') || img.parentElement;
-            if (!container) return;
-            const eicons =
-              container.querySelectorAll<HTMLImageElement>('img.eicon.loading');
-            for (const eicon of eicons) {
-              if (!eicon.complete) return;
-            }
-            for (const eicon of eicons) {
-              eicon.classList.remove('loading');
-            }
-          };
-          img.addEventListener('load', syncMosaic);
-          img.addEventListener('error', syncMosaic);
+        if (
+          extension === '.gif' &&
+          Utils.settings.animateEicons &&
+          Utils.settings.smoothMosaics &&
+          supported()
+        ) {
+          const wrapper = parser.createElement('span');
+          wrapper.appendChild(img);
+          syncEicon(wrapper, img, img.src);
+          parent.appendChild(wrapper);
+          return wrapper;
         }
         parent.appendChild(img);
         return img;
