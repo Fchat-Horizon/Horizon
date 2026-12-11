@@ -559,11 +559,9 @@ export function init(settings: Settings, characters: SimpleCharacter[]): void {
   Vue.component('bbcode', BBCodeView(new StandardBBCodeParser()));
   Vue.component('bbcode-editor', Editor);
   Utils.init(settings, characters);
-  core.connection.onEvent('connecting', () => {
-    Utils.settings.defaultCharacter = characters.find(
-      x => x.name === core.connection.character
-    )!.id;
-  });
+  Utils.settings.defaultCharacter = characters.find(
+    x => x.name === core.connection.character
+  )!.id;
   registerMethod('characterData', characterData);
   registerMethod('contactMethodIconUrl', contactMethodIconUrl);
   registerMethod(
