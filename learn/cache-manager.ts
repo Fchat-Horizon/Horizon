@@ -329,6 +329,8 @@ export class CacheManager {
   async start(settings: GeneralSettings, skipFlush: boolean): Promise<void> {
     await this.stop();
 
+    const previousStore = this.profileStore;
+
     this.profileStore = await WorkerStore.open(
       //This might have been used at some point, but for now we don't care.
       //path.join(/*electron.remote.app.getAppPath(),*/ 'storeWorkerEndpoint.js')
@@ -336,6 +338,7 @@ export class CacheManager {
     ); // await IndexedStore.open();
 
     this.profileCache.setStore(this.profileStore);
+    previousStore?.close();
 
     if (!skipFlush) {
       const days = Number(settings.risingCacheExpiryDays);
@@ -391,7 +394,7 @@ export class CacheManager {
     // );
 
     const scheduleNextFetch = () => {
-      this.profileTimer = setTimeout(async () => {
+      const timer = setTimeout(async () => {
         // const d = Date.now();
         const next = this.consumeNextInQueue();
 
@@ -443,8 +446,10 @@ export class CacheManager {
           // console.log('Completed', next.name, (Date.now() - d) / 1000.0);
         }
 
-        scheduleNextFetch();
+        // stop() or a newer start() may have replaced this chain while we were fetching
+        if (this.profileTimer === timer) scheduleNextFetch();
       }, CacheManager.PROFILE_QUERY_DELAY);
+      this.profileTimer = timer;
     };
 
     scheduleNextFetch();

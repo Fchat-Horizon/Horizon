@@ -93,6 +93,7 @@ abstract class Conversation implements Interfaces.Conversation {
   adManager: AdManager;
   cacheActive = false;
   protected cacheInterval: ReturnType<typeof setInterval> | undefined;
+  protected cacheStopped = false;
 
   public static readonly conversationThroat = throat(1); // make sure user posting and ad posting won't get in each others' way
 
@@ -103,6 +104,13 @@ abstract class Conversation implements Interfaces.Conversation {
     this.adManager = new AdManager(this);
     core.cache.conversationDraftCache.loadCache();
   }
+
+  stopDraftCache(): void {
+    this.cacheStopped = true;
+    this.cacheActive = false;
+    clearInterval(this.cacheInterval);
+  }
+
   markRead(): void {
     this.lastRead = this.messages[this.messages.length - 1];
     this.unread = Interfaces.UnreadState.None;
@@ -528,6 +536,7 @@ class ChannelConversation
   private _mode!: Channel.Mode;
   private adEnteredText = '';
   private chatEnteredText = '';
+  private readonly unwatchMode: () => void;
   private logPromise = core.logs.getBacklog(this).then(messages => {
     this.both.unshift(...messages);
     this.chat.unshift(...this.both.filter(x => x.type !== MessageType.Ad));
@@ -539,7 +548,7 @@ class ChannelConversation
 
   constructor(readonly channel: Channel) {
     super(`#${channel.id.replace(/[^\w- ]/gi, '')}`, false);
-    core.watch<Channel.Mode | undefined>(
+    this.unwatchMode = core.watch<Channel.Mode | undefined>(
       function (): Channel.Mode | undefined {
         const c = this.channels.getChannel(channel.id);
         return c !== undefined ? c.mode : undefined;
@@ -659,6 +668,7 @@ class ChannelConversation
 
   onLeft(): void {
     clearInterval(this.cacheInterval);
+    this.unwatchMode();
     state.removeFromNavigationHistory(this);
   }
 
@@ -1312,7 +1322,7 @@ async function initConversationCache(this: Conversation): Promise<void> {
   const draft = core.cache.getConversationDraft(this.key);
   this.enteredText = draft;
 
-  if (!this.cacheActive) {
+  if (!this.cacheActive && !this.cacheStopped) {
     const cachedCharacter = core.connection.character;
 
     this.cacheActive = true;
@@ -1354,9 +1364,15 @@ export default function (this: any): Interfaces.State {
   connection.onEvent('connecting', async isReconnect => {
     state.pinnedCleanupArmed = false;
     clearTimeout(state.pinnedCleanupTimer);
+    for (const conv of state.channelConversations) {
+      conv.stopDraftCache();
+      conv.onLeft();
+    }
     state.channelConversations = [];
     state.channelMap = emptyMap();
     if (!isReconnect) {
+      state.consoleTab?.stopDraftCache();
+      for (const conv of state.privateConversations) conv.stopDraftCache();
       state.consoleTab = new ConsoleConversation();
       state.privateConversations = [];
       state.privateMap = emptyMap();

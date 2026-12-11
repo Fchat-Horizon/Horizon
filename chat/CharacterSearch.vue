@@ -274,7 +274,9 @@
         ] as ReadonlyArray<keyof SearchData>, // SearchData is correct
         searchString: '',
         // tslint:disable-next-line no-any
-        scoreWatcher: null as ((event: any) => void) | null
+        scoreWatcher: null as ((event: any) => void) | null,
+        errListener: undefined as Connection.CommandHandler<'ERR'> | undefined,
+        fksListener: undefined as Connection.CommandHandler<'FKS'> | undefined
       };
     },
     computed: {
@@ -344,7 +346,7 @@
       });
     },
     mounted(): void {
-      core.connection.onMessage('ERR', data => {
+      this.errListener = data => {
         this.state = 'search';
 
         switch (data.number) {
@@ -357,9 +359,10 @@
           case 72:
             this.error = l('characterSearch.error.tooManyResults');
         }
-      });
+      };
+      core.connection.onMessage('ERR', this.errListener);
 
-      core.connection.onMessage('FKS', async data => {
+      this.fksListener = async data => {
         const results = data.characters
           .map(x => ({ character: core.characters.get(x), profile: null }))
           .filter(
@@ -387,7 +390,8 @@
         this.results = results;
 
         this.resort(results);
-      });
+      };
+      core.connection.onMessage('FKS', this.fksListener);
 
       if (this.scoreWatcher) {
         EventBus.$off('character-score', this.scoreWatcher);
@@ -413,6 +417,9 @@
       EventBus.$on('character-score', this.scoreWatcher);
     },
     beforeDestroy(): void {
+      if (this.errListener) core.connection.offMessage('ERR', this.errListener);
+      if (this.fksListener) core.connection.offMessage('FKS', this.fksListener);
+
       if (this.scoreWatcher) {
         EventBus.$off('character-score', this.scoreWatcher);
 

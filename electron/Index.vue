@@ -783,13 +783,12 @@
               (this.$refs['importModal'] as InstanceType<typeof Modal>).hide();
             }
           });
+          core.watch(
+            () => core.conversations.newCount,
+            newValue =>
+              parent.send('new-message-count', webContents.id, newValue)
+          );
           core.connection.onEvent('connected', () => {
-            core.watch(
-              () => core.conversations.newCount,
-              newValue =>
-                parent.send('new-message-count', webContents.id, newValue)
-            );
-
             EventBus.$on('word-definition', (data: any) => {
               this.wordDefinitionLookup = data.lookupWord;
 

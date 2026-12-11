@@ -518,6 +518,8 @@
         keydownListener: undefined as any as (e: KeyboardEvent) => void,
         focusListener: undefined as any as () => void,
         blurListener: undefined as any as () => void,
+        closedListener: undefined as any as () => void,
+        unwatchFontSize: undefined as (() => void) | undefined,
         isMac: core.platform.system.getCurrentOS() === 'macos',
         channelConversations: core.conversations.channelConversations,
         privateConversations: core.conversations.privateConversations,
@@ -709,13 +711,16 @@
             }, core.state.settings.idleTimer * 60000);
         })
       );
-      core.connection.onEvent('closed', () => {
-        if (idleTimer !== undefined) {
-          window.clearTimeout(idleTimer);
-          idleTimer = undefined;
-        }
-      });
-      core.watch<number>(
+      core.connection.onEvent(
+        'closed',
+        (this.closedListener = () => {
+          if (idleTimer !== undefined) {
+            window.clearTimeout(idleTimer);
+            idleTimer = undefined;
+          }
+        })
+      );
+      this.unwatchFontSize = core.watch<number>(
         function (): number {
           return this.state.settings.fontSize;
         },
@@ -726,12 +731,22 @@
 
       void core.adCenter.load();
     },
+    beforeDestroy(): void {
+      for (const ref of [
+        'privateConversations',
+        'channelGroups',
+        'channelConversations'
+      ])
+        Sortable.get(<HTMLElement>this.$refs[ref])?.destroy();
+    },
     destroyed(): void {
       window.removeEventListener('keydown', this.keydownListener);
       window.removeEventListener('focus', this.focusListener);
       window.removeEventListener('blur', this.blurListener);
       window.removeEventListener('mouseup', this.mouseButtonListener);
       EventBus.$off('user-menu-event', this.externalUserMenuListener);
+      core.connection.offEvent('closed', this.closedListener);
+      this.unwatchFontSize?.();
     },
     methods: {
       externalUserMenuListener(data: { event: MouseEvent | TouchEvent }): void {

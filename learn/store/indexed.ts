@@ -254,6 +254,10 @@ export class IndexedStore implements PermanentIndexedStore {
     // empty
   }
 
+  close(): void {
+    this.db.close();
+  }
+
   async flushProfiles(daysToExpire: number): Promise<void> {
     const tx = this.db.transaction(IndexedStore.STORE_NAME, 'readwrite');
     const store = tx.objectStore(IndexedStore.STORE_NAME);
