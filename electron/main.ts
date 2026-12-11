@@ -64,6 +64,7 @@ import * as remoteMain from '@electron/remote/main';
 import { Event } from 'electron/main';
 import { autoUpdater, UpdateCheckResult } from 'electron-updater';
 import Axios from 'axios';
+import { registerPreviewPageFetch } from './preview-page-fetch';
 import { ProfileViewerGalleryType } from '../site/utils';
 import { getSafeLanguages } from './language';
 import {
@@ -1103,6 +1104,74 @@ async function onReady(): Promise<void> {
   ses.on('will-download', (event, _item, _webContents) => {
     event.preventDefault();
   });
+  // The preview page has no JS, so its embedder learns from here whether the media arrived
+  const responded = new Set<number>();
+  ses.webRequest.onResponseStarted(details => {
+    if (
+      details.webContentsId === undefined ||
+      (details.resourceType !== 'image' && details.resourceType !== 'media')
+    )
+      return;
+
+    responded.add(details.id);
+    electron.webContents
+      .fromId(details.webContentsId)
+      ?.hostWebContents?.send(
+        'preview-media-response',
+        details.webContentsId,
+        details.statusCode < 400
+      );
+  });
+  // ! blocked or unreachable media never gets a response, so it'd count as loaded otherwise.
+  // aborts are skipped, those are just the frame moving on to the next link
+  ses.webRequest.onErrorOccurred(details => {
+    // errors after a response are just videos switching byte ranges, not failures
+    const hadResponse = responded.delete(details.id);
+
+    if (
+      hadResponse ||
+      details.webContentsId === undefined ||
+      (details.resourceType !== 'image' && details.resourceType !== 'media') ||
+      details.error === 'net::ERR_ABORTED'
+    )
+      return;
+
+    electron.webContents
+      .fromId(details.webContentsId)
+      ?.hostWebContents?.send(
+        'preview-media-response',
+        details.webContentsId,
+        false
+      );
+  });
+  ses.webRequest.onCompleted(details => responded.delete(details.id));
+  // the preview page has no JS, so main reads the media's shown size for pinned previews
+  app.on('web-contents-created', (_event, contents) => {
+    if (contents.getType() !== 'webview') return;
+
+    const sendSize = async () => {
+      const size = await contents
+        .executeJavaScriptInIsolatedWorld(1, [
+          {
+            code: `(media => {
+              if (!media || !(media.naturalWidth || media.videoWidth)) return null;
+              return [media.offsetWidth, media.offsetHeight];
+            })(document.querySelector('img, video'))`
+          }
+        ])
+        .catch(() => null);
+
+      if (size)
+        contents.hostWebContents?.send(
+          'preview-media-size',
+          contents.id,
+          ...size
+        );
+    };
+
+    contents.on('did-finish-load', sendSize);
+    contents.on('media-started-playing', sendSize);
+  });
   configurePermissionPolicy(session.defaultSession, 'default');
   configurePermissionPolicy(
     session.fromPartition('persist:fchat'),
@@ -1803,6 +1872,8 @@ async function onReady(): Promise<void> {
       setGeneralSettings(settings);
     }
   );
+
+  registerPreviewPageFetch();
 
   electron.ipcMain.handle('get-connected-characters', () => {
     return characters.slice();

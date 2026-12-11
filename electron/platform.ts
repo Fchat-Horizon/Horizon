@@ -8,12 +8,14 @@ import {
   FilePickerOptions,
   PlatformOS,
   PlatformServices,
+  PreviewService,
   SettingsService,
   SpellcheckLanguage,
   SystemService
 } from '../chat/platform';
 import { formatLanguage } from '../chat/languages';
 import { Dialog } from './dialog';
+import { createPreviewMediaFrame } from './preview-media-frame';
 
 class ElectronSettingsService implements SettingsService {
   async saveGeneralSettings(settings: GeneralSettings): Promise<void> {
@@ -83,8 +85,21 @@ class ElectronSystemService implements SystemService {
   }
 }
 
+class ElectronPreviewService implements PreviewService {
+  async fetchPage(url: string): Promise<string> {
+    return electron.ipcRenderer.invoke('preview-fetch-page', url);
+  }
+
+  async fetchJson(url: string): Promise<unknown> {
+    return electron.ipcRenderer.invoke('preview-fetch-json', url);
+  }
+
+  createMediaFrame = createPreviewMediaFrame;
+}
+
 export default class ElectronPlatformService implements PlatformServices {
   readonly settings = new ElectronSettingsService();
   readonly dialogs = new ElectronDialogService();
   readonly system = new ElectronSystemService();
+  readonly previews = new ElectronPreviewService();
 }

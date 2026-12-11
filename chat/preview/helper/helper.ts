@@ -20,7 +20,7 @@ export abstract class ImagePreviewHelper {
 
   abstract reactsToSizeUpdates(): boolean;
   abstract shouldTrackLoading(): boolean;
-  abstract usesWebView(): boolean;
+  abstract usesMediaFrame(): boolean;
 
   setRatio(ratio: number): void {
     this.ratio = ratio;

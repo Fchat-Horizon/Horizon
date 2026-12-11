@@ -1,4 +1,5 @@
 import { GeneralSettings } from './general-settings';
+import { MediaFrame, MediaFrameEvents } from './preview/media-frame';
 
 export interface DirectoryPickerOptions {
   defaultPath?: string;
@@ -109,6 +110,34 @@ export interface SystemService {
 }
 
 /**
+ * Fetching and loading for link previews.
+ */
+export interface PreviewService {
+  /**
+   * Fetches the HTML of a public web page for a link preview, bypassing the renderer's CORS restrictions.
+   * @param url The page to fetch.
+   * @returns A promise that resolves to the page's HTML.
+   */
+  fetchPage(url: string): Promise<string>;
+  /**
+   * Fetches a public JSON resource for a link preview, bypassing the renderer's CORS restrictions.
+   * @param url The resource to fetch.
+   * @returns A promise that resolves to the parsed JSON.
+   */
+  fetchJson(url: string): Promise<unknown>;
+  /**
+   * Creates the frame that shows a link preview's media inside `container`.
+   * Targets without one get character and F-List image previews, but no external link previews.
+   * @param container The element the frame fills; it must contain nothing else.
+   * @param events Callbacks for the frame's current load.
+   */
+  createMediaFrame?(
+    container: HTMLElement,
+    events: MediaFrameEvents
+  ): MediaFrame;
+}
+
+/**
  * The platform-specific services a build target (e.g., Electron, web, etc.) provides to the shared chat code.
  * Each target builds one object implementing this interface and passes it to core at init.
  * Services are split into groups by the capability they provide; add new functionality to the group it fits,
@@ -118,4 +147,5 @@ export interface PlatformServices {
   readonly settings: SettingsService;
   readonly dialogs: DialogService;
   readonly system: SystemService;
+  readonly previews: PreviewService;
 }

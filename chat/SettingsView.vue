@@ -1153,6 +1153,26 @@
             </div>
 
             <h5>
+              {{ l('settings.preview') }}
+            </h5>
+            <div class="mb-3 p-2">
+              <label class="control-label" for="rule34ApiKey">
+                {{ l('settings.preview.rule34ApiKey') }}
+              </label>
+              <input
+                class="form-control"
+                id="rule34ApiKey"
+                type="password"
+                autocomplete="off"
+                placeholder="&api_key=...&user_id=..."
+                v-model.trim="generalSettings.horizonRule34ApiKey"
+              />
+              <small class="form-text text-muted">{{
+                l('settings.preview.rule34ApiKey.note')
+              }}</small>
+            </div>
+
+            <h5>
               {{ l('settings.browserOptionTitle') }}
             </h5>
             <div class="warning" v-if="platform === 'macos'">

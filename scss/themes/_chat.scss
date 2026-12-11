@@ -188,7 +188,8 @@ $selection-color: color-contrast($primary);
   }
 }
 
-.image-preview-wrapper .image-preview-toolbar {
+.image-preview-wrapper .image-preview-toolbar,
+.image-preview-wrapper .image-preview-status {
   background-color: rgba($gray-200, 0.92);
   border: 1px solid rgba(255, 255, 255, 0.3);
 }
