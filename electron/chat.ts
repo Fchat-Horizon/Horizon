@@ -111,6 +111,18 @@ if (process.env.NODE_ENV === 'production') {
 }
 const wordPosSearch = new WordPosSearch();
 
+// * synced eicons are canvases, so there's no srcURL to go off
+let contextEicon: string | undefined;
+document.addEventListener(
+  'contextmenu',
+  e => {
+    contextEicon = (e.target as Element | null)?.closest<HTMLElement>(
+      'canvas.eicon-frame'
+    )?.dataset.eicon;
+  },
+  true
+);
+
 webContents.on('context-menu', (_, props) => {
   const hasText = props.selectionText.trim().length > 0;
   const can = (type: string) =>
@@ -262,11 +274,12 @@ webContents.on('context-menu', (_, props) => {
     );
   }
 
-  if (
-    connection.isOpen &&
-    props.srcURL.startsWith('https://static.f-list.net/images/eicon/')
-  ) {
-    let eiconName = props.titleText;
+  const eiconName = props.srcURL.startsWith(
+    'https://static.f-list.net/images/eicon/'
+  )
+    ? props.titleText
+    : contextEicon;
+  if (connection.isOpen && eiconName) {
     //Electron on Mac allows for header context menu items, so we use that instead of a disabled item split of by a seperator.
     menuTemplate.unshift(
       {
