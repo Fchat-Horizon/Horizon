@@ -402,7 +402,7 @@ export async function init(
   data.cache = new CacheManager();
   data.adCoordinator = new AdCoordinatorGuest();
   data.adCenter = new AdCenter();
-  data.siteSession = new SiteSession();
+  data.siteSession = new SiteSession(platform.http);
 
   (data.state as any).generalSettings = settings;
 

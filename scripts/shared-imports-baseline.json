@@ -19,6 +19,5 @@
     "module:fs",
     "module:path"
   ],
-  "learn/profile-cache.ts": ["module:@electron/remote"],
-  "site/site-session.ts": ["module:request-promise"]
+  "learn/profile-cache.ts": ["module:@electron/remote"]
 }
