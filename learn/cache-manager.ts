@@ -338,7 +338,11 @@ export class CacheManager {
     this.profileCache.setStore(this.profileStore);
 
     if (!skipFlush) {
-      await this.profileStore.flushProfiles(settings.risingCacheExpiryDays);
+      const days = Number(settings.risingCacheExpiryDays);
+      if (Number.isFinite(days) && days >= 0)
+        void this.profileStore
+          .flushProfiles(days)
+          .catch(err => log.error('character.cache.expire.failed', err));
     }
 
     this.hasStarted = true;
