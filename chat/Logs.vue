@@ -337,9 +337,12 @@
               ? text => {
                   const parsedElement = core.bbCodeParser.parseEverything(text);
                   parsedElement
+                    .querySelectorAll('canvas.eicon-frame')
+                    .forEach(el => el.remove());
+                  parsedElement
                     .querySelectorAll('.character-avatar.eicon')
                     .forEach(el => {
-                      el.classList.remove('loading');
+                      el.classList.remove('eicon-pending', 'eicon-synced');
                     });
                   const result = parsedElement.innerHTML;
                   parsedElement.cleanup?.();
