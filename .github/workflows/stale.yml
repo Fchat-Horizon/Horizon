@@ -1,0 +1,37 @@
+name: Stale
+
+on:
+  schedule:
+    - cron: '41 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  stale:
+    name: Flag stale issues and PRs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/stale@v11
+        with:
+          days-before-issue-stale: 90
+          days-before-pr-stale: 60
+          days-before-close: -1
+          stale-issue-label: Potentially stale
+          stale-pr-label: Potentially stale
+          stale-issue-message: >
+            This issue has had no activity for 90 days, so we've marked it as
+            potentially stale. If you can reproduce it on the latest version,
+            leave a comment to clear the label.
+          stale-pr-message: >
+            This pull request has had no activity for 60 days, so we've marked
+            it as potentially stale. Push a commit or leave a comment to clear
+            the label.
+          exempt-all-milestones: true
+          exempt-all-assignees: true
+          exempt-issue-labels: blocks-release
+          exempt-pr-labels: blocks-release,do not merge
+          operations-per-run: 100
