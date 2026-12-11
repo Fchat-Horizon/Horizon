@@ -731,6 +731,14 @@
 
       void core.adCenter.load();
     },
+    beforeDestroy(): void {
+      for (const ref of [
+        'privateConversations',
+        'channelGroups',
+        'channelConversations'
+      ])
+        Sortable.get(<HTMLElement>this.$refs[ref])?.destroy();
+    },
     destroyed(): void {
       window.removeEventListener('keydown', this.keydownListener);
       window.removeEventListener('focus', this.focusListener);
