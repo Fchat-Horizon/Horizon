@@ -465,6 +465,13 @@ export class ProfileCache extends AsyncCache<CharacterCacheRecord> {
     }
 
     if (avatarUrl) {
+      if (
+        c.character.name === core.characters.ownCharacter.name &&
+        core.state.settings.risingShowHighQualityPortraits
+      ) {
+        core.platform.shell.setAvatar(c.character.name, avatarUrl);
+      }
+
       log.info('portrait.hq.url', { name: c.character.name, url: avatarUrl });
       core.characters.setOverride(c.character.name, 'avatarUrl', avatarUrl);
     } else {
