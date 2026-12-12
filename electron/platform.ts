@@ -15,6 +15,7 @@ import {
   PlatformServices,
   PreviewService,
   SettingsService,
+  ShellService,
   SpellcheckLanguage,
   SystemService
 } from '../chat/platform';
@@ -125,10 +126,19 @@ class ElectronHttpService implements HttpService {
   }
 }
 
+class ElectronShellService implements ShellService {
+  setAvatar(character: string, url: string): void {
+    const parent =
+      remote.getCurrentWindow() || remote.BrowserWindow.getAllWindows()[0];
+    parent?.webContents.send('update-avatar-url', character, url);
+  }
+}
+
 export default class ElectronPlatformService implements PlatformServices {
   readonly settings = new ElectronSettingsService();
   readonly dialogs = new ElectronDialogService();
   readonly system = new ElectronSystemService();
   readonly previews = new ElectronPreviewService();
   readonly http = new ElectronHttpService();
+  readonly shell = new ElectronShellService();
 }

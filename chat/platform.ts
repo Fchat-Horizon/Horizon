@@ -189,6 +189,19 @@ export interface PreviewService {
 }
 
 /**
+ * The app's frame around the chat, like the character tabs in Electron.
+ * Targets without one (ie a single-character mobile app) can just ignore these.
+ */
+export interface ShellService {
+  /**
+   * Shows `url` as this character's avatar in the shell, ie on its tab.
+   * @param character The character the avatar belongs to.
+   * @param url The avatar image to show.
+   */
+  setAvatar(character: string, url: string): void;
+}
+
+/**
  * The platform-specific services a build target (e.g., Electron, web, etc.) provides to the shared chat code.
  * Each target builds one object implementing this interface and passes it to core at init.
  * Services are split into groups by the capability they provide; add new functionality to the group it fits,
@@ -200,4 +213,5 @@ export interface PlatformServices {
   readonly system: SystemService;
   readonly previews: PreviewService;
   readonly http: HttpService;
+  readonly shell: ShellService;
 }
