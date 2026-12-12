@@ -7,10 +7,15 @@ interface SortableMember extends Interfaces.Member {
   key: string;
 }
 
+// only one join queue at a time; cancelled when the connection closes
+let joinTimer: ReturnType<typeof setInterval> | undefined;
+
 export function queuedJoin(this: void, channels: string[]): void {
-  const timer: ReturnType<typeof setInterval> = setInterval(() => {
+  clearInterval(joinTimer);
+  joinTimer = setInterval(() => {
     const channel = channels.shift();
-    if (channel === undefined) return clearInterval(timer);
+    if (channel === undefined) return clearInterval(joinTimer);
+    if (state.joinedMap[channel.toLowerCase()] !== undefined) return;
     state.join(channel);
   }, 100);
 }
@@ -149,18 +154,13 @@ export default function (
   characters: Character.State
 ): Interfaces.State {
   state = new State(connection);
-  let rejoin: string[] | undefined;
-  connection.onEvent('connecting', isReconnect => {
-    if (isReconnect && rejoin === undefined)
-      rejoin = Object.keys(state.joinedMap);
+  // Rejoining after a reconnect is driven by chat/conversations.ts.
+  connection.onEvent('connecting', () => {
     state.joinedChannels = [];
     state.joinedMap = emptyMap();
   });
-  connection.onEvent('connected', () => {
-    if (rejoin !== undefined) {
-      queuedJoin(rejoin);
-      rejoin = undefined;
-    }
+  connection.onEvent('closed', () => {
+    clearInterval(joinTimer);
   });
 
   connection.onMessage('CHA', data => {
