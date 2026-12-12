@@ -736,49 +736,64 @@ class ChannelConversation
 
     const initTime = Date.now();
 
-    await Conversation.conversationThroat(async () => {
-      if (signal?.aborted) return;
-      const throatTime = Date.now();
+    //We wait for our turn outside of the conversation throat, so this
+    //character's normal messages don't get stuck behind other characters' ads.
+    const done = await core.adCoordinator.requestTurnToPostAd(signal);
+    if (done === undefined) return;
 
-      await Conversation.testPostDelay();
-      if (signal?.aborted) return;
-      await core.adCoordinator.requestTurnToPostAd();
-      if (signal?.aborted) return;
+    const turnTime = Date.now();
+    let posted = false;
 
-      const delayTime = Date.now();
+    try {
+      await Conversation.conversationThroat(async () => {
+        if (signal?.aborted) return;
+        const throatTime = Date.now();
 
-      core.connection.send('LRP', { channel: this.channel.id, message: text });
-      core.cache.markLastPostTime();
+        await Conversation.testPostDelay();
+        if (signal?.aborted) return;
 
-      log.debug('conversation.sendAd', {
-        character: core.characters.ownCharacter?.name,
-        channel: this.channel.name,
-        throatDelta: throatTime - initTime,
-        delayDelta: delayTime - throatTime,
-        totalWait: delayTime - initTime,
-        text
+        const delayTime = Date.now();
+
+        core.connection.send('LRP', {
+          channel: this.channel.id,
+          message: text
+        });
+        posted = true;
+        core.cache.markLastPostTime();
+
+        log.debug('conversation.sendAd', {
+          character: core.characters.ownCharacter?.name,
+          channel: this.channel.name,
+          turnDelta: turnTime - initTime,
+          throatDelta: throatTime - turnTime,
+          delayDelta: delayTime - throatTime,
+          totalWait: delayTime - initTime,
+          text
+        });
+
+        await this.addMessage(
+          createMessage(
+            MessageType.Ad,
+            core.characters.ownCharacter,
+            text,
+            new Date()
+          )
+        );
+
+        this.nextAd = Date.now() + core.connection.vars.lfrp_flood * 1000;
+
+        // enforces property setter
+        this.settings = {
+          ...this.settings,
+          adSettings: {
+            ...this.settings.adSettings,
+            lastAdTimestamp: Date.now()
+          }
+        };
       });
-
-      await this.addMessage(
-        createMessage(
-          MessageType.Ad,
-          core.characters.ownCharacter,
-          text,
-          new Date()
-        )
-      );
-
-      this.nextAd = Date.now() + core.connection.vars.lfrp_flood * 1000;
-
-      // enforces property setter
-      this.settings = {
-        ...this.settings,
-        adSettings: {
-          ...this.settings.adSettings,
-          lastAdTimestamp: Date.now()
-        }
-      };
-    });
+    } finally {
+      done(posted);
+    }
   }
 }
 

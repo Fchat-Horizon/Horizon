@@ -28,7 +28,7 @@ import {
   Settings,
   State as StateInterface
 } from './interfaces';
-import { AdCoordinatorGuest } from './ads/ad-coordinator-guest';
+import { AdCoordinator } from './ads/ad-coordinator';
 import { AdCenter } from './ads/ad-center';
 import { GeneralSettings } from './general-settings';
 import { PlatformServices } from './platform';
@@ -221,7 +221,7 @@ const data = {
   characters: <Character.State | undefined>undefined,
   notifications: <Notifications | undefined>undefined,
   cache: <CacheManager | undefined>undefined,
-  adCoordinator: <AdCoordinatorGuest | undefined>undefined,
+  adCoordinator: <AdCoordinator | undefined>undefined,
   adCenter: <AdCenter | undefined>undefined,
   siteSession: <SiteSession | undefined>undefined,
 
@@ -400,7 +400,7 @@ export async function init(
   data.settingsStore = new settingsClass();
   data.notifications = new notificationsClass();
   data.cache = new CacheManager();
-  data.adCoordinator = new AdCoordinatorGuest();
+  data.adCoordinator = new AdCoordinator();
   data.adCenter = new AdCenter();
   data.siteSession = new SiteSession(platform.http);
 
@@ -445,7 +445,7 @@ export interface Core {
   readonly bbCodeParser: BBCodeParser;
   readonly notifications: Notifications;
   readonly cache: CacheManager;
-  readonly adCoordinator: AdCoordinatorGuest;
+  readonly adCoordinator: AdCoordinator;
   readonly adCenter: AdCenter;
   readonly siteSession: SiteSession;
 
