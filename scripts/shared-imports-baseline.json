@@ -13,6 +13,5 @@
     "module:@electron/remote",
     "module:fs",
     "module:path"
-  ],
-  "learn/profile-cache.ts": ["module:@electron/remote"]
+  ]
 }

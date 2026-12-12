@@ -95,10 +95,7 @@
                 hasNew: tab.newCount > 0 && tab !== activeTab
               }"
             >
-              <img
-                v-if="tab.user || tab.avatarUrl"
-                :src="getAvatarImage(tab)"
-              />
+              <img v-if="tab.user" :src="getAvatarImage(tab)" />
               <span class="d-md-inline d-none">{{
                 tab.user || l('window.newTab')
               }}</span>
@@ -228,7 +225,6 @@
     user: string | undefined;
     view: Electron.BrowserView;
     newCount: number;
-    avatarUrl?: string;
     insertedCssKey?: string;
     title: string;
   }
@@ -405,19 +401,6 @@
         }
       );
       electron.ipcRenderer.on(
-        'update-avatar-url',
-        (_e: Electron.IpcRendererEvent, characterName: string, url: string) => {
-          const tab = this.tabs.find(tab => tab.user === characterName);
-
-          if (!tab) {
-            return;
-          }
-
-          Vue.set(tab, 'avatarUrl', url);
-          // tab.avatarUrl = url;
-        }
-      );
-      electron.ipcRenderer.on(
         'user-css-updated',
         async (
           _e: Electron.IpcRendererEvent,
@@ -457,7 +440,6 @@
           tab.user = undefined;
           tab.title = l('title');
           this.refreshWindowTitle();
-          Vue.set(tab, 'avatarUrl', undefined);
         }
       );
       electron.ipcRenderer.on(
@@ -575,10 +557,6 @@
           : this.settings.themeSyncLight;
       },
       getAvatarImage(tab: Tab) {
-        if (tab.avatarUrl) {
-          return tab.avatarUrl;
-        }
-
         return (
           'https://static.f-list.net/images/avatar/' +
           (tab.user || '').toLowerCase() +
