@@ -1,5 +1,6 @@
 import { FisherYatesShuffle } from './common';
 import l, { LocaleKey } from './localize';
+import core from './core';
 import Vue from 'vue';
 
 /**
@@ -7,13 +8,14 @@ import Vue from 'vue';
  * we will fetch tips from the localization files.
  */
 const TIP_COUNT = 30;
-/*
- * The modifier key for keyboard shortcuts based on the user's platform.
- */
 
-let isMac = process.platform === 'darwin';
-const MODIFIER_KEY = !isMac ? 'Ctrl' : '⌘';
-const ALT_KEY = !isMac ? 'Alt' : '⌥';
+/**
+ * Whether the user is on macOS. Evaluated lazily, since core.platform is only
+ * set once initCore() has run, which is after this module is first imported.
+ */
+function isMac(): boolean {
+  return core.platform?.getCurrentOS() === 'macos';
+}
 /*
  * An array of tip indices to track the current order of tips.
  */
@@ -91,7 +93,8 @@ function validateTips() {
 export default function tip(): string {
   validateTips();
   return l(`tips.${tips[currentTipIndex.value]}` as LocaleKey, {
-    modifier: MODIFIER_KEY,
-    alt: ALT_KEY
+    // The modifier and alt keys (or their replacements) based on the user's platform.
+    modifier: isMac() ? '⌘' : 'Ctrl',
+    alt: isMac() ? '⌥' : 'Alt'
   });
 }

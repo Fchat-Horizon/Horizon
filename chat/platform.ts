@@ -14,6 +14,14 @@ export interface SpellcheckLanguage {
   name: string;
 }
 
+export type PlatformOS =
+  | 'windows'
+  | 'linux'
+  | 'macos'
+  | 'android'
+  | 'ios'
+  | 'unknown';
+
 /**
  * Interface defining the platform-specific services that can be implemented for different platforms (e.g., Electron, web, etc.).
  * This interface provides methods for saving general settings, reloading settings, selecting directories and files,
@@ -63,4 +71,9 @@ export interface PlatformServices {
    * If the platform does not support spellcheck or if there are no available languages, the promise resolves to an empty array.
    */
   getSpellcheckLanguages(): Promise<ReadonlyArray<SpellcheckLanguage>>;
+
+  /**
+   * Returns a normalised string value representing the current OS.
+   */
+  getCurrentOS(): PlatformOS;
 }
