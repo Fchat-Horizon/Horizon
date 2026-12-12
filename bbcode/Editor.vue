@@ -247,7 +247,8 @@
         minHeight: 0 as number,
         showToolbar: false,
         showFormatting: false,
-        shortcutModifierKey: process.platform == 'darwin' ? '⌘' : 'Ctrl',
+        shortcutModifierKey:
+          core.platform.system.getCurrentOS() == 'macos' ? '⌘' : 'Ctrl',
         parser: undefined as any as BBCodeParser,
         defaultButtons: defaultButtons,
         isShiftPressed: false,

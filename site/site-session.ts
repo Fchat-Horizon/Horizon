@@ -1,11 +1,15 @@
 import _ from 'lodash';
-import log from 'electron-log'; //tslint:disable-line:match-default-export-name
+import log from '../helpers/log';
 import throat from 'throat';
 import { NoteChecker } from './note-checker';
+import {
+  HttpRequest,
+  HttpResponse,
+  HttpService,
+  HttpSession
+} from '../chat/platform';
 
-import request from 'request-promise'; //tslint:disable-line:match-default-export-name
-
-/* tslint:disable:no-unsafe-any */
+const SITE_URL = 'https://www.f-list.net';
 
 export interface SiteSessionInterface {
   start(): Promise<void>;
@@ -30,11 +34,13 @@ export class SiteSession {
   private account = '';
   private password = '';
 
-  private request: request.RequestPromiseAPI = request.defaults({
-    jar: request.jar()
-  });
+  private http: HttpSession;
 
   private csrf = '';
+
+  constructor(private readonly httpService: HttpService) {
+    this.http = httpService.createSession();
+  }
 
   setCredentials(account: string, password: string): void {
     this.account = account;
@@ -70,12 +76,12 @@ export class SiteSession {
   private async init(): Promise<void> {
     log.debug('sitesession.init');
 
-    this.request = request.defaults({ jar: request.jar() });
+    this.http = this.httpService.createSession();
     this.csrf = '';
 
     const res = await this.get('/');
 
-    if (res.statusCode !== 200) {
+    if (res.status !== 200) {
       throw new Error(`SiteSession.init: Invalid status code: ${res.status}`);
     }
 
@@ -109,17 +115,12 @@ export class SiteSession {
         csrf_token: this.csrf
       },
       false,
-      {
-        followRedirect: false,
-        simple: false
-      }
+      { followRedirects: false }
     );
 
-    if (res.statusCode !== 302) {
-      throw new Error('Invalid status code');
+    if (res.status !== 302) {
+      throw new Error(`SiteSession.login: Invalid status code: ${res.status}`);
     }
-
-    // console.log('RES RES RES', res);
 
     log.debug('sitesession.login.success');
   }
@@ -131,59 +132,39 @@ export class SiteSession {
     }
   }
 
-  private async prepareRequest(
-    method: string,
-    uri: string,
-    mustBeLoggedIn: boolean,
-    config: Partial<request.Options>
-  ): Promise<request.OptionsWithUri> {
-    if (mustBeLoggedIn) {
-      await this.ensureLogin();
-    }
+  private async send(
+    request: HttpRequest,
+    mustBeLoggedIn: boolean
+  ): Promise<HttpResponse> {
+    return this.sessionThroat(async () => {
+      if (mustBeLoggedIn) {
+        await this.ensureLogin();
+      }
 
-    return _.merge(
-      {
-        method,
-        uri: `https://www.f-list.net${uri}`,
-        resolveWithFullResponse: true
-      },
-      config
-    );
+      return this.http.request(request);
+    });
   }
 
   async get(
-    uri: string,
-    mustBeLoggedIn: boolean = false,
-    config: Partial<request.Options> = {}
-  ): Promise<request.RequestPromise> {
-    return this.sessionThroat(async () => {
-      const finalConfig = await this.prepareRequest(
-        'get',
-        uri,
-        mustBeLoggedIn,
-        config
-      );
-
-      return this.request(finalConfig);
-    });
+    path: string,
+    mustBeLoggedIn: boolean = false
+  ): Promise<HttpResponse> {
+    return this.send(
+      { method: 'GET', url: `${SITE_URL}${path}` },
+      mustBeLoggedIn
+    );
   }
 
   async post(
-    uri: string,
-    data: Record<string, any>,
+    path: string,
+    form: Record<string, string>,
     mustBeLoggedIn: boolean = false,
-    config: Partial<request.Options> = {}
-  ): Promise<request.RequestPromise> {
-    return this.sessionThroat(async () => {
-      const finalConfig = await this.prepareRequest(
-        'post',
-        uri,
-        mustBeLoggedIn,
-        _.merge({ form: data }, config)
-      );
-
-      return this.request(finalConfig);
-    });
+    options: Pick<HttpRequest, 'followRedirects'> = {}
+  ): Promise<HttpResponse> {
+    return this.send(
+      { method: 'POST', url: `${SITE_URL}${path}`, form, ...options },
+      mustBeLoggedIn
+    );
   }
 
   async onConnectionClosed(): Promise<void> {

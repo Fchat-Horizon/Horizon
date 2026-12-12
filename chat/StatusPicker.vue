@@ -82,7 +82,6 @@
   import CustomDialog from '../components/custom_dialog';
   import core from './core';
   import { BBCodeView } from '../bbcode/view';
-  import { Dialog } from '../helpers/dialog';
   import l from './localize';
 
   export const MAX_STATUS_COUNT: number = 15;
@@ -211,7 +210,9 @@
         // confirmation bc unpinning a status that's not in history removes it entirely
         if (
           !history.some(text => normalize(text) === key) &&
-          !Dialog.confirmDialog(l('statusHistory.confirmRemove.pinned'))
+          !(await core.platform.dialogs.confirm(
+            l('statusHistory.confirmRemove.pinned')
+          ))
         )
           return;
 
@@ -226,7 +227,12 @@
         this.clearSelectionIfGone();
       },
       async removeEntry(entry: StatusEntry): Promise<void> {
-        if (!Dialog.confirmDialog(l('statusHistory.confirmRemove'))) return;
+        if (
+          !(await core.platform.dialogs.confirm(
+            l('statusHistory.confirmRemove')
+          ))
+        )
+          return;
 
         const key = normalize(entry.text);
         const pinIndex = this.pinned.findIndex(text => normalize(text) === key);

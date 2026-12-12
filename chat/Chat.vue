@@ -20,7 +20,7 @@
         class="card-header"
         style="margin-top: 0; display: flex; align-items: center"
       >
-        {{ l(titleKey) }}
+        <span class="title-font">{{ l(titleKey) }}</span>
         <div
           style="
             margin-left: auto;
@@ -207,7 +207,7 @@
 </template>
 
 <script lang="ts">
-  import log from 'electron-log'; //tslint:disable-line:match-default-export-name
+  import log from '../helpers/log';
   import Vue from 'vue';
   import { getKey } from './common';
   import Modal from '../components/Modal.vue';
@@ -482,7 +482,7 @@
           this.$refs['reconnecting'] as InstanceType<typeof CustomDialog>
         ).hide();
         this.error = '';
-        await core.cache.start((core.state as any).generalSettings, true);
+        await core.cache.start((core.state as any).generalSettings, false);
         this.connecting = false;
         this.connected = true;
         core.notifications.playSound('login');

@@ -4,7 +4,6 @@
     <webview
       :src="getWebUrl()"
       webpreferences="autoplayPolicy=no-user-gesture-required,contextIsolation,sandbox,disableDialogs,disableHtmlFullScreenWindowResize,webSecurity,enableWebSQL=no,nodeIntegration=no,nativeWindowOpen=no,nodeIntegrationInWorker=no,nodeIntegrationInSubFrames=no,webviewTag=no"
-      enableremotemodule="false"
       partition="persist:adblocked"
       id="defintion-preview"
       ref="definitionPreview"
@@ -17,7 +16,7 @@
   import { EventBusEvent } from '../../chat/preview/event-bus';
 
   import anyAscii from 'any-ascii';
-  import log from 'electron-log'; //tslint:disable-line:match-default-export-name
+  import log from '../../helpers/log';
 
   // tslint:disable-next-line:ban-ts-ignore
   // @ts-ignore

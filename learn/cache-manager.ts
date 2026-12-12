@@ -25,14 +25,12 @@ import { Character } from '../fchat/interfaces';
 import { emptyMap } from '../fchat/common';
 import Bluebird from 'bluebird';
 import ChatMessage = Conversation.ChatMessage;
-import { GeneralSettings } from '../electron/common';
+import { GeneralSettings } from '../chat/general-settings';
 import { Gender } from './matcher-types';
 import { WorkerStore } from './store/worker';
 import { PermanentIndexedStore } from './store/types';
-import * as path from 'path';
-// import * as electron from 'electron';
 
-import log from 'electron-log';
+import log from '../helpers/log';
 import { testSmartFilterForPrivateMessage } from '../chat/conversations'; //tslint:disable-line:match-default-export-name
 
 export interface ProfileCacheQueueEntry {
@@ -332,13 +330,19 @@ export class CacheManager {
     await this.stop();
 
     this.profileStore = await WorkerStore.open(
-      path.join(/*electron.remote.app.getAppPath(),*/ 'storeWorkerEndpoint.js')
+      //This might have been used at some point, but for now we don't care.
+      //path.join(/*electron.remote.app.getAppPath(),*/ 'storeWorkerEndpoint.js')
+      'storeWorkerEndpoint.js'
     ); // await IndexedStore.open();
 
     this.profileCache.setStore(this.profileStore);
 
     if (!skipFlush) {
-      await this.profileStore.flushProfiles(settings.risingCacheExpiryDays);
+      const days = Number(settings.risingCacheExpiryDays);
+      if (Number.isFinite(days) && days >= 0)
+        void this.profileStore
+          .flushProfiles(days)
+          .catch(err => log.error('character.cache.expire.failed', err));
     }
 
     this.hasStarted = true;

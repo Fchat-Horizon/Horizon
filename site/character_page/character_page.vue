@@ -232,7 +232,7 @@
 
   import { safeAnyAscii } from './safe-ascii';
   import Vue from 'vue';
-  import log from 'electron-log'; //tslint:disable-line:match-default-export-name
+  import log from '../../helpers/log';
 
   import { StandardBBCodeParser } from '../../bbcode/standard';
   import { BBCodeView } from '../../bbcode/view';
@@ -829,30 +829,6 @@
       color: var(--characterKinkStockColor);
       font-weight: normal;
     }
-
-    &.highlighted {
-      .kink-name,
-      i {
-        font-weight: bold;
-        color: var(--characterKinkStockHighlightedColor);
-      }
-    }
-  }
-
-  .character-kinks-block {
-    .highlighting {
-      .character-kink.stock-kink {
-        .kink-name {
-          opacity: 0.4;
-        }
-
-        &.highlighted {
-          .kink-name {
-            opacity: 1;
-          }
-        }
-      }
-    }
   }
 
   .kink-custom-desc {
@@ -1136,50 +1112,6 @@
     color: var(--scoreMismatchFg);
     background-color: var(--scoreMismatchBg);
     border: 1px solid var(--scoreMismatchBorder);
-  }
-
-  .character-kinks-block .highlighting {
-    .character-kink {
-      &.comparison-favorite {
-        background-color: var(--scoreFadedMatchBg);
-        border-color: var(--scoreMatchBorder);
-
-        &.highlighted {
-          background-color: var(--scoreMatchBg);
-          border-color: var(--scoreMatchBorder);
-        }
-      }
-
-      &.comparison-yes {
-        background-color: var(--scoreWeakMatchBg);
-        border-color: var(--scoreWeakMatchBorder);
-
-        &.highlighted {
-          background-color: var(--scoreWeakMatchBg);
-          border-color: var(--scoreWeakMatchBorder);
-        }
-      }
-
-      &.comparison-maybe {
-        background-color: var(--scoreWeakMismatchBg);
-        border-color: var(--scoreWeakMismatchBorder);
-
-        &.highlighted {
-          background-color: var(--scoreWeakMismatchBg);
-          border-color: var(--scoreWeakMismatchBorder);
-        }
-      }
-
-      &.comparison-no {
-        background-color: var(--scoreMismatchBg);
-        border-color: var(--scoreMismatchBorder);
-
-        &.highlighted {
-          background-color: var(--scoreMismatchBg);
-          border-color: var(--scoreMismatchBorder);
-        }
-      }
-    }
   }
 
   .character-kinks-block .character-kink .popover-header {

@@ -24,8 +24,7 @@ import { PermanentIndexedStore } from './store/types';
 import { CharacterImage, SimpleCharacter } from '../interfaces';
 import { Scoring } from './matcher-types';
 import { matchesSmartFilters } from './filter/smart-filter';
-import * as remote from '@electron/remote';
-import log from 'electron-log'; //tslint:disable-line:match-default-export-name
+import log from '../helpers/log';
 
 export interface MetaRecord {
   images: CharacterImage[] | null;
@@ -466,21 +465,6 @@ export class ProfileCache extends AsyncCache<CharacterCacheRecord> {
     }
 
     if (avatarUrl) {
-      if (
-        c.character.name === core.characters.ownCharacter.name &&
-        core.state.settings.risingShowHighQualityPortraits
-      ) {
-        const parent =
-          remote.getCurrentWindow() || remote.BrowserWindow.getAllWindows()[0];
-        if (parent) {
-          parent.webContents.send(
-            'update-avatar-url',
-            c.character.name,
-            avatarUrl
-          );
-        }
-      }
-
       log.info('portrait.hq.url', { name: c.character.name, url: avatarUrl });
       core.characters.setOverride(c.character.name, 'avatarUrl', avatarUrl);
     } else {
@@ -494,19 +478,6 @@ export class ProfileCache extends AsyncCache<CharacterCacheRecord> {
           color: characterColor
         });
       } else {
-        if (c.character.name === core.characters.ownCharacter.name) {
-          const parent =
-            remote.getCurrentWindow() ||
-            remote.BrowserWindow.getAllWindows()[0];
-          if (parent) {
-            parent.webContents.send(
-              'update-character-color',
-              c.character.name,
-              characterColor
-            );
-          }
-        }
-
         log.info('character.custom.color.applied', {
           name: c.character.name,
           color: characterColor

@@ -46,7 +46,7 @@ export class CharacterPreviewHelper extends ImagePreviewHelper {
     return false;
   }
 
-  usesWebView(): boolean {
+  usesMediaFrame(): boolean {
     return false;
   }
 

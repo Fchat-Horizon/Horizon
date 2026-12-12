@@ -59,6 +59,7 @@ export interface GeneralSettings {
   soundThemeSoundVolumes: Record<string, Record<string, number>>;
   horizonAutoLogin: boolean;
   horizonWindowTitleCharacter: boolean;
+  horizonRule34ApiKey: string;
   use12HourTime: boolean;
   showSeconds: boolean;
   fuzzyDates: boolean;

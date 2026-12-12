@@ -241,13 +241,6 @@ const mainConfig = {
         patterns: [
           {
             from: path
-              .resolve(__dirname, '..', 'chat', 'preview', 'assets', '**', '*')
-              .replace(/\\/g, '/'),
-            to: path.join('preview', 'assets'),
-            context: path.resolve(__dirname, '..', 'chat', 'preview', 'assets')
-          },
-          {
-            from: path
               .resolve(__dirname, '..', 'assets', '**', '*')
               .replace(/\\/g, '/'),
             to: path.join('assets'),
@@ -289,16 +282,7 @@ const mainConfig = {
   };
 
 const storeWorkerEndpointConfig = _.assign(_.cloneDeep(mainConfig), {
-  entry: [
-    path.join(
-      __dirname,
-      '..',
-      'learn',
-      'store',
-      'worker',
-      'store.worker.endpoint.ts'
-    )
-  ],
+  entry: [path.join(__dirname, 'store-worker.ts')],
   output: {
     path: __dirname + '/app',
     filename: 'storeWorkerEndpoint.js',
