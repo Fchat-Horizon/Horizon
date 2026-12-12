@@ -309,7 +309,7 @@
   import * as path from 'path';
   import Vue from 'vue';
   import Chat from '../chat/Chat.vue';
-  import { characterImage, Settings } from '../chat/common';
+  import { Settings } from '../chat/common';
   import core from '../chat/core';
   import l from '../chat/localize';
   import Logs from '../chat/Logs.vue';
@@ -514,21 +514,6 @@
         'auto-backup-status',
         this.autoBackupStatusListener
       );
-
-      // The shell window's tab avatar is otherwise only sent at profile load,
-      // so push the current (setting-gated) avatar whenever settings change.
-      EventBus.$on('configuration-update', () => {
-        const own = core.characters.ownCharacter;
-        if (!own) return;
-        const parent =
-          remote.getCurrentWindow() || remote.BrowserWindow.getAllWindows()[0];
-        if (parent)
-          parent.webContents.send(
-            'update-avatar-url',
-            own.name,
-            characterImage(own.name)
-          );
-      });
 
       void EIconStore.getSharedStore(); // intentionally background
 

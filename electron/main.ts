@@ -57,7 +57,6 @@ import { defaultHost, GeneralSettings } from './common';
 // import BrowserWindow = electron.BrowserWindow;
 import MenuItemConstructorOptions = electron.MenuItemConstructorOptions;
 import * as _ from 'lodash';
-import { AdCoordinatorHost } from '../chat/ads/ad-coordinator-host';
 import { IpcMainEvent, session } from 'electron';
 import * as browserWindows from './browser_windows';
 import * as remoteMain from '@electron/remote/main';
@@ -1900,11 +1899,6 @@ async function onReady(): Promise<void> {
       return [];
     }
   });
-
-  const adCoordinator = new AdCoordinatorHost();
-  electron.ipcMain.on('request-send-ad', (event: IpcMainEvent, adId: string) =>
-    adCoordinator.processAdRequest(event, adId)
-  );
 
   electron.ipcMain.on('update-zoom', (_e, zl: number) => {
     // log.info('MENU ZOOM UPDATE', zoomLevel);

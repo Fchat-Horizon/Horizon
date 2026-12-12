@@ -1,8 +1,6 @@
 {
   "chat/Logs.vue": ["module:adm-zip"],
   "chat/SettingsView.vue": ["global:__dirname", "module:fs", "module:path"],
-  "chat/ads/ad-coordinator-guest.ts": ["module:electron"],
-  "chat/ads/ad-coordinator-host.ts": ["module:electron"],
   "chat/notifications.ts": [
     "global:__dirname",
     "global:window.require",
@@ -15,6 +13,5 @@
     "module:@electron/remote",
     "module:fs",
     "module:path"
-  ],
-  "learn/profile-cache.ts": ["module:@electron/remote"]
+  ]
 }
