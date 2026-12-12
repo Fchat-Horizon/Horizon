@@ -28,7 +28,6 @@
           :kink="subkink"
           :key="subkink.id"
           :comparisons="comparisons"
-          :highlights="highlights"
         ></kink>
       </div>
     </template>
@@ -71,10 +70,6 @@
     props: {
       kink: {
         type: Object as PropType<DisplayKink>,
-        required: true
-      },
-      highlights: {
-        type: Object as PropType<{ [key: number]: boolean }>,
         required: true
       },
       comparisons: {
@@ -125,7 +120,6 @@
         const classes: { [key: string]: boolean } = {
           'stock-kink': !props.kink.isCustom,
           'custom-kink': props.kink.isCustom,
-          highlighted: !props.kink.isCustom && props.highlights[props.kink.id],
           subkink: props.kink.hasSubkinks,
           'expanded-custom-kink': props.expandedCustom
         };
