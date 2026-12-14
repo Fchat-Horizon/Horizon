@@ -13,7 +13,6 @@
     "@electron/remote": "^2.1.3",
     "@fortawesome/fontawesome-free": "^7.2.0",
     "@release-it/keep-a-changelog": "^7.0.1",
-    "@types/adm-zip": "^0.5.8",
     "@types/archiver": "^7.0.0",
     "@types/bluebird": "3.5.32",
     "@types/lodash": "4.14.162",
@@ -69,7 +68,7 @@
     "@ghostery/adblocker-electron-preload": "^2.18.2",
     "@ghostery/adblocker-extended-selectors": "^2.18.2",
     "@zip.js/zip.js": "^2.15.0",
-    "adm-zip": "^0.5.17",
+    "adm-zip": "^0.6.1",
     "archiver": "^7.0.1",
     "qrcode": "^1.5.4",
     "vuedraggable": "^2.24.3"
