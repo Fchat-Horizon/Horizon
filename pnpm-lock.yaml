@@ -204,8 +204,8 @@ importers:
   electron:
     dependencies:
       '@ghostery/adblocker-electron-preload':
-        specifier: ^2.14.1
-        version: 2.14.1(electron@44.11.3(supports-color@10.0.0))
+        specifier: ^2.18.2
+        version: 2.18.2(electron@44.11.3(supports-color@10.0.0))
       '@mdit/plugin-alert':
         specifier: ^0.22.2
         version: 0.22.3(markdown-it@14.3.3)
@@ -502,11 +502,6 @@ packages:
 
   '@ghostery/adblocker-content@2.18.2':
     resolution: {integrity: sha512-TOe/b4KOBFEc9OjLG+wvgamGcSTIPSDBAL5YSa8lzjBsoSl8IDnfOjeJDldlLacsC/JEUMLkZIDDNknEolJVqg==}
-
-  '@ghostery/adblocker-electron-preload@2.14.1':
-    resolution: {integrity: sha512-K2QfJSI0nIPV9njLNuVQZM0Aj5lDeRrW0NRV4j3+DJfyyZzCZk4tBVSSDLZCXGnshERhjlRcWvudDCCILvMeCA==}
-    peerDependencies:
-      electron: '>11'
 
   '@ghostery/adblocker-electron-preload@2.18.2':
     resolution: {integrity: sha512-l941hNABXsUMx1oqVSHjRMQXWFCmlC/DF8rHBBOH+A0uxLjL6r62Fl6KsL7F4hxlg3dyWrDPEIcKzaxWqRdfOg==}
@@ -4532,11 +4527,6 @@ snapshots:
   '@ghostery/adblocker-content@2.18.2':
     dependencies:
       '@ghostery/adblocker-extended-selectors': 2.18.2
-
-  '@ghostery/adblocker-electron-preload@2.14.1(electron@44.11.3(supports-color@10.0.0))':
-    dependencies:
-      '@ghostery/adblocker-content': 2.18.2
-      electron: 44.11.3(supports-color@10.0.0)
 
   '@ghostery/adblocker-electron-preload@2.18.2(electron@44.11.3(supports-color@10.0.0))':
     dependencies:

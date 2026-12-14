@@ -118,7 +118,7 @@
     "electron-builder": "27.0.0-alpha.8"
   },
   "dependencies": {
-    "@ghostery/adblocker-electron-preload": "^2.14.1",
+    "@ghostery/adblocker-electron-preload": "^2.18.2",
     "@mdit/plugin-alert": "^0.22.2",
     "electron-updater": "^6.3.0",
     "markdown-it": "^14.3.3"
