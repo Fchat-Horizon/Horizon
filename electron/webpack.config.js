@@ -150,11 +150,7 @@ const createStoreWorkerConfig = () => ({
   resolve: {
     extensions: ['.ts', '.js']
   },
-  experiments: { cacheUnaffected: true },
-  optimization: {
-    moduleIds: 'named',
-    chunkIds: 'named'
-  }
+  experiments: { cacheUnaffected: true }
 });
 
 const createMainConfig = () => ({
@@ -179,11 +175,7 @@ const createMainConfig = () => ({
   resolve: {
     extensions: ['.ts', '.js']
   },
-  experiments: { cacheUnaffected: true },
-  optimization: {
-    moduleIds: 'named',
-    chunkIds: 'named'
-  }
+  experiments: { cacheUnaffected: true }
 });
 
 const createRendererConfig = () => ({
@@ -287,9 +279,7 @@ const createRendererConfig = () => ({
   },
   experiments: { cacheUnaffected: true },
   optimization: {
-    splitChunks: { chunks: 'all', minChunks: 2, name: 'common' },
-    moduleIds: 'named',
-    chunkIds: 'named'
+    splitChunks: { chunks: 'all', minChunks: 2, name: 'common' }
   }
 });
 
@@ -354,7 +344,13 @@ module.exports = function (mode) {
     };
     if (isProduction) {
       cfg.devtool = false;
-      cfg.optimization.minimizer = [esbuildMinifier];
+      cfg.optimization = {
+        ...cfg.optimization,
+        // ! numeric chunk ids are only unique per config, and all three
+        // write their chunks into the same folder
+        chunkIds: 'named',
+        minimizer: [esbuildMinifier]
+      };
     } else {
       cfg.devtool = 'eval-source-map';
       cfg.output.pathinfo = false;
