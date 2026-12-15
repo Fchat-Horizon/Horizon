@@ -77,6 +77,8 @@ const cssLoader = { loader: 'css-loader', options: { esModule: false } };
 const sassLoader = {
   loader: 'sass-loader',
   options: {
+    // ! webpack.js has to close() the compiler or the sass process never exits
+    api: 'modern-compiler',
     warnRuleAsWarning: false,
     sassOptions: {
       quietDeps: true,
