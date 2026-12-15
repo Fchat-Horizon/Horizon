@@ -31,7 +31,14 @@ function compilerCallback(err, stats) {
 
   if (mode !== 'watch' && stats.hasErrors()) {
     process.exitCode = 2;
-    console.error('FULL ERROR', stats.stats[0].compilation.errors[0]);
+    const failed = stats.stats.find(s => s.hasErrors());
+    console.error(
+      'FULL ERROR',
+      failed.compilation.errors[0] ||
+        failed.compilation.children
+          .map(c => c.errors[0])
+          .find(e => e !== undefined)
+    );
   }
 }
 
