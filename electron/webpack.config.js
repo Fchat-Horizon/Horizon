@@ -352,7 +352,7 @@ module.exports = function (mode) {
         minimizer: [esbuildMinifier]
       };
     } else {
-      cfg.devtool = 'eval-source-map';
+      cfg.devtool = 'eval-cheap-module-source-map';
       cfg.output.pathinfo = false;
     }
   }
