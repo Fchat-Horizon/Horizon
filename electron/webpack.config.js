@@ -335,14 +335,17 @@ module.exports = function (mode) {
   for (const [cfg, name, tsconfig] of configs) {
     Object.assign(cfg, sharedConfig);
     cfg.watchOptions = watchOptions;
-    // ^ no version/commit here, DefinePlugin already rebuilds what reads them
-    cfg.cache = {
-      type: 'filesystem',
-      name: `${name}-${mode}`,
-      buildDependencies: {
-        config: [...sharedBuildDeps, tsconfig]
-      }
-    };
+    // * no point on ci, every run there starts from a clean checkout
+    if (!process.env.CI) {
+      // ^ no version/commit here, DefinePlugin already rebuilds what reads them
+      cfg.cache = {
+        type: 'filesystem',
+        name: `${name}-${mode}`,
+        buildDependencies: {
+          config: [...sharedBuildDeps, tsconfig]
+        }
+      };
+    }
     if (isProduction) {
       cfg.devtool = false;
       cfg.optimization = {
