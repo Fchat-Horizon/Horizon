@@ -1,3 +1,4 @@
+const fs = require('fs');
 const webpack = require('webpack');
 const path = require('path');
 
@@ -55,6 +56,13 @@ function compilerCallback(err, stats) {
   }
 
   if (mode !== 'watch') closeCompiler(() => {});
+}
+
+if (mode === 'production') {
+  // ^ not output.clean, the configs share one folder and would wipe each
+  // other's files
+  for (const dir of new Set(config.map(item => item.output.path)))
+    fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5 });
 }
 
 const compiler = webpack(config);
