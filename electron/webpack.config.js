@@ -1,4 +1,3 @@
-const _ = require('lodash');
 const path = require('path');
 const fs = require('fs');
 const { execSync } = require('child_process');
@@ -27,6 +26,10 @@ const APP_COMMIT =
   })();
 
 const nodeModulesPath = path.resolve(__dirname, '../node_modules');
+const outputPath = __dirname + '/app';
+const tsconfigMain = path.join(__dirname, 'tsconfig-main.json');
+const tsconfigRenderer = path.join(__dirname, 'tsconfig-renderer.json');
+const trayIcon = path.join(__dirname, 'build', 'tray@2x.png');
 
 const sharedConfig = {
   snapshot: {
@@ -34,287 +37,248 @@ const sharedConfig = {
   }
 };
 
-const mainConfig = {
-    entry: {
-      main: path.join(__dirname, 'main.ts'),
-      'sync-worker': path.join(__dirname, 'services/sync/worker.ts')
-    },
-    output: {
-      path: __dirname + '/app',
-      filename: '[name].js'
-    },
-    context: __dirname,
-    target: 'electron-main',
-    module: {
-      rules: [
-        {
-          test: /\.ts$/,
-          loader: 'esbuild-loader',
-          options: {
-            target: 'es2022',
-            tsconfig: path.join(__dirname, 'tsconfig-main.json')
-          }
-        },
-        {
-          test: /\.(png|ico|html)$/,
-          loader: 'file-loader',
-          options: { name: '[name].[ext]' }
-        },
-        { test: /\.raw\.js$/, loader: 'raw-loader' }
-      ]
-    },
-    node: {
-      __dirname: false,
-      __filename: false
-    },
-    plugins: [
-      new DefinePlugin({
-        'process.env.APP_VERSION': JSON.stringify(APP_VERSION),
-        'process.env.APP_COMMIT': JSON.stringify(APP_COMMIT)
-      })
-    ],
-    resolve: {
-      extensions: ['.ts', '.js']
-    },
-    experiments: { cacheUnaffected: true },
-    optimization: {
-      moduleIds: 'named',
-      chunkIds: 'named'
-    }
-  },
-  rendererConfig = {
-    entry: {
-      chat: [
-        path.join(__dirname, 'chat.ts'),
-        path.join(__dirname, 'index.html')
-      ],
-      window: [
-        path.join(__dirname, 'window.ts'),
-        path.join(__dirname, 'window.html'),
-        path.join(__dirname, 'build', 'tray@2x.png')
-      ],
-      changelog: [
-        path.join(__dirname, 'changelog.ts'),
-        path.join(__dirname, 'changelog.html'),
-        path.join(__dirname, 'build', 'tray@2x.png')
-      ],
-      exporter: [
-        path.join(__dirname, 'exporter.ts'),
-        path.join(__dirname, 'exporter.html'),
-        path.join(__dirname, 'build', 'tray@2x.png')
-      ],
-      about: [
-        path.join(__dirname, 'about.ts'),
-        path.join(__dirname, 'about.html'),
-        path.join(__dirname, 'build', 'tray@2x.png')
-      ]
-    },
-    output: {
-      path: __dirname + '/app',
-      publicPath: './',
-      filename: '[name].js'
-    },
-    context: __dirname,
-    target: 'electron-renderer',
-    module: {
-      rules: [
-        {
-          test: /\.vue$/,
-          loader: 'vue-loader',
-          options: {
-            compilerOptions: {
-              preserveWhitespace: false
-            }
-          }
-        },
-        {
-          test: /\.ts$/,
-          loader: 'esbuild-loader',
-          options: {
-            loader: 'ts',
-            target: 'es2022',
-            tsconfig: path.join(__dirname, 'tsconfig-renderer.json')
-          }
-        },
-        { test: /\.eot(\?v=\d+\.\d+\.\d+)?$/, loader: 'file-loader' },
-        { test: /\.(woff2?)$/, loader: 'file-loader' },
-        { test: /\.ttf(\?v=\d+\.\d+\.\d+)?$/, loader: 'file-loader' },
-        { test: /\.svg(\?v=\d+\.\d+\.\d+)?$/, loader: 'file-loader' },
-        {
-          test: /\.(wav|mp3|ogg)$/,
-          exclude: /sound-themes/,
-          loader: 'file-loader',
-          options: { name: 'sounds/[name].[ext]' }
-        },
-        {
-          test: /\.(png|ico|html)$/,
-          loader: 'file-loader',
-          options: { name: '[name].[ext]' }
-        },
-        {
-          test: /\.vue\.scss/,
-          // loader: ['vue-style-loader', {loader: 'css-loader', options: {esModule: false}},'sass-loader']
-          use: [
-            'vue-style-loader',
-            { loader: 'css-loader', options: { esModule: false } },
-            {
-              loader: 'sass-loader',
-              options: {
-                warnRuleAsWarning: false,
-                sassOptions: {
-                  quietDeps: true,
-                  // Add any specific codes here; '*' not supported, so rely on custom logger below.
-                  silenceDeprecations: [
-                    'import',
-                    'color-functions',
-                    'global-builtin',
-                    'slash-div',
-                    'function-units',
-                    'if-function'
-                  ],
-                  verbose: false
-                }
-              }
-            }
-          ]
-        },
-        {
-          test: /\.vue\.css/,
-          // loader: ['vue-style-loader', {loader: 'css-loader', options: {esModule: false}}]
-          use: [
-            'vue-style-loader',
-            { loader: 'css-loader', options: { esModule: false } }
-          ]
-        },
-        {
-          test: /\.scss$/,
-          exclude: /\.vue$/,
-          use: [
-            MiniCssExtractPlugin.loader,
-            { loader: 'css-loader', options: { esModule: false } },
-            {
-              loader: 'sass-loader',
-              options: {
-                warnRuleAsWarning: false,
-                sassOptions: {
-                  quietDeps: true,
-                  silenceDeprecations: [
-                    'import',
-                    'color-functions',
-                    'global-builtin',
-                    'slash-div',
-                    'function-units',
-                    'if-function'
-                  ],
-                  verbose: false
-                }
-              }
-            }
-          ]
-        },
-        { test: /\.raw\.js$/, loader: 'raw-loader' }
-      ]
-    },
-    node: {
-      __dirname: false,
-      __filename: false
-    },
-    plugins: [
-      new DefinePlugin({
-        'process.env.APP_VERSION': JSON.stringify(APP_VERSION),
-        'process.env.APP_COMMIT': JSON.stringify(APP_COMMIT)
-      }),
-      new VueLoaderPlugin(),
-      new MiniCssExtractPlugin({
-        filename: '[name].css'
-      }),
-      new CopyPlugin({
-        patterns: [
-          {
-            from: path
-              .resolve(__dirname, '..', 'assets', '**', '*')
-              .replace(/\\/g, '/'),
-            to: path.join('assets'),
-            context: path.resolve(__dirname, '..', 'assets')
-          },
-          {
-            from: path
-              .resolve(__dirname, '..', 'chat', 'sound-themes', '**', '*')
-              .replace(/\\/g, '/'),
-            to: path.join('sound-themes'),
-            context: path.resolve(__dirname, '..', 'chat', 'sound-themes')
-          },
-          {
-            from: path.resolve(__dirname, '..', 'CHANGELOG.md'),
-            to: 'CHANGELOG.md'
-          },
-          {
-            from: path.join(__dirname, 'package.json'),
-            to: 'package.json',
-            transform(content) {
-              const json = JSON.parse(content.toString());
-              delete json.build; // Remove the "build" field
-              return JSON.stringify(json, null, 2);
-            }
-          }
-        ]
-      })
-    ],
-    resolve: {
-      extensions: ['.ts', '.js', '.vue', '.css']
-      // alias: {qs: 'querystring'}
-    },
-    experiments: { cacheUnaffected: true },
-    optimization: {
-      splitChunks: { chunks: 'all', minChunks: 2, name: 'common' },
-      moduleIds: 'named',
-      chunkIds: 'named'
-    }
-  };
+const watchOptions = {
+  ignored: [
+    '**/node_modules/**',
+    '**/.git/**',
+    '**/app/**',
+    '**/dist/**',
+    '**/build/**',
+    '**/.pnpm-store/**'
+  ],
+  aggregateTimeout: 300
+};
 
-const storeWorkerEndpointConfig = _.assign(_.cloneDeep(mainConfig), {
+const sharedBuildDeps = [
+  __filename,
+  path.resolve(__dirname, '..', 'pnpm-lock.yaml'),
+  path.resolve(__dirname, '..', 'tsconfig.json')
+];
+
+const createDefinePlugin = () =>
+  new DefinePlugin({
+    'process.env.APP_VERSION': JSON.stringify(APP_VERSION),
+    'process.env.APP_COMMIT': JSON.stringify(APP_COMMIT)
+  });
+
+const esbuildRule = (tsconfig, options) => ({
+  test: /\.ts$/,
+  loader: 'esbuild-loader',
+  options: { ...options, target: 'es2022', tsconfig }
+});
+
+const cssLoader = { loader: 'css-loader', options: { esModule: false } };
+
+const sassLoader = {
+  loader: 'sass-loader',
+  options: {
+    warnRuleAsWarning: false,
+    sassOptions: {
+      quietDeps: true,
+      silenceDeprecations: [
+        'import',
+        'color-functions',
+        'global-builtin',
+        'slash-div',
+        'function-units',
+        'if-function'
+      ],
+      verbose: false
+    }
+  }
+};
+
+const copyDir = (...segments) => ({
+  from: path
+    .resolve(__dirname, '..', ...segments, '**', '*')
+    .replace(/\\/g, '/'),
+  to: path.join(segments[segments.length - 1]),
+  context: path.resolve(__dirname, '..', ...segments)
+});
+
+const createStoreWorkerConfig = () => ({
   entry: [path.join(__dirname, 'store-worker.ts')],
   output: {
-    path: __dirname + '/app',
+    path: outputPath,
     filename: 'storeWorkerEndpoint.js',
     globalObject: 'this'
   },
-
+  context: __dirname,
   target: 'electron-renderer',
-
   node: {
     global: true
   },
-
   module: {
-    rules: [
-      {
-        test: /\.ts$/,
-        loader: 'esbuild-loader',
-        options: {
-          loader: 'ts',
-          target: 'es2022',
-          tsconfig: path.join(__dirname, 'tsconfig-renderer.json')
-        }
-      }
-    ]
+    rules: [esbuildRule(tsconfigRenderer, { loader: 'ts' })]
   },
-
+  plugins: [createDefinePlugin()],
+  resolve: {
+    extensions: ['.ts', '.js']
+  },
   experiments: { cacheUnaffected: true },
   optimization: {
     moduleIds: 'named',
     chunkIds: 'named'
-  },
+  }
+});
 
+const createMainConfig = () => ({
+  entry: {
+    main: path.join(__dirname, 'main.ts'),
+    'sync-worker': path.join(__dirname, 'services/sync/worker.ts')
+  },
+  output: {
+    path: outputPath,
+    filename: '[name].js'
+  },
+  context: __dirname,
+  target: 'electron-main',
+  module: {
+    rules: [
+      esbuildRule(tsconfigMain, {}),
+      {
+        test: /\.(png|ico|html)$/,
+        loader: 'file-loader',
+        options: { name: '[name].[ext]' }
+      },
+      { test: /\.raw\.js$/, loader: 'raw-loader' }
+    ]
+  },
+  node: {
+    __dirname: false,
+    __filename: false
+  },
+  plugins: [createDefinePlugin()],
+  resolve: {
+    extensions: ['.ts', '.js']
+  },
+  experiments: { cacheUnaffected: true },
+  optimization: {
+    moduleIds: 'named',
+    chunkIds: 'named'
+  }
+});
+
+const createRendererConfig = () => ({
+  entry: {
+    chat: [path.join(__dirname, 'chat.ts'), path.join(__dirname, 'index.html')],
+    window: [
+      path.join(__dirname, 'window.ts'),
+      path.join(__dirname, 'window.html'),
+      trayIcon
+    ],
+    changelog: [
+      path.join(__dirname, 'changelog.ts'),
+      path.join(__dirname, 'changelog.html'),
+      trayIcon
+    ],
+    exporter: [
+      path.join(__dirname, 'exporter.ts'),
+      path.join(__dirname, 'exporter.html'),
+      trayIcon
+    ],
+    about: [
+      path.join(__dirname, 'about.ts'),
+      path.join(__dirname, 'about.html'),
+      trayIcon
+    ]
+  },
+  output: {
+    path: outputPath,
+    publicPath: './',
+    filename: '[name].js'
+  },
+  context: __dirname,
+  target: 'electron-renderer',
+  module: {
+    rules: [
+      {
+        test: /\.vue$/,
+        loader: 'vue-loader',
+        options: {
+          compilerOptions: {
+            preserveWhitespace: false
+          }
+        }
+      },
+      esbuildRule(tsconfigRenderer, { loader: 'ts' }),
+      { test: /\.eot(\?v=\d+\.\d+\.\d+)?$/, loader: 'file-loader' },
+      { test: /\.(woff2?)$/, loader: 'file-loader' },
+      { test: /\.ttf(\?v=\d+\.\d+\.\d+)?$/, loader: 'file-loader' },
+      { test: /\.svg(\?v=\d+\.\d+\.\d+)?$/, loader: 'file-loader' },
+      {
+        test: /\.(wav|mp3|ogg)$/,
+        exclude: /sound-themes/,
+        loader: 'file-loader',
+        options: { name: 'sounds/[name].[ext]' }
+      },
+      {
+        test: /\.(png|ico|html)$/,
+        loader: 'file-loader',
+        options: { name: '[name].[ext]' }
+      },
+      {
+        test: /\.vue\.scss/,
+        use: ['vue-style-loader', cssLoader, sassLoader]
+      },
+      {
+        test: /\.vue\.css/,
+        use: ['vue-style-loader', cssLoader]
+      },
+      {
+        test: /\.scss$/,
+        exclude: /\.vue$/,
+        use: [MiniCssExtractPlugin.loader, cssLoader, sassLoader]
+      },
+      { test: /\.raw\.js$/, loader: 'raw-loader' }
+    ]
+  },
+  node: {
+    __dirname: false,
+    __filename: false
+  },
   plugins: [
-    new DefinePlugin({
-      'process.env.APP_VERSION': JSON.stringify(APP_VERSION),
-      'process.env.APP_COMMIT': JSON.stringify(APP_COMMIT)
+    createDefinePlugin(),
+    new VueLoaderPlugin(),
+    new MiniCssExtractPlugin({
+      filename: '[name].css'
+    }),
+    new CopyPlugin({
+      patterns: [
+        copyDir('assets'),
+        copyDir('chat', 'sound-themes'),
+        {
+          from: path.resolve(__dirname, '..', 'CHANGELOG.md'),
+          to: 'CHANGELOG.md'
+        },
+        {
+          from: path.join(__dirname, 'package.json'),
+          to: 'package.json',
+          transform(content) {
+            const json = JSON.parse(content.toString());
+            delete json.build; // Remove the "build" field
+            return JSON.stringify(json, null, 2);
+          }
+        }
+      ]
     })
-  ]
+  ],
+  resolve: {
+    extensions: ['.ts', '.js', '.vue', '.css']
+  },
+  experiments: { cacheUnaffected: true },
+  optimization: {
+    splitChunks: { chunks: 'all', minChunks: 2, name: 'common' },
+    moduleIds: 'named',
+    chunkIds: 'named'
+  }
 });
 
 module.exports = function (mode) {
+  const storeWorkerEndpointConfig = createStoreWorkerConfig();
+  const mainConfig = createMainConfig();
+  const rendererConfig = createRendererConfig();
+
   const themesDir = path.join(__dirname, '../scss/themes/chat');
   const themes = fs.readdirSync(themesDir);
 
@@ -331,97 +295,51 @@ module.exports = function (mode) {
   const faPath = path.join(themesDir, '../../fa.scss');
   themeEntries['fa'] = faPath;
 
-  // Update rendererConfig entry
   rendererConfig.entry = {
     ...rendererConfig.entry,
     ...themeEntries
   };
 
   // Block one-shot builds on type errors; keep watch async for fast rebuilds
-  rendererConfig.plugins = rendererConfig.plugins.filter(
-    p => !(p instanceof ForkTsCheckerWebpackPlugin)
-  );
   rendererConfig.plugins.push(
     new ForkTsCheckerWebpackPlugin({
       async: mode === 'watch',
       typescript: {
-        configFile: path.join(__dirname, 'tsconfig-renderer.json')
+        configFile: tsconfigRenderer
       }
     })
   );
 
-  const watchOptions = {
-    ignored: [
-      '**/node_modules/**',
-      '**/.git/**',
-      '**/app/**',
-      '**/dist/**',
-      '**/build/**',
-      '**/.pnpm-store/**'
-    ],
-    aggregateTimeout: 300
-  };
-  for (const cfg of [mainConfig, rendererConfig, storeWorkerEndpointConfig]) {
+  const isProduction = mode === 'production';
+  if (isProduction) process.env.NODE_ENV = 'production';
+  const esbuildMinifier = new EsbuildPlugin({ target: 'es2022' });
+
+  const configs = [
+    [mainConfig, 'main', tsconfigMain],
+    [rendererConfig, 'renderer', tsconfigRenderer],
+    [storeWorkerEndpointConfig, 'store-worker', tsconfigRenderer]
+  ];
+  for (const [cfg, name, tsconfig] of configs) {
     Object.assign(cfg, sharedConfig);
     cfg.watchOptions = watchOptions;
+    // ^ no version/commit here, DefinePlugin already rebuilds what reads them
+    cfg.cache = {
+      type: 'filesystem',
+      name: `${name}-${mode}`,
+      buildDependencies: {
+        config: [...sharedBuildDeps, tsconfig]
+      }
+    };
+    if (isProduction) {
+      cfg.devtool = false;
+      cfg.optimization.minimizer = [esbuildMinifier];
+    } else {
+      cfg.devtool = 'eval-source-map';
+      cfg.output.pathinfo = false;
+    }
   }
-  const sharedBuildDeps = [
-    __filename,
-    path.resolve(__dirname, '..', 'pnpm-lock.yaml'),
-    path.resolve(__dirname, '..', 'tsconfig.json')
-  ];
-
-  // ^ no version/commit in the cache key, DefinePlugin already rebuilds the modules that read them
-  mainConfig.cache = {
-    type: 'filesystem',
-    name: `main-${mode}`,
-    buildDependencies: {
-      config: [...sharedBuildDeps, path.join(__dirname, 'tsconfig-main.json')]
-    }
-  };
-  rendererConfig.cache = {
-    type: 'filesystem',
-    name: `renderer-${mode}`,
-    buildDependencies: {
-      config: [
-        ...sharedBuildDeps,
-        path.join(__dirname, 'tsconfig-renderer.json')
-      ]
-    }
-  };
-  storeWorkerEndpointConfig.cache = {
-    type: 'filesystem',
-    name: `store-worker-${mode}`,
-    buildDependencies: {
-      config: [
-        ...sharedBuildDeps,
-        path.join(__dirname, 'tsconfig-renderer.json')
-      ]
-    }
-  };
-
-  if (mode === 'production') {
-    process.env.NODE_ENV = 'production';
-
-    mainConfig.devtool = false;
-    rendererConfig.devtool = false;
-    storeWorkerEndpointConfig.devtool = false;
-
-    const esbuildMinifier = new EsbuildPlugin({ target: 'es2022' });
-    mainConfig.optimization.minimizer = [esbuildMinifier];
-    storeWorkerEndpointConfig.optimization.minimizer = [esbuildMinifier];
-    rendererConfig.optimization.minimizer = [
-      esbuildMinifier,
-      new CssMinimizerPlugin()
-    ];
-  } else {
-    mainConfig.devtool = 'eval-source-map';
-    rendererConfig.devtool = 'eval-source-map';
-    storeWorkerEndpointConfig.devtool = 'eval-source-map';
-
-    mainConfig.output.pathinfo = false;
-    rendererConfig.output.pathinfo = false;
-    storeWorkerEndpointConfig.output.pathinfo = false;
+  if (isProduction) {
+    rendererConfig.optimization.minimizer.push(new CssMinimizerPlugin());
   }
 
   return [storeWorkerEndpointConfig, mainConfig, rendererConfig];
