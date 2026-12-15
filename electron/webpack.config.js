@@ -8,7 +8,7 @@ const CopyPlugin = require('copy-webpack-plugin');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const ForkTsCheckerWebpackPlugin = require('fork-ts-checker-webpack-plugin');
 const packageJson = require('./package.json');
-const { DefinePlugin } = require('webpack');
+const { DefinePlugin, Compilation } = require('webpack');
 const APP_VERSION = process.env.APP_VERSION || packageJson.version;
 const APP_COMMIT =
   process.env.APP_COMMIT ||
@@ -95,6 +95,36 @@ const copyDir = (...segments) => ({
   to: path.join(segments[segments.length - 1]),
   context: path.resolve(__dirname, '..', ...segments)
 });
+
+// * style-only entries still get a js file that nothing ever loads
+class RemoveEmptyStyleScriptsPlugin {
+  constructor(entryNames) {
+    this.entryNames = entryNames;
+  }
+
+  apply(compiler) {
+    compiler.hooks.thisCompilation.tap(
+      'RemoveEmptyStyleScriptsPlugin',
+      compilation => {
+        compilation.hooks.processAssets.tap(
+          {
+            name: 'RemoveEmptyStyleScriptsPlugin',
+            stage: Compilation.PROCESS_ASSETS_STAGE_PRE_PROCESS
+          },
+          () => {
+            for (const name of this.entryNames) {
+              const entrypoint = compilation.entrypoints.get(name);
+              if (!entrypoint) continue;
+              for (const file of [...entrypoint.getEntrypointChunk().files]) {
+                if (file.endsWith('.js')) compilation.deleteAsset(file);
+              }
+            }
+          }
+        );
+      }
+    );
+  }
+}
 
 const createStoreWorkerConfig = () => ({
   entry: [path.join(__dirname, 'store-worker.ts')],
@@ -299,6 +329,10 @@ module.exports = function (mode) {
     ...rendererConfig.entry,
     ...themeEntries
   };
+
+  rendererConfig.plugins.push(
+    new RemoveEmptyStyleScriptsPlugin(Object.keys(themeEntries))
+  );
 
   // Block one-shot builds on type errors; keep watch async for fast rebuilds
   rendererConfig.plugins.push(
