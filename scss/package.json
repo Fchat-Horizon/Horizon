@@ -6,12 +6,12 @@
   "license": "MPL-2.0",
   "dependencies": {
     "@fortawesome/fontawesome-free": "^7.2.0",
-    "sass-embedded": "^1.85.1"
+    "sass-embedded": "^1.99.0"
   },
   "scripts": {
     "build": "sass --load-path=. --style=compressed --source-map --importer=./importer.js --update ."
   },
   "devDependencies": {
-    "bootstrap": "^5.3.7"
+    "bootstrap": "^5.3.8"
   }
 }

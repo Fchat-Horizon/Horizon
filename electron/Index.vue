@@ -338,17 +338,6 @@
   import { SecureStore } from './secure-store';
   import { ProfileViewerGalleryType } from '../site/utils';
 
-  // import VueLazyload from 'vue-lazyload';
-  //
-  // Vue.use(VueLazyload, {
-  //   observer: true,
-  //
-  //   observerOptions: {
-  //     rootMargin: '0px',
-  //     threshold: 0,
-  //   }
-  // });
-
   const webContents = remote.getCurrentWebContents();
   const parent = remote.getCurrentWindow().webContents;
 
@@ -654,12 +643,6 @@
       } catch (e) {
         // ignore
       }
-
-      /*if (process.env.NODE_ENV !== 'production') {
-                const dt = require('@vue/devtools');
-
-                dt.connect();
-            }*/
     },
     beforeDestroy(): void {
       this.stopThemeWatch();
