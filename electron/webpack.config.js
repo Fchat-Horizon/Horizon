@@ -29,7 +29,6 @@ const nodeModulesPath = path.resolve(__dirname, '../node_modules');
 const outputPath = __dirname + '/app';
 const tsconfigMain = path.join(__dirname, 'tsconfig-main.json');
 const tsconfigRenderer = path.join(__dirname, 'tsconfig-renderer.json');
-const trayIcon = path.join(__dirname, 'build', 'tray@2x.png');
 
 const sharedConfig = {
   snapshot: {
@@ -66,6 +65,12 @@ const esbuildRule = (tsconfig, options) => ({
   loader: 'esbuild-loader',
   options: { ...options, target: 'es2022', tsconfig }
 });
+
+const staticFileRule = {
+  test: /\.(png|ico|html)$/,
+  type: 'asset/resource',
+  generator: { filename: '[name][ext]' }
+};
 
 const cssLoader = { loader: 'css-loader', options: { esModule: false } };
 
@@ -164,15 +169,7 @@ const createMainConfig = () => ({
   context: __dirname,
   target: 'electron-main',
   module: {
-    rules: [
-      esbuildRule(tsconfigMain, {}),
-      {
-        test: /\.(png|ico|html)$/,
-        loader: 'file-loader',
-        options: { name: '[name].[ext]' }
-      },
-      { test: /\.raw\.js$/, loader: 'raw-loader' }
-    ]
+    rules: [esbuildRule(tsconfigMain, {}), staticFileRule]
   },
   node: {
     __dirname: false,
@@ -191,27 +188,11 @@ const createMainConfig = () => ({
 
 const createRendererConfig = () => ({
   entry: {
-    chat: [path.join(__dirname, 'chat.ts'), path.join(__dirname, 'index.html')],
-    window: [
-      path.join(__dirname, 'window.ts'),
-      path.join(__dirname, 'window.html'),
-      trayIcon
-    ],
-    changelog: [
-      path.join(__dirname, 'changelog.ts'),
-      path.join(__dirname, 'changelog.html'),
-      trayIcon
-    ],
-    exporter: [
-      path.join(__dirname, 'exporter.ts'),
-      path.join(__dirname, 'exporter.html'),
-      trayIcon
-    ],
-    about: [
-      path.join(__dirname, 'about.ts'),
-      path.join(__dirname, 'about.html'),
-      trayIcon
-    ]
+    chat: path.join(__dirname, 'chat.ts'),
+    window: path.join(__dirname, 'window.ts'),
+    changelog: path.join(__dirname, 'changelog.ts'),
+    exporter: path.join(__dirname, 'exporter.ts'),
+    about: path.join(__dirname, 'about.ts')
   },
   output: {
     path: outputPath,
@@ -232,21 +213,18 @@ const createRendererConfig = () => ({
         }
       },
       esbuildRule(tsconfigRenderer, { loader: 'ts' }),
-      { test: /\.eot(\?v=\d+\.\d+\.\d+)?$/, loader: 'file-loader' },
-      { test: /\.(woff2?)$/, loader: 'file-loader' },
-      { test: /\.ttf(\?v=\d+\.\d+\.\d+)?$/, loader: 'file-loader' },
-      { test: /\.svg(\?v=\d+\.\d+\.\d+)?$/, loader: 'file-loader' },
+      {
+        test: /\.(eot|ttf|woff2?|svg)$/,
+        type: 'asset/resource',
+        generator: { filename: '[hash][ext]' }
+      },
       {
         test: /\.(wav|mp3|ogg)$/,
         exclude: /sound-themes/,
-        loader: 'file-loader',
-        options: { name: 'sounds/[name].[ext]' }
+        type: 'asset/resource',
+        generator: { filename: 'sounds/[name][ext]' }
       },
-      {
-        test: /\.(png|ico|html)$/,
-        loader: 'file-loader',
-        options: { name: '[name].[ext]' }
-      },
+      staticFileRule,
       {
         test: /\.vue\.scss/,
         use: ['vue-style-loader', cssLoader, sassLoader]
@@ -260,7 +238,7 @@ const createRendererConfig = () => ({
         exclude: /\.vue$/,
         use: [MiniCssExtractPlugin.loader, cssLoader, sassLoader]
       },
-      { test: /\.raw\.js$/, loader: 'raw-loader' }
+      { resourceQuery: /^\?raw$/, type: 'asset/source' }
     ]
   },
   node: {
@@ -277,6 +255,17 @@ const createRendererConfig = () => ({
       patterns: [
         copyDir('assets'),
         copyDir('chat', 'sound-themes'),
+        ...[
+          'index.html',
+          'window.html',
+          'changelog.html',
+          'exporter.html',
+          'about.html',
+          'build/tray@2x.png'
+        ].map(file => ({
+          from: path.join(__dirname, file),
+          to: path.basename(file)
+        })),
         {
           from: path.resolve(__dirname, '..', 'CHANGELOG.md'),
           to: 'CHANGELOG.md'

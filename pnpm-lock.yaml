@@ -128,9 +128,6 @@ importers:
       esbuild-loader:
         specifier: ^4.4.3
         version: 4.4.3(webpack@5.99.9)
-      file-loader:
-        specifier: ^6.2.0
-        version: 6.2.0(webpack@5.99.9)
       fork-ts-checker-webpack-plugin:
         specifier: ^9.1.0
         version: 9.1.0(typescript@5.9.3)(webpack@5.99.9)
@@ -152,9 +149,6 @@ importers:
       qs:
         specifier: ^6.15.1
         version: 6.15.1
-      raw-loader:
-        specifier: ^4.0.2
-        version: 4.0.2(webpack@5.99.9)
       release-it:
         specifier: ^19.2.4
         version: 19.2.4(@types/node@24.12.0)(supports-color@10.0.0)
@@ -2172,12 +2166,6 @@ packages:
       picomatch:
         optional: true
 
-  file-loader@6.2.0:
-    resolution: {integrity: sha512-qo3glqyTa61Ytg4u73GultjHGjdRyig3tG6lPtyX/jOEJvHif9uB0/OCI2Kif6ctF3caQTW2G5gym21oAsI4pw==}
-    engines: {node: '>= 10.13.0'}
-    peerDependencies:
-      webpack: ^4.0.0 || ^5.0.0
-
   filelist@1.0.6:
     resolution: {integrity: sha512-5giy2PkLYY1cP39p17Ech+2xlpTRL9HLspOfEgm0L6CwBXBTgsK5ou0JtzYuepxkaQ/tvhCFIJ5uXo0OrM2DxA==}
 
@@ -3433,12 +3421,6 @@ packages:
 
   randombytes@2.1.0:
     resolution: {integrity: sha512-vYl3iOX+4CKUWuxGi9Ukhie6fsqXqS9FE2Zaic4tNFD2N2QQaXOMFbuKK4QmDHC0JO6B1Zp41J0LpT0oR68amQ==}
-
-  raw-loader@4.0.2:
-    resolution: {integrity: sha512-ZnScIV3ag9A4wPX/ZayxL/jZH+euYb6FcUinPcgiQW0+UBtEv0O6Q3lGd3cqJ+GHH+rksEv3Pj99oxJ3u3VIKA==}
-    engines: {node: '>= 10.13.0'}
-    peerDependencies:
-      webpack: ^4.0.0 || ^5.0.0
 
   rc9@2.1.2:
     resolution: {integrity: sha512-btXCnMmRIBINM2LDZoEmOogIZU7Qe7zn4BpomSKZ/ykbLObuBdvG+mFq11DL6fjH1DRwHhrlgtYWG96bJiC7Cg==}
@@ -6279,12 +6261,6 @@ snapshots:
     optionalDependencies:
       picomatch: 4.0.7
 
-  file-loader@6.2.0(webpack@5.99.9):
-    dependencies:
-      loader-utils: 2.0.4
-      schema-utils: 3.3.0
-      webpack: 5.99.9
-
   filelist@1.0.6:
     dependencies:
       minimatch: 5.1.9
@@ -7527,12 +7503,6 @@ snapshots:
   randombytes@2.1.0:
     dependencies:
       safe-buffer: 5.2.1
-
-  raw-loader@4.0.2(webpack@5.99.9):
-    dependencies:
-      loader-utils: 2.0.4
-      schema-utils: 3.3.0
-      webpack: 5.99.9
 
   rc9@2.1.2:
     dependencies:

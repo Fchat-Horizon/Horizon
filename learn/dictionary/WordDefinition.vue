@@ -18,10 +18,7 @@
   import anyAscii from 'any-ascii';
   import log from '../../helpers/log';
 
-  // tslint:disable-next-line:ban-ts-ignore
-  // @ts-ignore
-  // tslint:disable-next-line:no-submodule-imports ban-ts-ignore match-default-export-name
-  import mutatorScript from '!!raw-loader!./assets/mutator.raw.js';
+  import mutatorScript from './assets/mutator.raw.js?raw';
 
   const scripts: Record<string, string> = {
     mutator: mutatorScript
