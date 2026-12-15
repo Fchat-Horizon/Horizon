@@ -324,14 +324,13 @@ module.exports = function (mode) {
   );
 
   // Block one-shot builds on type errors; keep watch async for fast rebuilds
-  rendererConfig.plugins.push(
+  const createTypeChecker = configFile =>
     new ForkTsCheckerWebpackPlugin({
       async: mode === 'watch',
-      typescript: {
-        configFile: tsconfigRenderer
-      }
-    })
-  );
+      typescript: { configFile }
+    });
+  mainConfig.plugins.push(createTypeChecker(tsconfigMain));
+  rendererConfig.plugins.push(createTypeChecker(tsconfigRenderer));
 
   const isProduction = mode === 'production';
   if (isProduction) process.env.NODE_ENV = 'production';
