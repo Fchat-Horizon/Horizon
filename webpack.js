@@ -7,6 +7,18 @@ if (typeof config === 'function') config = config(mode);
 config = Array.isArray(config) ? config : [config];
 for (const item of config) item.mode = mode === 'watch' ? 'development' : mode;
 
+// ! cache gets saved on unref'd idle timers, so the process can exit before
+// it's written unless we close()
+let closing = false;
+function closeCompiler(done) {
+  if (closing) return;
+  closing = true;
+  compiler.close(closeErr => {
+    if (closeErr) console.error(closeErr);
+    done();
+  });
+}
+
 let lastHash = null;
 function compilerCallback(err, stats) {
   if (mode !== 'watch' || err) compiler.purgeInputFileSystem();
@@ -14,7 +26,8 @@ function compilerCallback(err, stats) {
     lastHash = null;
     console.error(err.stack || err);
     if (err.details) console.error(err.details);
-    process.exit(1);
+    closeCompiler(() => process.exit(1));
+    return;
   }
   if (stats.hash !== lastHash) {
     lastHash = stats.hash;
@@ -40,9 +53,22 @@ function compilerCallback(err, stats) {
           .find(e => e !== undefined)
     );
   }
+
+  if (mode !== 'watch') closeCompiler(() => {});
 }
 
 const compiler = webpack(config);
 if (mode === 'watch')
   compiler.watch(config[0].watchOptions || {}, compilerCallback);
 else compiler.run(compilerCallback);
+
+if (mode === 'watch') {
+  const onSignal = () => {
+    // * mid-build there's nothing worth saving, and waiting on it can hang
+    const busy = compiler.compilers.some(c => c.watching && c.watching.running);
+    if (closing || busy) process.exit(130);
+    closeCompiler(() => process.exit(0));
+  };
+  process.on('SIGINT', onSignal);
+  process.on('SIGTERM', onSignal);
+}

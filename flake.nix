@@ -65,6 +65,8 @@
               runHook preBuild
               autoPatchelf node_modules
               pnpm build:dist
+              # * webpack's build cache, installPhase would copy it into $out
+              rm -rf electron/node_modules/.cache
               runHook postBuild
             '';
 
