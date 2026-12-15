@@ -359,7 +359,6 @@ module.exports = function (mode) {
     })
   );
 
-  const cacheVersion = `${APP_VERSION}-${APP_COMMIT}`;
   const watchOptions = {
     ignored: [
       '**/node_modules/**',
@@ -381,10 +380,10 @@ module.exports = function (mode) {
     path.resolve(__dirname, '..', 'tsconfig.json')
   ];
 
+  // ^ no version/commit in the cache key, DefinePlugin already rebuilds the modules that read them
   mainConfig.cache = {
     type: 'filesystem',
     name: `main-${mode}`,
-    version: cacheVersion,
     buildDependencies: {
       config: [...sharedBuildDeps, path.join(__dirname, 'tsconfig-main.json')]
     }
@@ -392,7 +391,6 @@ module.exports = function (mode) {
   rendererConfig.cache = {
     type: 'filesystem',
     name: `renderer-${mode}`,
-    version: cacheVersion,
     buildDependencies: {
       config: [
         ...sharedBuildDeps,
@@ -403,7 +401,6 @@ module.exports = function (mode) {
   storeWorkerEndpointConfig.cache = {
     type: 'filesystem',
     name: `store-worker-${mode}`,
-    version: cacheVersion,
     buildDependencies: {
       config: [
         ...sharedBuildDeps,
