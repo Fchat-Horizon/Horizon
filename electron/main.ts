@@ -374,6 +374,7 @@ function setGeneralSettings(value: GeneralSettings): void {
     path.join(settingsDir, 'settings'),
     JSON.stringify({
       ...value,
+      account: value.saveLogin === false ? '' : value.account,
       logDirectory: toStoredLogDirectory(value.logDirectory)
     })
   );
@@ -1765,7 +1766,14 @@ async function onReady(): Promise<void> {
 
   electron.ipcMain.on(
     'save-login',
-    (_event: IpcMainEvent, account: string, host: string, proxy: string) => {
+    (
+      _event: IpcMainEvent,
+      account: string,
+      host: string,
+      proxy: string,
+      saveLogin?: boolean
+    ) => {
+      if (saveLogin !== undefined) settings.saveLogin = saveLogin;
       settings.account = account;
       settings.host = host;
       settings.proxy = proxy;

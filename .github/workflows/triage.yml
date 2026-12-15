@@ -1,0 +1,68 @@
+name: Triage
+
+on:
+  workflow_run:
+    workflows: ['Triage PR Event']
+    types: [completed]
+  issues:
+    types: [labeled]
+  milestone:
+    types: [closed]
+  schedule:
+    - cron: '23,53 * * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Only log what would change
+        type: boolean
+        default: true
+      project:
+        description: Project board number (6 is the test board)
+        type: number
+        default: 2
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  triage:
+    name: Triage
+    runs-on: ubuntu-latest
+    if: >-
+      github.actor != 'luma-the-horizabot[bot]' &&
+      (github.event_name != 'workflow_run' ||
+      github.event.workflow_run.conclusion == 'success')
+    steps:
+      # ! this job has secrets, so never check out or run anything from the PR
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          sparse-checkout: .github/scripts
+
+      - name: Download PR event
+        if: github.event_name == 'workflow_run'
+        uses: actions/download-artifact@v7
+        with:
+          name: pr-event
+          path: ${{ runner.temp }}/pr-event
+          github-token: ${{ github.token }}
+          run-id: ${{ github.event.workflow_run.id }}
+
+      - name: Get app token
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.TRIAGE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.TRIAGE_APP_KEY }}
+
+      - name: Triage
+        uses: actions/github-script@v8
+        env:
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}
+          PROJECT_NUMBER: ${{ inputs.project || '2' }}
+          PR_EVENT_FILE: ${{ runner.temp }}/pr-event/pr-event.json
+        with:
+          github-token: ${{ steps.app-token.outputs.token }}
+          script: |
+            await require('./.github/scripts/triage/index.js')({ github, context, core });

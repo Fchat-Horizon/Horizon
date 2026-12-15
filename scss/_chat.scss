@@ -118,7 +118,7 @@ $bookmark-color: #66cc33 !default;
     background-color: $gray-200;
   }
   .resize-handle:hover {
-    opacity: 0.5;
+    opacity: var(--horizon-control-opacity, 0.5);
   }
   .resize-handle-left {
     left: 0;
@@ -269,7 +269,7 @@ $bookmark-color: #66cc33 !default;
     }
 
     &:hover .dismiss {
-      opacity: 0.6;
+      opacity: var(--horizon-control-opacity, 0.6);
     }
 
     .dismiss {
@@ -336,7 +336,7 @@ $bookmark-color: #66cc33 !default;
   padding-bottom: 7px;
   flex-shrink: 0;
   .sidebarUserInfo-status {
-    opacity: 0.7;
+    opacity: var(--horizon-muted-opacity, 0.7);
   }
   .sidebarUserInfo-name:hover a,
   .sidebarUserInfo-status:hover {
@@ -423,7 +423,7 @@ $bookmark-color: #66cc33 !default;
 }
 
 .message-event {
-  color: $text-muted;
+  color: var(--horizon-muted-text-color, #{$text-muted});
 }
 
 // search-term highlighting, shared by the log viewer and in-chat find
@@ -487,7 +487,8 @@ $bookmark-color: #66cc33 !default;
 }
 
 .last-read {
-  border-bottom: solid 2px mix($white, $success, 4 * 8%) !important;
+  border-bottom: solid var(--horizon-last-read-width, 2px)
+    var(--horizon-last-read-color, #{mix($white, $success, 4 * 8%)}) !important;
 }
 
 .messages .message:last-of-type.last-read {
@@ -518,7 +519,7 @@ $bookmark-color: #66cc33 !default;
     .message-time {
       padding: 0px;
       font-size: 0.7em;
-      opacity: 0.8;
+      opacity: var(--horizon-muted-opacity, 0.8);
       background: none;
       letter-spacing: normal;
     }
@@ -614,7 +615,8 @@ $bookmark-color: #66cc33 !default;
     border-bottom: solid 1px transparent;
   }
   .last-read {
-    border-bottom: solid 1px mix($white, $success, 4 * 8%);
+    border-bottom: solid var(--horizon-last-read-width, 1px)
+      var(--horizon-last-read-color, #{mix($white, $success, 4 * 8%)});
   }
   .message:last-of-type.last-read {
     border-bottom: solid 1px transparent !important;
@@ -630,7 +632,7 @@ $bookmark-color: #66cc33 !default;
 .conversation-nav .leave,
 .conversation-nav .ads {
   color: inherit;
-  opacity: 0.5;
+  opacity: var(--horizon-control-opacity, 0.5);
   cursor: pointer;
   transition:
     color 0.12s,
@@ -648,6 +650,14 @@ $bookmark-color: #66cc33 !default;
 
   &:active {
     color: var(--bs-link-color);
+  }
+
+  .horizonHighContrast &:not(.pinned) {
+    &.fa-thumbtack,
+    .fa-thumbtack {
+      -webkit-text-fill-color: transparent;
+      -webkit-text-stroke: 1px currentColor;
+    }
   }
 
   &.pinned,
@@ -760,7 +770,7 @@ $genders: (
     }
   }
   .tab:not(.active):not(:hover) {
-    opacity: 0.5;
+    opacity: var(--horizon-control-opacity, 0.5);
   }
 }
 

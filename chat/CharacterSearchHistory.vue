@@ -154,13 +154,13 @@
 
       .content-action {
         float: right;
-        opacity: 0.2;
+        opacity: var(--horizon-control-opacity, 0.2);
         margin-bottom: auto;
         margin-top: auto;
         margin-left: 1rem;
 
         &:hover {
-          opacity: 0.8;
+          opacity: var(--horizon-control-opacity, 0.8);
         }
       }
     }

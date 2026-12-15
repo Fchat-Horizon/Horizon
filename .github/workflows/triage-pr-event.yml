@@ -1,0 +1,31 @@
+name: Triage PR Event
+
+# * runs without secrets (fork PRs included), it just hands the event to triage.yml
+on:
+  pull_request:
+    types: [opened, reopened, edited, ready_for_review, converted_to_draft]
+
+permissions: {}
+
+jobs:
+  record:
+    name: Record PR event
+    runs-on: ubuntu-latest
+    steps:
+      - name: Save event
+        env:
+          NUMBER: ${{ github.event.pull_request.number }}
+          ACTION: ${{ github.event.action }}
+          BODY_CHANGED: ${{ github.event.changes.body != null }}
+        run: |
+          jq -n --argjson number "$NUMBER" --arg action "$ACTION" \
+            --argjson body_changed "$BODY_CHANGED" \
+            '{number: $number, action: $action, body_changed: $body_changed}' \
+            > pr-event.json
+
+      - name: Upload event
+        uses: actions/upload-artifact@v7
+        with:
+          name: pr-event
+          path: pr-event.json
+          retention-days: 1

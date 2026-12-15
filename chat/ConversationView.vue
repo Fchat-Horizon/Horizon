@@ -1404,7 +1404,7 @@
       font-size: 75%;
       padding-right: 2px;
       padding-left: 1px;
-      opacity: 0.9;
+      opacity: var(--horizon-muted-opacity, 0.9);
       display: inline-block;
     }
 
@@ -1430,7 +1430,7 @@
 
         .bbcode {
           filter: grayscale(0.25);
-          opacity: 0.77;
+          opacity: var(--horizon-muted-opacity, 0.77);
         }
       }
 
@@ -1446,7 +1446,7 @@
         .message-time,
         .message-pre,
         .message-post {
-          opacity: 0.6;
+          opacity: var(--horizon-muted-opacity, 0.6);
         }
       }
 
@@ -1463,7 +1463,7 @@
         .message-time,
         .message-pre,
         .message-post {
-          opacity: 0.55;
+          opacity: var(--horizon-muted-opacity, 0.55);
         }
       }
 
@@ -1479,7 +1479,7 @@
         .message-time,
         .message-pre,
         .message-post {
-          opacity: 0.3;
+          opacity: var(--horizon-muted-opacity, 0.3);
         }
       }
     }

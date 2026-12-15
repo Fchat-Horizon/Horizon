@@ -299,7 +299,7 @@ div.indentText {
 }
 
 .link-domain {
-  color: $text-muted;
+  color: var(--horizon-muted-text-color, #{$text-muted});
   text-shadow: none;
 }
 

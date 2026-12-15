@@ -514,7 +514,7 @@
     background-color: var(--input-bg);
     max-height: 100%;
     overflow: hidden;
-    opacity: 0.95;
+    opacity: var(--horizon-muted-opacity, 0.95);
     border-radius: 0 5px 5px 5px;
     border: 1px solid var(--bs-secondary);
 

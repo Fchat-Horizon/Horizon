@@ -7,11 +7,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [2.5.4] - 2026-12-03
+## [2.5.5] - 2026-12-12
 
 > [!NOTE]  
 > We are planning on reworking the character matcher feature(s) considerably in the nearby future. If you have the time to, please fill in [this survey](https://forms.gle/YF4osawLApJXkmCF9) so we can take your opinions into consideration.
 > Thank you for your time.
+
+### Changed
+
+- High contrast mode now applies to even more places, like many generic buttons, text blocks, or custom menu items. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/fe178523d5bd046494f78e9a0905f995bb846d47)
+
+### Fixed
+
+- Fixed sound theme volumes always resetting to 100% after reopening the settings window. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/69ac9216a3974a0568e3911194bbf763c2ea6bdd)
+- Removed the old F-Chat Rising profile cache upgrade spinner that showed at after a new update. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/a2e2965131610c85433234c2613a16f39201cf35)
+  - This should reduce cases where idle GPU usage would go up, especially if the window was visible but not in focus. Yes, really. I wish this was a joke.
+- Unchecking "Save login info" now actually forgets your login. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/5fd8aa0d87450dcc50c24b2e1ed476c9ccc72945)
+- Fixed issues where text and buttons in the character select screen tips would clip weirdly when changing screen sizes. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/b220a2116a58a4163b08418bfe71112731805328)
+- Fixed a vanilla bug where switching between window widths would leave the left sidebar's dimmer visible if you opened it in a narrower viewport. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/8eff9419376c464314849ba4271f1b51274d56d9)
+
+### Develooment
+
+- Added CI jobs for managing issue tracker and PR item states for the project board automatically. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/52b71df983ceae4e7d9f73587b77906951c3c02d)
+
+### Merged Pull Requests
+
+- https://github.com/Fchat-Horizon/Horizon/pull/1122 by @CodingWithAnxiety
+
+Non PR'd changes by @CodingWithAnxiety and @FatCatClient
+
+## [2.5.4] - 2026-12-03
 
 ### Added
 
@@ -1974,7 +1999,8 @@ Non PR'd changes by @CodingWithAnxiety and @FatCatClient
 - IOS build removed [[Commit](https://github.com/Fchat-Horizon/Horizon/commit/41261d1ba7043eb7dfd5a1a6331dc604ff338814)]
 - Webchat removed [[Commit](https://github.com/Fchat-Horizon/Horizon/commit/b894a180b9be31f68d1458aaa3c59f9c4470da89)]
 
-[Unreleased]: https://github.com/Fchat-Horizon/Horizon/compare/v2.5.4...development
+[Unreleased]: https://github.com/Fchat-Horizon/Horizon/compare/v2.5.5...development
+[2.5.5]: https://github.com/Fchat-Horizon/Horizon/compare/v2.5.4...v2.5.5
 [2.5.4]: https://github.com/Fchat-Horizon/Horizon/compare/v2.5.3...v2.5.4
 [2.5.3]: https://github.com/Fchat-Horizon/Horizon/compare/v2.5.2...v2.5.3
 [2.5.2]: https://github.com/Fchat-Horizon/Horizon/compare/v2.5.1...v2.5.2
