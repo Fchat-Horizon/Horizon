@@ -1,7 +1,6 @@
 const path = require('path');
 const fs = require('fs');
 const { execSync } = require('child_process');
-const CssMinimizerPlugin = require('css-minimizer-webpack-plugin');
 const { EsbuildPlugin } = require('esbuild-loader');
 const VueLoaderPlugin = require('vue-loader/lib/plugin');
 const CopyPlugin = require('copy-webpack-plugin');
@@ -359,7 +358,9 @@ module.exports = function (mode) {
     }
   }
   if (isProduction) {
-    rendererConfig.optimization.minimizer.push(new CssMinimizerPlugin());
+    rendererConfig.optimization.minimizer = [
+      new EsbuildPlugin({ target: 'es2022', css: true })
+    ];
   }
 
   return [storeWorkerEndpointConfig, mainConfig, rendererConfig];
