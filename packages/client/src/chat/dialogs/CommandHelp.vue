@@ -40,15 +40,15 @@
 </template>
 
 <script lang="ts">
-  import CustomDialog from '../components/custom_dialog';
-  import Modal from '../components/Modal.vue';
-  import core from './core';
-  import l, { LocaleKey } from './localize';
+  import CustomDialog from '../../components/custom_dialog';
+  import Modal from '../../components/Modal.vue';
+  import core from '../core/core';
+  import l, { LocaleKey } from '../../lib/localize';
   import commands, {
     CommandContext,
     ParamType,
     Permission
-  } from './slash_commands';
+  } from '../core/slash_commands';
 
   type CommandItem = {
     name: string;

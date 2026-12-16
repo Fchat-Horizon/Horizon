@@ -13,10 +13,10 @@
 </template>
 <script lang="ts">
   import Vue from 'vue';
-  import { EventBusEvent } from '../../chat/preview/event-bus';
+  import { EventBusEvent } from '../../lib/event-bus';
 
   import anyAscii from 'any-ascii';
-  import log from '../../helpers/log';
+  import log from '../../../../core/src/log';
 
   // tslint:disable-next-line:ban-ts-ignore
   // @ts-ignore

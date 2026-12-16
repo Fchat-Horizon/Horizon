@@ -1,4 +1,4 @@
-import log from '../../helpers/log';
+import log from '../../../../core/src/log';
 import * as _ from 'lodash';
 
 import {
@@ -6,9 +6,12 @@ import {
   CharacterGroup,
   Guestbook
 } from '../../site/character_page/interfaces';
-import { CharacterAnalysis } from '../matcher';
+import { CharacterAnalysis } from '../../../../core/src/learn/matcher';
 import { PermanentIndexedStore, ProfileRecord } from './types';
-import { CharacterImage, SimpleCharacter } from '../../interfaces';
+import {
+  CharacterImage,
+  SimpleCharacter
+} from '../../../../core/src/interfaces';
 
 async function promisifyRequest<T>(req: IDBRequest): Promise<T> {
   return new Promise<T>((resolve, reject) => {

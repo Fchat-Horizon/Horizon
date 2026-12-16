@@ -1,6 +1,6 @@
 import { decodeHTML, emptyMap } from './common';
 import { Channel as Interfaces, Character, Connection } from './interfaces';
-import core from '../chat/core';
+import core from '../../../client/src/chat/core/core';
 
 interface SortableMember extends Interfaces.Member {
   rank: Interfaces.Rank;

@@ -1,13 +1,13 @@
 import Axios from 'axios';
 import Vue from 'vue';
-import Editor from '../bbcode/Editor.vue';
-import { BBCodeView } from '../bbcode/view';
-import { InlineDisplayMode } from '../interfaces';
-import { StandardBBCodeParser } from '../bbcode/standard';
-import CharacterLink from '../components/character_link.vue';
-import CharacterSelect from '../components/character_select.vue';
-import DateDisplay from '../components/date_display.vue';
-import SimplePager from '../components/simple_pager.vue';
+import Editor from '../../bbcode/Editor.vue';
+import { BBCodeView } from '../../bbcode/view';
+import { InlineDisplayMode } from '../../../../core/src/interfaces';
+import { StandardBBCodeParser } from '../../bbcode/standard';
+import CharacterLink from '../../components/character_link.vue';
+import CharacterSelect from '../../components/character_select.vue';
+import DateDisplay from '../../components/date_display.vue';
+import SimplePager from '../../components/simple_pager.vue';
 
 import {
   Character as CharacterInfo,
@@ -23,8 +23,8 @@ import {
   ListItem,
   Settings,
   SimpleCharacter
-} from '../interfaces';
-import { registerMethod, Store } from '../site/character_page/data_store';
+} from '../../../../core/src/interfaces';
+import { registerMethod, Store } from '../../site/character_page/data_store';
 import {
   Character,
   CharacterKink,
@@ -34,11 +34,11 @@ import {
   Guestbook,
   GuestbookPost,
   KinkChoiceFull
-} from '../site/character_page/interfaces';
-import * as Utils from '../site/utils';
+} from '../../site/character_page/interfaces';
+import * as Utils from '../../site/utils';
 import core from './core';
-import { EventBus } from './preview/event-bus';
-import { decodeHTML } from '../fchat/common';
+import { EventBus } from '../../lib/event-bus';
+import { decodeHTML } from '../../../../core/src/fchat/common';
 
 let horizonDevs: string[] = [];
 let horizonContributors: Map<string, string | undefined> = new Map();

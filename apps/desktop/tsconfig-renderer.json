@@ -17,6 +17,10 @@
     "skipDefaultLibCheck": true,
     "skipLibCheck": true
   },
-  "include": ["chat.ts", "window.ts", "../**/*.d.ts"],
-  "exclude": ["../node_modules"]
+  "include": [
+    "src/windows/chat/chat.ts",
+    "src/windows/frame/window.ts",
+    "../../**/*.d.ts"
+  ],
+  "exclude": ["../../node_modules"]
 }

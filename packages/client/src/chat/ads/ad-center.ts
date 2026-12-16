@@ -10,8 +10,8 @@
  */
 
 import _ from 'lodash';
-import core from '../core';
-import { Conversation } from '../interfaces';
+import core from '../core/core';
+import { Conversation } from '../core/interfaces';
 
 export interface Ad {
   disabled: boolean;

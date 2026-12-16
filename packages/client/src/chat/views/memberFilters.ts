@@ -1,6 +1,10 @@
-import { Channel, AvailableSort } from './interfaces';
-import { CharacterAnalysis, Matcher } from '../learn/matcher';
-import { Gender, Scoring, fchatGenderMap } from '../learn/matcher-types';
+import { Channel, AvailableSort } from '../core/interfaces';
+import { CharacterAnalysis, Matcher } from '../../../../core/src/learn/matcher';
+import {
+  Gender,
+  Scoring,
+  fchatGenderMap
+} from '../../../../core/src/learn/matcher-types';
 
 const genderPreferredOrder: Gender[] = [
   Gender.Female,

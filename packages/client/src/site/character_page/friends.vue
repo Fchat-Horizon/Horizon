@@ -24,9 +24,9 @@
   import * as Utils from '../utils';
   import { methods } from './data_store';
   import { Character } from './interfaces';
-  import { SimpleCharacter } from '../../interfaces';
-  import core from '../../chat/core';
-  import l from '../../chat/localize';
+  import { SimpleCharacter } from '../../../../core/src/interfaces';
+  import core from '../../chat/core/core';
+  import l from '../../lib/localize';
 
   const props = defineProps<{
     character: Character;

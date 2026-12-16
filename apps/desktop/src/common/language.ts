@@ -1,5 +1,8 @@
 import * as _ from 'lodash';
-import { formatLanguage, knownLanguageNames } from '../chat/languages';
+import {
+  formatLanguage,
+  knownLanguageNames
+} from '../../../../packages/client/src/lib/languages';
 
 export { formatLanguage, knownLanguageNames };
 

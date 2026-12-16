@@ -3,7 +3,7 @@ import path from 'path';
 import * as electron from 'electron';
 import log from 'electron-log';
 import { runExportCli } from './backup-export-cli';
-import type { GeneralSettings } from '../../common';
+import type { GeneralSettings } from '../../../common/common';
 
 function formatTimestamp(): string {
   const now = new Date();

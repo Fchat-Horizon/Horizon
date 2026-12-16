@@ -1,5 +1,5 @@
 import { Cache, CacheCollection } from './cache';
-import { emptyMap } from '../fchat/common';
+import { emptyMap } from '../../../core/src/fchat/common';
 
 export abstract class AsyncCache<RecordType> {
   protected cache: CacheCollection<RecordType> = emptyMap();

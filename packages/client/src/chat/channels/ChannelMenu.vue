@@ -28,11 +28,11 @@
 
 <script lang="ts">
   import Vue from 'vue';
-  import { Conversation } from './interfaces';
+  import { Conversation } from '../core/interfaces';
   import CustomContextMenu, {
     ContextMenuItemProps
-  } from '../components/CustomContextMenu.vue';
-  import l from './localize';
+  } from '../../components/CustomContextMenu.vue';
+  import l from '../../lib/localize';
 
   export default Vue.extend({
     name: 'ChannelMenu',

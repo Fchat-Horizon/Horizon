@@ -232,8 +232,10 @@
 <script lang="ts">
   import * as remote from '@electron/remote';
   import Vue from 'vue';
-  import l, { setLanguage } from '../chat/localize';
-  import { GeneralSettings } from './common';
+  import l, {
+    setLanguage
+  } from '../../../../../packages/client/src/lib/localize';
+  import { GeneralSettings } from '../../common/common';
   import fs from 'fs';
   import path from 'path';
   import Axios from 'axios';
@@ -245,10 +247,10 @@
     parseChangelog,
     selectSections
   } from './changelog-sections';
-  import ScrollSpy from '../components/ScrollSpy.vue';
+  import ScrollSpy from '../../../../../packages/client/src/components/ScrollSpy.vue';
 
   // tslint:disable-next-line:no-require-imports
-  const logoSrc = require('./build/icon.png').default;
+  const logoSrc = require('../../../build/icon.png').default;
 
   const browserWindow = remote.getCurrentWindow();
 

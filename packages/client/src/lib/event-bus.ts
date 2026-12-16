@@ -1,11 +1,11 @@
 import _ from 'lodash';
 
-import { Character } from '../../site/character_page/interfaces';
-import { Message } from '../common';
-import { Conversation } from '../interfaces';
+import { Character } from '../site/character_page/interfaces';
+import { Message } from './common';
+import { Conversation } from '../chat/core/interfaces';
 import ChannelConversation = Conversation.ChannelConversation;
 
-import { NoteCheckerCount } from '../../site/note-checker';
+import { NoteCheckerCount } from '../site/note-checker';
 
 /**
  * 'imagepreview-dismiss': {url: string}

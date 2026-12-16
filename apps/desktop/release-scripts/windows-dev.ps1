@@ -35,7 +35,7 @@ $ErrorActionPreference = "Stop"
 
 # Set variables
 $RepoRoot = (git rev-parse --show-toplevel)
-$DistPath = "$RepoRoot\electron\dist"
+$DistPath = "$RepoRoot\apps\desktop\dist"
 
 # Navigate to repository root
 Set-Location $RepoRoot
@@ -44,7 +44,7 @@ Set-Location $RepoRoot
 pnpm install --frozen-lockfile
 
 # Build the project
-Set-Location electron
+Set-Location apps\desktop
 Remove-Item -Recurse -Force app, dist -ErrorAction SilentlyContinue
 pnpm run webpack:dev
 if ($Arch) {

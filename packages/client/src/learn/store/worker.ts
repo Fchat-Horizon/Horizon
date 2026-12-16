@@ -4,10 +4,13 @@ import {
   Guestbook
 } from '../../site/character_page/interfaces';
 import { PermanentIndexedStore, ProfileRecord } from './types';
-import { CharacterImage, SimpleCharacter } from '../../interfaces';
+import {
+  CharacterImage,
+  SimpleCharacter
+} from '../../../../core/src/interfaces';
 
 import { WorkerClient } from './worker/client';
-import log from '../../helpers/log';
+import log from '../../../../core/src/log';
 
 export class WorkerStore implements PermanentIndexedStore {
   // @ts-ignore

@@ -20,9 +20,9 @@
 <script lang="ts">
   import CustomDialog from '../../components/custom_dialog';
   import Modal from '../../components/Modal.vue';
-  import { SimpleCharacter } from '../../interfaces';
+  import { SimpleCharacter } from '../../../../core/src/interfaces';
   import * as Utils from '../utils';
-  import l from './../../chat/localize';
+  import l from '../../lib/localize';
   // import {methods} from './data_store';
   import { MemoManager } from '../../chat/character/memo';
 

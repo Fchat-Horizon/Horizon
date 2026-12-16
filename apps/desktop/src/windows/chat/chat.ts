@@ -38,7 +38,7 @@
  * @see {@link https://github.com/f-list/exported|GitHub repo}
  */
 
-import { setLogLevel } from './logging';
+import { setLogLevel } from '../../common/logging';
 import * as electron from 'electron';
 
 import * as remote from '@electron/remote';
@@ -51,24 +51,26 @@ import Axios from 'axios';
 import { exec } from 'child_process';
 import * as path from 'path';
 import * as qs from 'querystring';
-import { getKey } from '../chat/common';
-import { EventBus } from '../chat/preview/event-bus';
-import { init as initCore } from '../chat/core';
-import l, { setLanguage } from '../chat/localize';
+import { getKey } from '../../../../../packages/client/src/lib/common';
+import { EventBus } from '../../../../../packages/client/src/lib/event-bus';
+import { init as initCore } from '../../../../../packages/client/src/chat/core/core';
+import l, {
+  setLanguage
+} from '../../../../../packages/client/src/lib/localize';
 // import {setupRaven} from '../chat/vue-raven';
-import Socket from '../chat/WebSocket';
-import Connection from '../fchat/connection';
-import core from '../chat/core';
-import { Keys } from '../keys';
-import { GeneralSettings /*, nativeRequire*/ } from './common';
-import { Logs, SettingsStore } from './filesystem';
-import Notifications from './notifications';
-import { handleStartupImport } from './services';
+import Socket from '../../../../../packages/client/src/chat/core/WebSocket';
+import Connection from '../../../../../packages/core/src/fchat/connection';
+import core from '../../../../../packages/client/src/chat/core/core';
+import { Keys } from '../../../../../packages/core/src/keys';
+import { GeneralSettings /*, nativeRequire*/ } from '../../common/common';
+import { Logs, SettingsStore } from '../../platform/filesystem';
+import Notifications from '../../platform/notifications';
+import { handleStartupImport } from '../../main/services';
 import Index from './Index.vue';
 import log from 'electron-log'; // tslint:disable-line: match-default-export-name
-import { WordPosSearch } from '../learn/dictionary/word-pos-search';
+import { WordPosSearch } from '../../../../../packages/client/src/learn/dictionary/word-pos-search';
 import { MenuItemConstructorOptions } from 'electron/main';
-import ElectronPlatformService from './platform';
+import ElectronPlatformService from '../../platform/platform';
 
 log.debug('init.chat');
 

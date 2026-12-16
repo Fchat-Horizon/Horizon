@@ -232,7 +232,7 @@
 
   import { safeAnyAscii } from './safe-ascii';
   import Vue from 'vue';
-  import log from '../../helpers/log';
+  import log from '../../../../core/src/log';
 
   import { StandardBBCodeParser } from '../../bbcode/standard';
   import { BBCodeView } from '../../bbcode/view';
@@ -258,12 +258,15 @@
   import CharacterKinksView from './kinks.vue';
   import ReconView from './recon.vue';
   import Sidebar from './sidebar.vue';
-  import core from '../../chat/core';
-  import { MatchReport } from '../../learn/matcher';
+  import core from '../../chat/core/core';
+  import { MatchReport } from '../../../../core/src/learn/matcher';
   import MatchReportView from './match-report.vue';
   import ProfileAnalysis from '../../learn/recommend/ProfileAnalysis.vue';
-  import { CharacterImage, SimpleCharacter } from '../../interfaces';
-  import l from '../../chat/localize';
+  import {
+    CharacterImage,
+    SimpleCharacter
+  } from '../../../../core/src/interfaces';
+  import l from '../../lib/localize';
   import { ProfileViewerGalleryType } from '../utils';
 
   const CHARACTER_CACHE_EXPIRE = 7 * 24 * 60 * 60 * 1000; // 7 days (milliseconds)

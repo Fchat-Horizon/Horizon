@@ -1,5 +1,5 @@
 import Vue, { PropType, VNode } from 'vue';
-import l, { LocaleKey, LocalizeParams, lp, PluralKey } from '../chat/localize';
+import l, { LocaleKey, LocalizeParams, lp, PluralKey } from '../lib/localize';
 
 // ^ Renders a localized string, substituting each {token} with the matching
 //   named slot so translations control where inline elements (links,

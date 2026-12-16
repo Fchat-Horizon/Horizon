@@ -78,11 +78,11 @@
 </template>
 
 <script lang="ts">
-  import Modal from '../components/Modal.vue';
-  import CustomDialog from '../components/custom_dialog';
-  import core from './core';
-  import { BBCodeView } from '../bbcode/view';
-  import l from './localize';
+  import Modal from '../../components/Modal.vue';
+  import CustomDialog from '../../components/custom_dialog';
+  import core from '../core/core';
+  import { BBCodeView } from '../../bbcode/view';
+  import l from '../../lib/localize';
 
   export const MAX_STATUS_COUNT: number = 15;
 

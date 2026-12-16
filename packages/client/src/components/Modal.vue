@@ -70,13 +70,13 @@
 
 <script lang="ts">
   import Vue from 'vue';
-  import { getKey } from '../chat/common';
-  import { Keys } from '../keys';
-  import l from '../chat/localize';
+  import { getKey } from '../lib/common';
+  import { Keys } from '../../../core/src/keys';
+  import l from '../lib/localize';
 
   //sorry for importing core here. let's not pretend like this component is going to be used in a site/ build like it was intended for Maya's 2.0 anyway
   //besides, we're also importing '../chat/localize', so there's already a dependency on the shared chat module
-  import core from '../chat/core';
+  import core from '../chat/core/core';
 
   const dialogStack: Modal[] = [];
   window.addEventListener('keydown', e => {

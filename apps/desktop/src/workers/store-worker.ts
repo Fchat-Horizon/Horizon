@@ -4,5 +4,5 @@
 // we can't call setLogger in store.worker.endpoint.ts either, since that's shared learn/ code and would just drag electron-log right back into it.
 // so this file only exists to hook up electron-log before the actual worker code loads. Without it, IndexedStore's logging ends up in the worker's console instead of the log file.
 // Have fun doing this in other build targets too :^)
-import './logging';
-import '../learn/store/worker/store.worker.endpoint';
+import '../common/logging';
+import '../../../../packages/client/src/learn/store/worker/store.worker.endpoint';

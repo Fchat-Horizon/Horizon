@@ -6,7 +6,14 @@
 const fs = require('fs');
 const path = require('path');
 
-const LOCALE_DIR = path.join(__dirname, '..', 'chat', 'locales');
+const LOCALE_DIR = path.join(
+  __dirname,
+  '..',
+  'packages',
+  'client',
+  'src',
+  'locales'
+);
 const SOURCE_FILE = 'en-US.json';
 
 let errorCount = 0;

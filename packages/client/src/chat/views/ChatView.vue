@@ -432,43 +432,43 @@
   import Sortable from 'sortablejs';
 
   import Vue from 'vue';
-  import { Keys } from '../keys';
-  import ChannelList from './ChannelList.vue';
-  import Dropdown from '../components/Dropdown.vue';
-  import CharacterSearch from './CharacterSearch.vue';
-  import { characterImage, getKey, profileLink } from './common';
+  import { Keys } from '../../../../core/src/keys';
+  import ChannelList from '../channels/ChannelList.vue';
+  import Dropdown from '../../components/Dropdown.vue';
+  import CharacterSearch from '../search/CharacterSearch.vue';
+  import { characterImage, getKey, profileLink } from '../../lib/common';
   import ConversationView from './ConversationView.vue';
-  import core from './core';
+  import core from '../core/core';
   import {
     endChannelDragging,
     endGroupDragging,
     setActiveDropZone,
     startChannelDragging,
     startGroupDragging
-  } from './channelDragDropHighlight';
-  import { Character, Connection, Conversation } from './interfaces';
-  import l from './localize';
-  import PmPartnerAdder from './PmPartnerAdder.vue';
-  import RecentConversations from './RecentConversations.vue';
-  import ReportDialog from './ReportDialog.vue';
+  } from '../channels/channelDragDropHighlight';
+  import { Character, Connection, Conversation } from '../core/interfaces';
+  import l from '../../lib/localize';
+  import PmPartnerAdder from '../dialogs/PmPartnerAdder.vue';
+  import RecentConversations from '../search/RecentConversations.vue';
+  import ReportDialog from '../dialogs/ReportDialog.vue';
   import Sidebar from './Sidebar.vue';
   import StatusSwitcher from './StatusSwitcher.vue';
   import { getStatusIcon } from './UserView.vue';
   import UserList from './UserList.vue';
   import UserMenu from './UserMenu.vue';
-  import ImagePreview from './preview/ImagePreview.vue';
+  import ImagePreview from '../preview/ImagePreview.vue';
   import PrivateConversation = Conversation.PrivateConversation;
   import * as _ from 'lodash';
-  import NoteStatus from '../site/NoteStatus.vue';
-  import AdCenterDialog from './ads/AdCenter.vue';
-  import AdLauncherDialog from './ads/AdLauncher.vue';
-  import ChannelGroupSection from './ChannelGroupSection.vue';
-  import ChannelGroupMenu from './ChannelGroupMenu.vue';
-  import ChannelMenu from './ChannelMenu.vue';
-  import CustomDialog from '../components/custom_dialog';
-  import Modal from '../components/Modal.vue';
-  import QuickJump from './QuickJump.vue';
-  import { EventBus } from './preview/event-bus';
+  import NoteStatus from '../../site/NoteStatus.vue';
+  import AdCenterDialog from '../ads/AdCenter.vue';
+  import AdLauncherDialog from '../ads/AdLauncher.vue';
+  import ChannelGroupSection from '../channels/ChannelGroupSection.vue';
+  import ChannelGroupMenu from '../channels/ChannelGroupMenu.vue';
+  import ChannelMenu from '../channels/ChannelMenu.vue';
+  import CustomDialog from '../../components/custom_dialog';
+  import Modal from '../../components/Modal.vue';
+  import QuickJump from '../search/QuickJump.vue';
+  import { EventBus } from '../../lib/event-bus';
 
   const unreadClasses = {
     [Conversation.UnreadState.None]: '',

@@ -1,7 +1,7 @@
 import Vue from 'vue';
 import type { Locale } from 'date-fns';
 import { enUS as dateEnUS, fr, de, es, it, hu, ru } from 'date-fns/locale';
-import enUSJson from './locales/en-US.json';
+import enUSJson from '../locales/en-US.json';
 const enUS: { [k: string]: string } = enUSJson;
 
 type PluralSuffix = 'zero' | 'one' | 'two' | 'few' | 'many' | 'other';
@@ -13,7 +13,7 @@ export type PluralKey = {
 // Ensure Webpack can resolve dynamic locale filenames (including hyphens)
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const localeContext: any = (require as any).context(
-  './locales',
+  '../locales',
   false,
   /\.json$/
 );

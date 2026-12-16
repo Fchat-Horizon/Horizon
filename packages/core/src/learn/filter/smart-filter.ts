@@ -12,8 +12,8 @@ import {
 } from '../matcher-types';
 import { SmartFilterSelection, SmartFilterSettings } from './types';
 import { Character } from '../../interfaces';
-import log from '../../helpers/log';
-import core from '../../chat/core';
+import log from '../../log';
+import core from '../../../../client/src/chat/core/core';
 
 export interface SmartFilterOpts {
   name: string;

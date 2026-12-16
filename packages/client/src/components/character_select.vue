@@ -25,10 +25,10 @@
 
 <script setup lang="ts">
   import { computed } from 'vue';
-  import { SimpleCharacter } from '../interfaces';
+  import { SimpleCharacter } from '../../../core/src/interfaces';
   import * as Utils from '../site/utils';
   import FilterableSelect from './FilterableSelect.vue';
-  import l from '../chat/localize';
+  import l from '../lib/localize';
 
   const props = defineProps<{
     // Maintaining Vue 2 backwards-compat, remove after full Vue 3 migration

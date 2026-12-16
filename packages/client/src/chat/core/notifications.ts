@@ -66,7 +66,7 @@ export default class Notifications implements Interface {
   }
 
   getOptions(conversation: Conversation, body: string, icon: string) {
-    const badge = require(`./assets/ic_notification.png`).default;
+    const badge = require(`../assets/ic_notification.png`).default;
 
     return {
       body,
@@ -198,7 +198,7 @@ export default class Notifications implements Interface {
       try {
         const src = document.createElement('source');
         src.type = `audio/${format}`;
-        src.src = require(`./assets/${sound}.${extension}`).default;
+        src.src = require(`../assets/${sound}.${extension}`).default;
         audio.appendChild(src);
       } catch (error) {
         console.warn(

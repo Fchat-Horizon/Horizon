@@ -87,7 +87,7 @@
               export NIXOS_OZONE_WL=1
 
               exec ${electron}/bin/electron \
-                "@OUT@/lib/horizon-electron/electron/app" \
+                "@OUT@/lib/horizon-electron/apps/desktop/app" \
                 --ozone-platform=wayland \
                 "$@"
               EOF
@@ -156,8 +156,8 @@
               fi
 
               # Patch electron node_modules
-              if [ -d "./electron/node_modules/.pnpm" ]; then
-                for dir in ./electron/node_modules/.pnpm/sass-embedded-linux-x64*; do
+              if [ -d "./apps/desktop/node_modules/.pnpm" ]; then
+                for dir in ./apps/desktop/node_modules/.pnpm/sass-embedded-linux-x64*; do
                   if [ -d "$dir" ]; then
                     echo "  Patching $dir"
                     chmod -R +w "$dir"

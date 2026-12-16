@@ -1,6 +1,6 @@
 import * as _ from 'lodash';
 import Axios from 'axios';
-import core from '../core';
+import core from '../core/core';
 
 export type UrlSolverCallback = (
   url: string,

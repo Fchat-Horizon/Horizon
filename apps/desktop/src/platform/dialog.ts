@@ -1,6 +1,6 @@
 import * as remote from '@electron/remote';
 
-import l from '../chat/localize';
+import l from '../../../../packages/client/src/lib/localize';
 
 function confirmOptions(
   message: string,

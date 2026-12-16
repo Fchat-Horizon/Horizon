@@ -54,7 +54,7 @@
 
 <script lang="ts">
   import Vue from 'vue';
-  import Dropdown from '../components/Dropdown.vue';
+  import Dropdown from './Dropdown.vue';
 
   export default Vue.extend({
     components: { dropdown: Dropdown },

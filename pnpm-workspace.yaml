@@ -1,7 +1,7 @@
 packages:
-  - 'electron'
+  - 'apps/desktop'
   - 'mobile'
-  - 'scss'
+  - 'packages/styles'
 
 allowBuilds:
   '@fortawesome/fontawesome-free': true

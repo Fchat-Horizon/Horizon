@@ -2568,41 +2568,44 @@
 <script lang="ts">
   import * as fs from 'fs';
   import * as path from 'path';
-  import CustomDialog from '../components/custom_dialog';
-  import Modal from '../components/Modal.vue';
-  import { Editor } from './bbcode';
-  import Tabs from '../components/tabs';
-  import { BBCodeView } from '../bbcode/view';
-  import FilterableSelect from '../components/FilterableSelect.vue';
-  import SettingsOverride from '../components/settings/SettingsOverride.vue';
-  import SettingsNumber from '../components/settings/SettingsNumber.vue';
-  import SettingsArray from '../components/settings/SettingsArray.vue';
-  import SettingsCheckbox from '../components/settings/SettingsCheckbox.vue';
-  import SettingsSelectOverride from '../components/settings/SettingsSelectOverride.vue';
-  import LocalizedText from '../components/localized_text';
-  import { UserInterfaceBBCodeParser } from '../bbcode/user-interface';
-  import { Settings as DefaultSettings } from './common';
-  import core from './core';
+  import CustomDialog from '../../components/custom_dialog';
+  import Modal from '../../components/Modal.vue';
+  import { Editor } from '../core/bbcode';
+  import Tabs from '../../components/tabs';
+  import { BBCodeView } from '../../bbcode/view';
+  import FilterableSelect from '../../components/FilterableSelect.vue';
+  import SettingsOverride from '../../components/settings/SettingsOverride.vue';
+  import SettingsNumber from '../../components/settings/SettingsNumber.vue';
+  import SettingsArray from '../../components/settings/SettingsArray.vue';
+  import SettingsCheckbox from '../../components/settings/SettingsCheckbox.vue';
+  import SettingsSelectOverride from '../../components/settings/SettingsSelectOverride.vue';
+  import LocalizedText from '../../components/localized_text';
+  import { UserInterfaceBBCodeParser } from '../../bbcode/user-interface';
+  import { Settings as DefaultSettings } from '../../lib/common';
+  import core from '../core/core';
   import {
     Settings as SettingsInterface,
     Character,
     GlobalExclusions,
     PartialSettings
-  } from './interfaces';
-  import { GeneralSettings } from './general-settings';
-  import l, { availableDisplayLanguages, setLanguage } from './localize';
-  import { formatLanguage } from './languages';
-  import { PlatformOS, SpellcheckLanguage } from './platform';
+  } from '../core/interfaces';
+  import { GeneralSettings } from '../core/general-settings';
+  import l, {
+    availableDisplayLanguages,
+    setLanguage
+  } from '../../lib/localize';
+  import { formatLanguage } from '../../lib/languages';
+  import { PlatformOS, SpellcheckLanguage } from '../../platform';
   import {
     SmartFilterSettings,
     SmartFilterSelection
-  } from '../learn/filter/types';
-  import { smartFilterTypes as smartFilterTypesOrigin } from '../learn/filter/types';
+  } from '../../../../core/src/learn/filter/types';
+  import { smartFilterTypes as smartFilterTypesOrigin } from '../../../../core/src/learn/filter/types';
   import _ from 'lodash';
-  import { matchesSmartFilters } from '../learn/filter/smart-filter';
-  import { EventBus } from './preview/event-bus';
-  import UserView from './UserView.vue';
-  import VirtualList from '../components/VirtualList.vue';
+  import { matchesSmartFilters } from '../../../../core/src/learn/filter/smart-filter';
+  import { EventBus } from '../../lib/event-bus';
+  import UserView from '../views/UserView.vue';
+  import VirtualList from '../../components/VirtualList.vue';
 
   const bbcodeParser = new UserInterfaceBBCodeParser();
 
@@ -3216,7 +3219,7 @@
             try {
               const source = document.createElement('source');
               source.type = `audio/${extension === 'mp3' ? 'mpeg' : extension}`;
-              source.src = require(`./assets/${sound}.${extension}`).default;
+              source.src = require(`../assets/${sound}.${extension}`).default;
               audio.appendChild(source);
             } catch (error) {
               console.warn(

@@ -1,8 +1,8 @@
 import * as remote from '@electron/remote';
-import log from '../../helpers/log';
+import log from '../../../../core/src/log';
 import * as fs from 'fs';
 import * as path from 'path';
-import { FisherYatesShuffle } from '../../chat/common';
+import { FisherYatesShuffle } from '../../lib/common';
 
 import { EIconUpdater } from './updater';
 

@@ -11,20 +11,20 @@
 
 import * as _ from 'lodash';
 
-import core from '../chat/core';
-import { isOwnCharacter } from '../chat/common';
+import core from '../chat/core/core';
+import { isOwnCharacter } from '../lib/common';
 import {
   Character as ComplexCharacter,
   CharacterGroup,
   Guestbook
 } from '../site/character_page/interfaces';
 import { AsyncCache } from './async-cache';
-import { Matcher, MatchReport } from './matcher';
+import { Matcher, MatchReport } from '../../../core/src/learn/matcher';
 import { PermanentIndexedStore } from './store/types';
-import { CharacterImage, SimpleCharacter } from '../interfaces';
-import { Scoring } from './matcher-types';
-import { matchesSmartFilters } from './filter/smart-filter';
-import log from '../helpers/log';
+import { CharacterImage, SimpleCharacter } from '../../../core/src/interfaces';
+import { Scoring } from '../../../core/src/learn/matcher-types';
+import { matchesSmartFilters } from '../../../core/src/learn/filter/smart-filter';
+import log from '../../../core/src/log';
 
 export interface MetaRecord {
   images: CharacterImage[] | null;

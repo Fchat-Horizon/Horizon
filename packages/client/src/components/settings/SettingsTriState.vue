@@ -19,7 +19,7 @@
 
 <script setup lang="ts">
   import { computed } from 'vue';
-  import l from '../../chat/localize';
+  import l from '../../lib/localize';
 
   interface Props {
     value?: boolean;

@@ -1,15 +1,24 @@
 {
-  "chat/Logs.vue": ["module:adm-zip"],
-  "chat/SettingsView.vue": ["global:__dirname", "module:fs", "module:path"],
-  "chat/notifications.ts": [
+  "packages/client/src/chat/core/notifications.ts": [
     "global:__dirname",
     "global:window.require",
     "module:fs",
     "module:path"
   ],
-  "learn/conversation-draft-cache.ts": ["local:electron/filesystem"],
-  "learn/dictionary/WordDefinition.vue": ["tag:webview", "type:Electron"],
-  "learn/eicon/store.ts": [
+  "packages/client/src/chat/dialogs/Logs.vue": ["module:adm-zip"],
+  "packages/client/src/chat/dialogs/SettingsView.vue": [
+    "global:__dirname",
+    "module:fs",
+    "module:path"
+  ],
+  "packages/client/src/learn/conversation-draft-cache.ts": [
+    "local:apps/desktop/src/platform/filesystem"
+  ],
+  "packages/client/src/learn/dictionary/WordDefinition.vue": [
+    "tag:webview",
+    "type:Electron"
+  ],
+  "packages/client/src/learn/eicon/store.ts": [
     "module:@electron/remote",
     "module:fs",
     "module:path"

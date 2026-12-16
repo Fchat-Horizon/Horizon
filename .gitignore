@@ -1,12 +1,12 @@
 node_modules/
 .pnpm-store/
-/electron/app
-/electron/dist
-/electron/release_artifacts
+/apps/desktop/app
+/apps/desktop/dist
+/apps/desktop/release_artifacts
 /mobile/www
 /webchat/dist
 
-/electron/adblocker.bin
+/apps/desktop/adblocker.bin
 
 .idea/
 

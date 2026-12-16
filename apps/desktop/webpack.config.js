@@ -16,7 +16,7 @@ const APP_COMMIT =
   (() => {
     try {
       return execSync('git rev-parse --short HEAD', {
-        cwd: path.resolve(__dirname, '..'),
+        cwd: path.resolve(__dirname, '../..'),
         stdio: ['ignore', 'pipe', 'ignore']
       })
         .toString()
@@ -26,7 +26,7 @@ const APP_COMMIT =
     }
   })();
 
-const nodeModulesPath = path.resolve(__dirname, '../node_modules');
+const nodeModulesPath = path.resolve(__dirname, '../../node_modules');
 
 const sharedConfig = {
   snapshot: {
@@ -37,10 +37,10 @@ const sharedConfig = {
 const mainConfig = {
     entry: {
       main: [
-        path.join(__dirname, 'main.ts'),
+        path.join(__dirname, 'src/main/main.ts'),
         path.join(__dirname, 'package.json')
       ],
-      'sync-worker': path.join(__dirname, 'services/sync/worker.ts')
+      'sync-worker': path.join(__dirname, 'src/main/services/sync/worker.ts')
     },
     output: {
       path: __dirname + '/app',
@@ -94,27 +94,27 @@ const mainConfig = {
   rendererConfig = {
     entry: {
       chat: [
-        path.join(__dirname, 'chat.ts'),
-        path.join(__dirname, 'index.html')
+        path.join(__dirname, 'src/windows/chat/chat.ts'),
+        path.join(__dirname, 'src/windows/chat/index.html')
       ],
       window: [
-        path.join(__dirname, 'window.ts'),
-        path.join(__dirname, 'window.html'),
+        path.join(__dirname, 'src/windows/frame/window.ts'),
+        path.join(__dirname, 'src/windows/frame/window.html'),
         path.join(__dirname, 'build', 'tray@2x.png')
       ],
       changelog: [
-        path.join(__dirname, 'changelog.ts'),
-        path.join(__dirname, 'changelog.html'),
+        path.join(__dirname, 'src/windows/changelog/changelog.ts'),
+        path.join(__dirname, 'src/windows/changelog/changelog.html'),
         path.join(__dirname, 'build', 'tray@2x.png')
       ],
       exporter: [
-        path.join(__dirname, 'exporter.ts'),
-        path.join(__dirname, 'exporter.html'),
+        path.join(__dirname, 'src/windows/exporter/exporter.ts'),
+        path.join(__dirname, 'src/windows/exporter/exporter.html'),
         path.join(__dirname, 'build', 'tray@2x.png')
       ],
       about: [
-        path.join(__dirname, 'about.ts'),
-        path.join(__dirname, 'about.html'),
+        path.join(__dirname, 'src/windows/about/about.ts'),
+        path.join(__dirname, 'src/windows/about/about.html'),
         path.join(__dirname, 'build', 'tray@2x.png')
       ]
     },
@@ -241,20 +241,38 @@ const mainConfig = {
         patterns: [
           {
             from: path
-              .resolve(__dirname, '..', 'assets', '**', '*')
+              .resolve(__dirname, '../..', 'assets', '**', '*')
               .replace(/\\/g, '/'),
             to: path.join('assets'),
-            context: path.resolve(__dirname, '..', 'assets')
+            context: path.resolve(__dirname, '../..', 'assets')
           },
           {
             from: path
-              .resolve(__dirname, '..', 'chat', 'sound-themes', '**', '*')
+              .resolve(
+                __dirname,
+                '../..',
+                'packages',
+                'client',
+                'src',
+                'chat',
+                'sound-themes',
+                '**',
+                '*'
+              )
               .replace(/\\/g, '/'),
             to: path.join('sound-themes'),
-            context: path.resolve(__dirname, '..', 'chat', 'sound-themes')
+            context: path.resolve(
+              __dirname,
+              '../..',
+              'packages',
+              'client',
+              'src',
+              'chat',
+              'sound-themes'
+            )
           },
           {
-            from: path.resolve(__dirname, '..', 'CHANGELOG.md'),
+            from: path.resolve(__dirname, '../..', 'CHANGELOG.md'),
             to: 'CHANGELOG.md'
           },
           {
@@ -282,7 +300,7 @@ const mainConfig = {
   };
 
 const storeWorkerEndpointConfig = _.assign(_.cloneDeep(mainConfig), {
-  entry: [path.join(__dirname, 'store-worker.ts')],
+  entry: [path.join(__dirname, 'src/workers/store-worker.ts')],
   output: {
     path: __dirname + '/app',
     filename: 'storeWorkerEndpoint.js',
@@ -324,7 +342,7 @@ const storeWorkerEndpointConfig = _.assign(_.cloneDeep(mainConfig), {
 });
 
 module.exports = function (mode) {
-  const themesDir = path.join(__dirname, '../scss/themes/chat');
+  const themesDir = path.join(__dirname, '../../packages/styles/themes/chat');
   const themes = fs.readdirSync(themesDir);
 
   // Create entry points for themes
@@ -377,8 +395,8 @@ module.exports = function (mode) {
   }
   const sharedBuildDeps = [
     __filename,
-    path.resolve(__dirname, '..', 'pnpm-lock.yaml'),
-    path.resolve(__dirname, '..', 'tsconfig.json')
+    path.resolve(__dirname, '../..', 'pnpm-lock.yaml'),
+    path.resolve(__dirname, '../..', 'tsconfig.json')
   ];
 
   mainConfig.cache = {

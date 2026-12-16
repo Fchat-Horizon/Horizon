@@ -117,13 +117,13 @@
 </template>
 
 <script lang="ts">
-  import CustomDialog from '../components/custom_dialog';
-  import Modal from '../components/Modal.vue';
-  import Tabs from '../components/tabs';
-  import VirtualList from '../components/VirtualList.vue';
-  import { Channel } from '../fchat';
-  import core from './core';
-  import l from './localize';
+  import CustomDialog from '../../components/custom_dialog';
+  import Modal from '../../components/Modal.vue';
+  import Tabs from '../../components/tabs';
+  import VirtualList from '../../components/VirtualList.vue';
+  import { Channel } from '../../../../core/src/fchat';
+  import core from '../core/core';
+  import l from '../../lib/localize';
 
   export default CustomDialog.extend({
     components: { modal: Modal, tabs: Tabs, 'virtual-list': VirtualList },

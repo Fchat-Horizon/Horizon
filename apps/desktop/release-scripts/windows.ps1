@@ -35,7 +35,7 @@ $ErrorActionPreference = "Stop"
 # * $RepoRoot: Root directory of the repository
 $RepoRoot = (git rev-parse --show-toplevel)
 # * $DistPath: Path to the distribution directory
-$DistPath = "$RepoRoot\electron\dist"
+$DistPath = "$RepoRoot\apps\desktop\dist"
 
 # Navigate to repository root
 Set-Location $RepoRoot
@@ -47,10 +47,10 @@ pnpm install --frozen-lockfile
 Remove-Item -Recurse -Force $DistPath -ErrorAction SilentlyContinue
 
 # Build the project
-Set-Location electron
+Set-Location apps\desktop
 # ! Removing 'app' and 'dist' directories to ensure a clean build
 Remove-Item -Recurse -Force app, dist -ErrorAction SilentlyContinue
-node ..\webpack production
+node ..\..\webpack production
 node build\build.mjs --os windows --format nsis --arch x64 arm64
 
 # Prepare release directory

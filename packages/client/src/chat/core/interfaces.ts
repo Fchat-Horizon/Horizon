@@ -1,11 +1,15 @@
 //tslint:disable:no-shadowed-variable
-import { Connection } from '../fchat';
+import { Connection } from '../../../../core/src/fchat';
 
-import { Channel, Character } from '../fchat/interfaces';
-import { AdManager } from './ads/ad-manager';
-import { SmartFilterSettings } from '../learn/filter/types';
+import { Channel, Character } from '../../../../core/src/fchat/interfaces';
+import { AdManager } from '../ads/ad-manager';
+import { SmartFilterSettings } from '../../../../core/src/learn/filter/types';
 import { GeneralSettings } from './general-settings';
-export { type Connection, Channel, type Character } from '../fchat/interfaces';
+export {
+  type Connection,
+  Channel,
+  type Character
+} from '../../../../core/src/fchat/interfaces';
 export const userStatuses: ReadonlyArray<Character.Status> = [
   'online',
   'looking',
@@ -18,7 +22,7 @@ export const channelModes: ReadonlyArray<Channel.Mode> = [
   'ads',
   'both'
 ];
-import { Ad } from './ads/ad-center';
+import { Ad } from '../ads/ad-center';
 
 export namespace Conversation {
   interface BaseMessage {

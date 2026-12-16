@@ -269,21 +269,21 @@
 
 <script lang="ts">
   import { format } from 'date-fns';
-  import CustomDialog from '../components/custom_dialog';
-  import FilterableSelect from '../components/FilterableSelect.vue';
-  import Modal from '../components/Modal.vue';
-  import { Keys } from '../keys';
+  import CustomDialog from '../../components/custom_dialog';
+  import FilterableSelect from '../../components/FilterableSelect.vue';
+  import Modal from '../../components/Modal.vue';
+  import { Keys } from '../../../../core/src/keys';
   import {
     characterImage,
     formatTime,
     getKey,
     messageToString
-  } from './common';
-  import core from './core';
-  import { Conversation, Logs as LogInterface } from './interfaces';
-  import l, { lp } from './localize';
-  import MessageView from './message_view';
-  import VirtualList from '../components/VirtualList.vue';
+  } from '../../lib/common';
+  import core from '../core/core';
+  import { Conversation, Logs as LogInterface } from '../core/interfaces';
+  import l, { lp } from '../../lib/localize';
+  import MessageView from '../core/message_view';
+  import VirtualList from '../../components/VirtualList.vue';
   import AdmZip from 'adm-zip';
 
   function formatDate(this: void, date: Date): string {

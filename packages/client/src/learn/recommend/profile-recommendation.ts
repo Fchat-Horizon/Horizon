@@ -1,7 +1,7 @@
 import _ from 'lodash';
 import Axios from 'axios';
 
-import { CharacterAnalysis, Matcher } from '../matcher';
+import { CharacterAnalysis, Matcher } from '../../../../core/src/learn/matcher';
 import {
   FurryPreference,
   Gender,
@@ -10,8 +10,8 @@ import {
   Scoring,
   Species,
   TagId
-} from '../matcher-types';
-import { characterImage } from '../../chat/common';
+} from '../../../../core/src/learn/matcher-types';
+import { characterImage } from '../../lib/common';
 import { ProfileCache } from '../profile-cache';
 
 export enum ProfileRecommendationLevel {

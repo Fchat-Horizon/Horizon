@@ -14,8 +14,8 @@
 
 <script lang="ts">
   import Vue from 'vue';
-  import core from './core';
-  import { Channel } from './interfaces';
+  import core from '../core/core';
+  import { Channel } from '../core/interfaces';
 
   export default Vue.extend({
     props: {

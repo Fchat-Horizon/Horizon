@@ -151,7 +151,7 @@ async function runNativeBuild(opts, targetKey) {
   console.log('Starting native build...');
 
   // * Read existing configuration from package.json
-  const packageJsonPath = path.resolve('../package.json');
+  const packageJsonPath = path.resolve('../../package.json');
   const packageJson = JSON.parse(fs.readFileSync(packageJsonPath, 'utf8'));
   const baseConfig = packageJson.build || {};
 

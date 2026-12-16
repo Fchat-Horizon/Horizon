@@ -15,5 +15,5 @@
     "resolveJsonModule": true,
     "experimentalDecorators": true
   },
-  "exclude": ["./node_modules/**", "./electron/node_modules/**"]
+  "exclude": ["./node_modules/**", "./apps/desktop/node_modules/**"]
 }

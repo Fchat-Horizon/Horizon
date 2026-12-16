@@ -40,13 +40,13 @@
   import CustomDialog from '../../components/custom_dialog';
   import LocalizedText from '../../components/localized_text';
   import Modal from '../../components/Modal.vue';
-  import { Character } from '../../fchat/interfaces';
+  import { Character } from '../../../../core/src/fchat/interfaces';
   import { AdCachedPosting } from '../../learn/ad-cache';
-  import core from '../core';
-  import { formatTime } from '../common';
-  import UserView from '../UserView.vue';
+  import core from '../core/core';
+  import { formatTime } from '../../lib/common';
+  import UserView from '../views/UserView.vue';
   import { BBCodeView } from '../../bbcode/view';
-  import l from '../localize';
+  import l from '../../lib/localize';
   import { PropType } from 'vue';
 
   export default CustomDialog.extend({

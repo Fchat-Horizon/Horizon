@@ -18,7 +18,7 @@
 </template>
 
 <script setup lang="ts">
-  import l from '../../chat/localize';
+  import l from '../../lib/localize';
 
   interface Props {
     value?: boolean;

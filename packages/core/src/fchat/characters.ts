@@ -1,10 +1,10 @@
-import core from '../chat/core';
-import { EventMessage } from '../chat/common';
-import { methods } from '../site/character_page/data_store';
+import core from '../../../client/src/chat/core/core';
+import { EventMessage } from '../../../client/src/lib/common';
+import { methods } from '../../../client/src/site/character_page/data_store';
 import { decodeHTML, emptyMap } from './common';
 import { Character as Interfaces, Connection } from './interfaces';
-import { Character as CharacterProfile } from '../site/character_page/interfaces';
-import { ProfileCache } from '../learn/profile-cache';
+import { Character as CharacterProfile } from '../../../client/src/site/character_page/interfaces';
+import { ProfileCache } from '../../../client/src/learn/profile-cache';
 import Vue from 'vue';
 
 class Character implements Interfaces.Character {

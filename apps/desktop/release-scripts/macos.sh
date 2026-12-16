@@ -16,7 +16,7 @@ fi
 
 # & Sets our paths
 REPO_ROOT="$(git rev-parse --show-toplevel)"
-DIST_PATH="$REPO_ROOT/electron/dist"
+DIST_PATH="$REPO_ROOT/apps/desktop/dist"
 
 # & Ensure we're at the root of the repo
 cd "$REPO_ROOT"
@@ -33,9 +33,9 @@ pnpm install --frozen-lockfile
 rm -rf "$DIST_PATH"
 
 # & Build the project
-cd electron
+cd apps/desktop
 rm -rf app dist
-node ../webpack production
+node ../../webpack production
 node build/build.mjs --os mac --format dmg zip --arch universal arm64 x64
 
 # & Prepare release directory

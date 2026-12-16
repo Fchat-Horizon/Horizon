@@ -53,7 +53,7 @@
 <script setup lang="ts">
   import { PropType } from 'vue';
   import InputTag from 'vue-input-tag';
-  import l from '../../chat/localize';
+  import l from '../../lib/localize';
 
   // Character overrides are additive: the effective list is the global list
   // plus the override. An empty override is therefore the same as no override,

@@ -4,9 +4,12 @@
  */
 
 import { Cache, CacheCollection } from './cache';
-import { emptyMap } from '../fchat/common';
-import { getDrafts, saveDrafts } from '../electron/filesystem';
-import core from '../chat/core';
+import { emptyMap } from '../../../core/src/fchat/common';
+import {
+  getDrafts,
+  saveDrafts
+} from '../../../../apps/desktop/src/platform/filesystem';
+import core from '../chat/core/core';
 
 /**
  * @constant

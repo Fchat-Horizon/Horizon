@@ -10,11 +10,11 @@
  */
 
 import Vue, { WatchHandler } from 'vue';
-import { CacheManager } from '../learn/cache-manager';
-import { Channels, Characters } from '../fchat';
+import { CacheManager } from '../../learn/cache-manager';
+import { Channels, Characters } from '../../../../core/src/fchat';
 import BBCodeParser from './bbcode';
-import { Settings as SettingsImpl } from './common';
-import { emptyMap, toMap } from '../fchat/common';
+import { Settings as SettingsImpl } from '../../lib/common';
+import { emptyMap, toMap } from '../../../../core/src/fchat/common';
 import Conversations from './conversations';
 import {
   Channel,
@@ -28,14 +28,14 @@ import {
   Settings,
   State as StateInterface
 } from './interfaces';
-import { AdCoordinator } from './ads/ad-coordinator';
-import { AdCenter } from './ads/ad-center';
+import { AdCoordinator } from '../ads/ad-coordinator';
+import { AdCenter } from '../ads/ad-center';
 import { GeneralSettings } from './general-settings';
-import { PlatformServices } from './platform';
-import { SiteSession } from '../site/site-session';
+import { PlatformServices } from '../../platform';
+import { SiteSession } from '../../site/site-session';
 import _ from 'lodash';
 import { preloadTeamData } from './profile_api';
-import { migrateLegacySmartFilters } from '../learn/filter/types';
+import { migrateLegacySmartFilters } from '../../../../core/src/learn/filter/types';
 
 /**
  * Helper function that converts old (pre horizon 2.5/ vanilla) character settings to a partial settings object.

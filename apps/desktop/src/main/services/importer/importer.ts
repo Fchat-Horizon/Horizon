@@ -3,17 +3,17 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { promisify } from 'util';
 // todo: maybe we should change how we import the following?
-import { Settings } from '../../../chat/common';
-import { Conversation } from '../../../chat/interfaces';
-import { isAction } from '../../../chat/slash_commands';
-import { GeneralSettings } from '../../common';
+import { Settings } from '../../../../../../packages/client/src/lib/common';
+import { Conversation } from '../../../../../../packages/client/src/chat/core/interfaces';
+import { isAction } from '../../../../../../packages/client/src/chat/core/slash_commands';
+import { GeneralSettings } from '../../../common/common';
 import {
   checkIndex,
   getLogDir,
   Message as LogMessage,
   serializeMessage,
   SettingsStore
-} from '../../filesystem';
+} from '../../../platform/filesystem';
 
 function getRoamingDir(): string | undefined {
   const appdata = process.env.APPDATA;

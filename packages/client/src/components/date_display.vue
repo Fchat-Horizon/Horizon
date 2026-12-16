@@ -5,8 +5,8 @@
 <script setup lang="ts">
   import { ref, onMounted, watch } from 'vue';
   import { formatDistanceToNow, format } from 'date-fns';
-  import core from '../chat/core';
-  import { dateLocale } from '../chat/localize';
+  import core from '../chat/core/core';
+  import { dateLocale } from '../lib/localize';
 
   interface Props {
     time?: string | number | null;

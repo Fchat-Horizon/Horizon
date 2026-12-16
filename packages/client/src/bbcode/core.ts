@@ -5,10 +5,10 @@ import {
   BBCodeTextTag
 } from './parser';
 import * as Utils from '../site/utils';
-import { default as IconView } from '../bbcode/IconView.vue';
+import { default as IconView } from './IconView.vue';
 import UrlTagView from './UrlTagView.vue';
-import { normalizeCharacterName } from '../chat/common';
-import core from '../chat/core';
+import { normalizeCharacterName } from '../lib/common';
+import core from '../chat/core/core';
 
 const urlFormat = '((?:https?|ftps?|irc)://[^\\s/$.?#"\']+\\.[^\\s"]+)';
 export const findUrlRegex = new RegExp(`(\\[url[=\\]]\\s*)?${urlFormat}`, 'gi');

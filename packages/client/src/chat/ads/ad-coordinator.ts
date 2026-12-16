@@ -20,8 +20,8 @@
  * No `navigator.locks`? Then we fall back to a local lock.
  */
 
-import log from '../../helpers/log';
-import core from '../core';
+import log from '../../../../core/src/log';
+import core from '../core/core';
 
 /**
  * Ends the turn. If the ad actually got posted, we hold on to the turn for

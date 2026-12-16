@@ -48,14 +48,14 @@
 <script lang="ts">
   import Vue from 'vue';
   import { Character } from './interfaces';
-  import { Conversation } from '../../chat/interfaces';
-  import core from '../../chat/core';
+  import { Conversation } from '../../chat/core/interfaces';
+  import core from '../../chat/core/core';
   import * as _ from 'lodash';
   import { AdCachedPosting } from '../../learn/ad-cache';
-  import MessageView from '../../chat/message_view';
+  import MessageView from '../../chat/core/message_view';
   import { BBCodeView } from '../../bbcode/view';
 
-  import { formatTime } from '../../chat/common';
+  import { formatTime } from '../../lib/common';
 
   export default Vue.extend({
     components: {

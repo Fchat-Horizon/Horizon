@@ -14,7 +14,7 @@ import * as remote from '@electron/remote';
 import fs from 'fs';
 import path from 'path';
 import log from 'electron-log';
-import l, { lp } from '../../../chat/localize';
+import l, { lp } from '../../../../../../packages/client/src/lib/localize';
 import { writeExportZip } from './export-zip';
 import type { ExportEntry } from './export-zip';
 import { createManifest, shouldIncludeSettingsFile } from './manifest';

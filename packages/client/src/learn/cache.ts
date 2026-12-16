@@ -9,7 +9,7 @@
  * @see {@link https://github.com/Fchat-Horizon/Horizon|GitHub repo}
  */
 
-import { emptyMap } from '../fchat/common';
+import { emptyMap } from '../../../core/src/fchat/common';
 
 export interface CacheCollection<RecordType> {
   [key: string]: RecordType;

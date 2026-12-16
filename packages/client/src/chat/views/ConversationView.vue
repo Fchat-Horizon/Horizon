@@ -500,43 +500,45 @@
 
 <script lang="ts">
   import Vue from 'vue';
-  import { EditorButton, EditorSelection } from '../bbcode/editor';
-  import { BBCodeView } from '../bbcode/view';
-  import Modal, { isShowing as anyDialogsShown } from '../components/Modal.vue';
-  import { Keys } from '../keys';
-  import CharacterAdView from './character/CharacterAdView.vue';
-  import { Editor } from './bbcode';
-  import CommandHelp from './CommandHelp.vue';
+  import { EditorButton, EditorSelection } from '../../bbcode/editor';
+  import { BBCodeView } from '../../bbcode/view';
+  import Modal, {
+    isShowing as anyDialogsShown
+  } from '../../components/Modal.vue';
+  import { Keys } from '../../../../core/src/keys';
+  import CharacterAdView from '../character/CharacterAdView.vue';
+  import { Editor } from '../core/bbcode';
+  import CommandHelp from '../dialogs/CommandHelp.vue';
   import {
     characterImage,
     errorToString,
     getByteLength,
     getKey
-  } from './common';
-  import ConversationSettings from './ConversationSettings.vue';
-  import ConversationAdSettings from './ads/ConversationAdSettings.vue';
-  import core from './core';
+  } from '../../lib/common';
+  import ConversationSettings from '../dialogs/ConversationSettings.vue';
+  import ConversationAdSettings from '../ads/ConversationAdSettings.vue';
+  import core from '../core/core';
   import {
     Channel,
     channelModes,
     Character,
     Conversation,
     Settings
-  } from './interfaces';
-  import l from './localize';
-  import Logs from './Logs.vue';
-  import ManageChannel from './ManageChannel.vue';
-  import MessageView from './message_view';
-  import ReportDialog from './ReportDialog.vue';
-  import { isCommand } from './slash_commands';
+  } from '../core/interfaces';
+  import l from '../../lib/localize';
+  import Logs from '../dialogs/Logs.vue';
+  import ManageChannel from '../channels/ManageChannel.vue';
+  import MessageView from '../core/message_view';
+  import ReportDialog from '../dialogs/ReportDialog.vue';
+  import { isCommand } from '../core/slash_commands';
   import UserView from './UserView.vue';
-  import CharacterChannelList from './character/CharacterChannelList.vue';
+  import CharacterChannelList from '../character/CharacterChannelList.vue';
   import * as _ from 'lodash';
-  import Dropdown from '../components/Dropdown.vue';
-  import { EventBus } from './preview/event-bus';
-  import { MemoManager } from './character/memo';
-  import { CharacterMemo } from '../site/character_page/interfaces';
-  import { UserInterfaceBBCodeParser } from '../bbcode/user-interface';
+  import Dropdown from '../../components/Dropdown.vue';
+  import { EventBus } from '../../lib/event-bus';
+  import { MemoManager } from '../character/memo';
+  import { CharacterMemo } from '../../site/character_page/interfaces';
+  import { UserInterfaceBBCodeParser } from '../../bbcode/user-interface';
 
   const UIBbcodeParser = new UserInterfaceBBCodeParser();
 

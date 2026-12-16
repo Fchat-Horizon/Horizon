@@ -282,7 +282,7 @@ input:checked {
 @font-face {
   font-family: 'OpenMoji';
   //The url is checked from the theme file, so we have to use this absolutely bonkers relative path.
-  src: url('../../../assets/fonts/OpenMoji-color-glyf_colr_0.woff2')
+  src: url('../../../../assets/fonts/OpenMoji-color-glyf_colr_0.woff2')
     format('woff2');
   unicode-range:
     U+23, U+2A, U+2D, U+30-39, U+A9, U+AE, U+200D, U+203C, U+2049, U+20E3,
@@ -332,7 +332,7 @@ input:checked {
 @font-face {
   font-family: 'Segoe UI Emoji';
   //Once again: The url is checked from the theme file, so we have to use this absolutely bonkers relative path.
-  src: url('../../../assets/fonts/OpenMoji-color-glyf_colr_0.woff2')
+  src: url('../../../../assets/fonts/OpenMoji-color-glyf_colr_0.woff2')
     format('woff2');
   //Unicode range for all 26 regional indicator characters. When valid combinations are next to one another, they render as a flag
   unicode-range: U+1F1E6-1F1FF;
@@ -340,12 +340,12 @@ input:checked {
 
 @font-face {
   font-family: 'Horizon Icons';
-  src: url('../../../assets/fonts/HorizonIcons.woff2') format('woff2');
+  src: url('../../../../assets/fonts/HorizonIcons.woff2') format('woff2');
 }
 
 @font-face {
   font-family: 'Fredoka';
-  src: url('../../../assets/fonts/Fredoka.ttf') format('truetype');
+  src: url('../../../../assets/fonts/Fredoka.ttf') format('truetype');
 }
 
 .title-font {

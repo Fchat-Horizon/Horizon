@@ -7,12 +7,12 @@ import * as electron from 'electron';
 import * as remoteMain from '@electron/remote/main';
 import log from 'electron-log'; //tslint:disable-line:match-default-export-name
 import path from 'path';
-import { GeneralSettings } from './common';
+import { GeneralSettings } from '../common/common';
 import { openURLExternally } from './main';
 import { app, DownloadItem, IpcMainEvent } from 'electron';
-import { getSafeLanguages, updateSupportedLanguages } from './language';
+import { getSafeLanguages, updateSupportedLanguages } from '../common/language';
 import { BlockerIntegration } from './blocker/blocker';
-import l from '../chat/localize';
+import l from '../../../../packages/client/src/lib/localize';
 
 /**
  * @constant
@@ -69,8 +69,8 @@ const trayIcon: string = path.join(
   <string>(
     require(
       process.platform !== 'darwin'
-        ? './build/tray.png'
-        : './build/trayTemplate.png'
+        ? '../../build/tray.png'
+        : '../../build/trayTemplate.png'
     ).default
   )
 );
@@ -82,7 +82,7 @@ const trayIcon: string = path.join(
  */
 const trayIconNotif: string = path.join(
   __dirname,
-  <string>require('./build/tray-notif.png').default
+  <string>require('../../build/tray-notif.png').default
 );
 
 /**
@@ -97,7 +97,7 @@ let tray: electron.Tray;
  */
 const pngIcon: string = path.join(
   __dirname,
-  <string>require('./build/icon.png').default
+  <string>require('../../build/icon.png').default
 );
 
 /**
@@ -106,19 +106,19 @@ const pngIcon: string = path.join(
  */
 const winIcon: string = path.join(
   __dirname,
-  <string>require('./build/icon.ico').default
+  <string>require('../../build/icon.ico').default
 );
 
 const updaterSplashHtml: string = path.join(
   __dirname,
-  <string>require('./updater-splash.html').default
+  <string>require('../windows/splash/updater-splash.html').default
 );
 
 /**
  * Badge icon path for the app icon overlay. Used for when there are new messages and numbered badges are disabled.
  */
 const badge: electron.NativeImage = electron.nativeImage.createFromPath(
-  path.join(__dirname, <string>require('./build/badge.png').default)
+  path.join(__dirname, <string>require('../../build/badge.png').default)
 );
 
 /**
@@ -128,34 +128,37 @@ const badge: electron.NativeImage = electron.nativeImage.createFromPath(
 const badges: electron.NativeImage[] = [
   electron.nativeImage.createEmpty(),
   electron.nativeImage.createFromPath(
-    path.join(__dirname, <string>require('./build/badges/1.png').default)
+    path.join(__dirname, <string>require('../../build/badges/1.png').default)
   ),
   electron.nativeImage.createFromPath(
-    path.join(__dirname, <string>require('./build/badges/2.png').default)
+    path.join(__dirname, <string>require('../../build/badges/2.png').default)
   ),
   electron.nativeImage.createFromPath(
-    path.join(__dirname, <string>require('./build/badges/3.png').default)
+    path.join(__dirname, <string>require('../../build/badges/3.png').default)
   ),
   electron.nativeImage.createFromPath(
-    path.join(__dirname, <string>require('./build/badges/4.png').default)
+    path.join(__dirname, <string>require('../../build/badges/4.png').default)
   ),
   electron.nativeImage.createFromPath(
-    path.join(__dirname, <string>require('./build/badges/5.png').default)
+    path.join(__dirname, <string>require('../../build/badges/5.png').default)
   ),
   electron.nativeImage.createFromPath(
-    path.join(__dirname, <string>require('./build/badges/6.png').default)
+    path.join(__dirname, <string>require('../../build/badges/6.png').default)
   ),
   electron.nativeImage.createFromPath(
-    path.join(__dirname, <string>require('./build/badges/7.png').default)
+    path.join(__dirname, <string>require('../../build/badges/7.png').default)
   ),
   electron.nativeImage.createFromPath(
-    path.join(__dirname, <string>require('./build/badges/8.png').default)
+    path.join(__dirname, <string>require('../../build/badges/8.png').default)
   ),
   electron.nativeImage.createFromPath(
-    path.join(__dirname, <string>require('./build/badges/9.png').default)
+    path.join(__dirname, <string>require('../../build/badges/9.png').default)
   ),
   electron.nativeImage.createFromPath(
-    path.join(__dirname, <string>require('./build/badges/9plus.png').default)
+    path.join(
+      __dirname,
+      <string>require('../../build/badges/9plus.png').default
+    )
   )
 ];
 

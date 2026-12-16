@@ -18,7 +18,7 @@ fi
 
 # & Sets our paths
 REPO_ROOT="$(git rev-parse --show-toplevel)"
-DIST_PATH="$REPO_ROOT/electron/dist"
+DIST_PATH="$REPO_ROOT/apps/desktop/dist"
 
 # & Ensure we're at the root of the repo
 cd "$REPO_ROOT"
@@ -35,7 +35,7 @@ pnpm install --frozen-lockfile
 rm -rf "$DIST_PATH"
 
 # & Build the project
-cd electron
+cd apps/desktop
 rm -rf app dist
 # Create dist directory for logging before build
 mkdir -p "$DIST_PATH"

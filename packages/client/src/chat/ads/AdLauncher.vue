@@ -156,9 +156,9 @@
   import CustomDialog from '../../components/custom_dialog';
   import LocalizedText from '../../components/localized_text';
   import Modal from '../../components/Modal.vue';
-  import core from '../core';
+  import core from '../core/core';
   import _ from 'lodash';
-  import l, { lp } from '../localize';
+  import l, { lp } from '../../lib/localize';
 
   export default CustomDialog.extend({
     components: { modal: Modal, 'localized-text': LocalizedText },

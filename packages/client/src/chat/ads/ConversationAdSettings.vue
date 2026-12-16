@@ -84,10 +84,10 @@
   import CustomDialog from '../../components/custom_dialog';
   import LocalizedText from '../../components/localized_text';
   import Modal from '../../components/Modal.vue';
-  import { Conversation } from '../interfaces';
-  import l from '../localize';
-  import { Editor } from '../bbcode';
-  import core from '../core';
+  import { Conversation } from '../core/interfaces';
+  import l from '../../lib/localize';
+  import { Editor } from '../core/bbcode';
+  import core from '../core/core';
   import _ from 'lodash';
 
   export default CustomDialog.extend({

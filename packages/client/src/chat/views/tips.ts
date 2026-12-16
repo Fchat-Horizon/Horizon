@@ -1,6 +1,6 @@
-import { FisherYatesShuffle } from './common';
-import l, { LocaleKey } from './localize';
-import core from './core';
+import { FisherYatesShuffle } from '../../lib/common';
+import l, { LocaleKey } from '../../lib/localize';
+import core from '../core/core';
 import Vue from 'vue';
 
 /**

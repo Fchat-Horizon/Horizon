@@ -8,8 +8,11 @@
 
 <script lang="ts">
   import Vue from 'vue';
-  import { MatchReport, MatchResultScores } from '../../learn/matcher';
-  import { TagId } from '../../learn/matcher-types';
+  import {
+    MatchReport,
+    MatchResultScores
+  } from '../../../../core/src/learn/matcher';
+  import { TagId } from '../../../../core/src/learn/matcher-types';
 
   export default Vue.extend({
     components: {},

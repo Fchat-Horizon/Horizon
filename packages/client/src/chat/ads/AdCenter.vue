@@ -75,10 +75,10 @@
 <script lang="ts">
   import CustomDialog from '../../components/custom_dialog';
   import Modal from '../../components/Modal.vue';
-  import { Conversation } from '../interfaces';
-  import l from '../localize';
-  import { Editor } from '../bbcode';
-  import core from '../core';
+  import { Conversation } from '../core/interfaces';
+  import l from '../../lib/localize';
+  import { Editor } from '../core/bbcode';
+  import core from '../core/core';
   import InputTag from 'vue-input-tag';
   import { Ad } from './ad-center';
   import _ from 'lodash';

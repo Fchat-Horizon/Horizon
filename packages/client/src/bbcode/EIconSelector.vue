@@ -263,12 +263,12 @@
 <script lang="ts">
   import draggable from 'vuedraggable';
   import { EIconStore } from '../learn/eicon/store';
-  import core from '../chat/core';
+  import core from '../chat/core/core';
   import modal from '../components/Modal.vue';
   import CustomDialog from '../components/custom_dialog';
   import LocalizedText from '../components/localized_text';
-  import l from '../chat/localize';
-  import { EventBus } from '../chat/preview/event-bus';
+  import l from '../lib/localize';
+  import { EventBus } from '../lib/event-bus';
 
   function debounce<T>(
     func: (this: T, ...args: any) => void,

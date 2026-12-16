@@ -12,10 +12,10 @@
 import throat from 'throat';
 import * as _ from 'lodash';
 
-import log from '../../helpers/log';
+import log from '../../../../core/src/log';
 
-import core from '../core';
-import { Conversation } from '../interfaces';
+import core from '../core/core';
+import { Conversation } from '../core/interfaces';
 import ChannelConversation = Conversation.ChannelConversation;
 type Timer = ReturnType<typeof setTimeout>;
 

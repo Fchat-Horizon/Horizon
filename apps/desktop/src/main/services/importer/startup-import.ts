@@ -1,10 +1,10 @@
 import * as remote from '@electron/remote';
 import fs from 'node:fs';
 import { ipcRenderer } from 'electron';
-import l, { lp } from '../../../chat/localize';
+import l, { lp } from '../../../../../../packages/client/src/lib/localize';
 import * as VanillaImporter from './vanilla-importer';
 import { SlimcatImporter } from '../index';
-import { GeneralSettings } from '../../common';
+import { GeneralSettings } from '../../../common/common';
 
 type ImporterHint = 'auto' | 'vanilla' | 'advanced' | 'slimcat' | undefined;
 

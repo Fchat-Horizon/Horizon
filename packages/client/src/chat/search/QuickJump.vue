@@ -87,11 +87,11 @@
 
 <script lang="ts">
   import Vue from 'vue';
-  import { getKey } from './common';
-  import core from './core';
-  import { Conversation } from './interfaces';
-  import { Keys } from '../keys';
-  import l, { lp } from './localize';
+  import { getKey } from '../../lib/common';
+  import core from '../core/core';
+  import { Conversation } from '../core/interfaces';
+  import { Keys } from '../../../../core/src/keys';
+  import l, { lp } from '../../lib/localize';
 
   interface SearchResult {
     key: string;

@@ -309,35 +309,49 @@
   import * as fs from 'fs';
   import * as path from 'path';
   import Vue from 'vue';
-  import Chat from '../chat/Chat.vue';
-  import { characterImage, Settings } from '../chat/common';
-  import core from '../chat/core';
-  import l from '../chat/localize';
-  import Logs from '../chat/Logs.vue';
-  import SettingsView from '../chat/SettingsView.vue';
-  import UITest from '../chat/UITest.vue';
-  import Socket from '../chat/WebSocket';
-  import Modal from '../components/Modal.vue';
-  import Toast from '../components/Toast.vue';
-  import { toasts, showToast, updateToast, dismissToast } from '../chat/toast';
-  import { SimpleCharacter } from '../interfaces';
-  import CharacterPage from '../site/character_page/character_page.vue';
+  import Chat from '../../../../../packages/client/src/chat/views/Chat.vue';
+  import {
+    characterImage,
+    Settings
+  } from '../../../../../packages/client/src/lib/common';
+  import core from '../../../../../packages/client/src/chat/core/core';
+  import l from '../../../../../packages/client/src/lib/localize';
+  import Logs from '../../../../../packages/client/src/chat/dialogs/Logs.vue';
+  import SettingsView from '../../../../../packages/client/src/chat/dialogs/SettingsView.vue';
+  import UITest from '../../../../../packages/client/src/chat/views/UITest.vue';
+  import Socket from '../../../../../packages/client/src/chat/core/WebSocket';
+  import Modal from '../../../../../packages/client/src/components/Modal.vue';
+  import Toast from '../../../../../packages/client/src/components/Toast.vue';
+  import {
+    toasts,
+    showToast,
+    updateToast,
+    dismissToast
+  } from '../../../../../packages/client/src/lib/toast';
+  import { SimpleCharacter } from '../../../../../packages/core/src/interfaces';
+  import CharacterPage from '../../../../../packages/client/src/site/character_page/character_page.vue';
   import WordDefinition, {
     DictionaryMode
-  } from '../learn/dictionary/WordDefinition.vue';
-  import ProfileAnalysis from '../learn/recommend/ProfileAnalysis.vue';
-  import { defaultHost, GeneralSettings } from './common';
-  import { requestApiTicket, sharedTicketProvider } from './api-ticket';
-  import { fixLogs } from './filesystem';
-  import { SlimcatImporter } from './services';
+  } from '../../../../../packages/client/src/learn/dictionary/WordDefinition.vue';
+  import ProfileAnalysis from '../../../../../packages/client/src/learn/recommend/ProfileAnalysis.vue';
+  import { defaultHost, GeneralSettings } from '../../common/common';
+  import {
+    requestApiTicket,
+    sharedTicketProvider
+  } from '../../common/api-ticket';
+  import { fixLogs } from '../../platform/filesystem';
+  import { SlimcatImporter } from '../../main/services';
   import _ from 'lodash';
-  import { EventBus, OpenSettingsMenuEvent } from '../chat/preview/event-bus';
+  import {
+    EventBus,
+    OpenSettingsMenuEvent
+  } from '../../../../../packages/client/src/lib/event-bus';
 
-  import BBCodeTester from '../bbcode/Tester.vue';
-  import { BBCodeView } from '../bbcode/view';
-  import { EIconStore } from '../learn/eicon/store';
-  import { SecureStore } from './secure-store';
-  import { ProfileViewerGalleryType } from '../site/utils';
+  import BBCodeTester from '../../../../../packages/client/src/bbcode/Tester.vue';
+  import { BBCodeView } from '../../../../../packages/client/src/bbcode/view';
+  import { EIconStore } from '../../../../../packages/client/src/learn/eicon/store';
+  import { SecureStore } from '../../platform/secure-store';
+  import { ProfileViewerGalleryType } from '../../../../../packages/client/src/site/utils';
 
   const webContents = remote.getCurrentWebContents();
   const parent = remote.getCurrentWindow().webContents;

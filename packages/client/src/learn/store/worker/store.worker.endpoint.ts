@@ -1,5 +1,5 @@
 import _ from 'lodash';
-// import log from '../../../helpers/log';
+// import log from '../../../../../core/src/log';
 
 import { IndexedStore } from '../indexed';
 import { IndexedRequest, ProfileStoreCommand } from './types';

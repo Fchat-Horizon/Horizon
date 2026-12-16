@@ -94,7 +94,7 @@ function generateEnvVars(targetKey) {
 
 // * Generate volume mappings for Docker command
 function generateVolumeMappings(project) {
-  const rootDir = path.resolve(process.cwd(), '..');
+  const rootDir = path.resolve(process.cwd(), '../..');
   const volumes = [
     `-v ${process.cwd()}:/project`,
     `-v ${process.cwd()}/node_modules:/project/node_modules`,

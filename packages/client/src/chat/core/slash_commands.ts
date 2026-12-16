@@ -1,6 +1,6 @@
 import core from './core';
 import { Character, Conversation, userStatuses } from './interfaces';
-import l, { LocaleKey } from './localize';
+import l, { LocaleKey } from '../../lib/localize';
 import ChannelConversation = Conversation.ChannelConversation;
 import PrivateConversation = Conversation.PrivateConversation;
 

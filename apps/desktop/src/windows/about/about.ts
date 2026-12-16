@@ -1,8 +1,8 @@
-import { initLogLevel } from './logging';
+import { initLogLevel } from '../../common/logging';
 import * as qs from 'querystring';
 import log from 'electron-log'; //tslint:disable-line:match-default-export-name
 
-import { GeneralSettings } from './common';
+import { GeneralSettings } from '../../common/common';
 import About from './About.vue';
 import Vue from 'vue';
 

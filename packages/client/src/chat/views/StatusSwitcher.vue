@@ -48,16 +48,19 @@
 </template>
 
 <script lang="ts">
-  import CustomDialog from '../components/custom_dialog';
-  import Dropdown from '../components/Dropdown.vue';
-  import Modal from '../components/Modal.vue';
-  import { Editor } from './bbcode';
-  import { getByteLength } from './common';
-  import core from './core';
-  import { Character, userStatuses } from './interfaces';
-  import l from './localize';
+  import CustomDialog from '../../components/custom_dialog';
+  import Dropdown from '../../components/Dropdown.vue';
+  import Modal from '../../components/Modal.vue';
+  import { Editor } from '../core/bbcode';
+  import { getByteLength } from '../../lib/common';
+  import core from '../core/core';
+  import { Character, userStatuses } from '../core/interfaces';
+  import l from '../../lib/localize';
   import { getStatusIcon } from './UserView.vue';
-  import StatusPicker, { capHistory, normalize } from './StatusPicker.vue';
+  import StatusPicker, {
+    capHistory,
+    normalize
+  } from '../dialogs/StatusPicker.vue';
   import * as _ from 'lodash';
 
   export default CustomDialog.extend({

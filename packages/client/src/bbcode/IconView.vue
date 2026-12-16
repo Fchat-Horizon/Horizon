@@ -21,10 +21,10 @@
 
 <script lang="ts">
   import Vue, { PropType } from 'vue';
-  import { EventBus } from '../chat/preview/event-bus';
+  import { EventBus } from '../lib/event-bus';
   import * as Utils from '../site/utils';
-  import { characterImage, normalizeCharacterName } from '../chat/common';
-  import { Character } from '../fchat';
+  import { characterImage, normalizeCharacterName } from '../lib/common';
+  import { Character } from '../../../core/src/fchat';
 
   export default Vue.extend({
     props: {

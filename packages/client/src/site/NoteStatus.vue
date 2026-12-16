@@ -37,9 +37,9 @@
 <script lang="ts">
   import _ from 'lodash';
   import Vue from 'vue';
-  import core from '../chat/core';
-  import { EventBus } from '../chat/preview/event-bus';
-  import l from '../chat/localize';
+  import core from '../chat/core/core';
+  import { EventBus } from '../lib/event-bus';
+  import l from '../lib/localize';
 
   interface ReportState {
     type: string;

@@ -9,7 +9,7 @@
  * @see {@link https://github.com/Fchat-Horizon/Horizon|GitHub repo}
  */
 
-import type { GeneralSettings } from '../common';
+import type { GeneralSettings } from '../../common/common';
 import type { ExportManifest } from './exporter/manifest';
 import type { BackupCharacterInfo } from './importer/backup-import';
 import type { VanillaContext } from './importer/vanilla-importer';

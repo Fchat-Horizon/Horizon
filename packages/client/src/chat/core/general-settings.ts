@@ -1,4 +1,4 @@
-import { ProfileViewerGalleryType } from '../site/utils';
+import { ProfileViewerGalleryType } from '../../site/utils';
 
 export type ColorblindMode =
   | 'none'

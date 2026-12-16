@@ -44,7 +44,7 @@ import {
   resolveLogDirectory,
   toStoredLogDirectory
 } from './portable';
-import { initLogLevel, setLogLevel } from './logging';
+import { initLogLevel, setLogLevel } from '../common/logging';
 import * as electron from 'electron';
 
 import log from 'electron-log'; //tslint:disable-line:match-default-export-name
@@ -52,8 +52,8 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { execFile, execFileSync, execSync, spawn } from 'child_process';
 // import * as url from 'url';
-import l from '../chat/localize';
-import { defaultHost, GeneralSettings } from './common';
+import l from '../../../../packages/client/src/lib/localize';
+import { defaultHost, GeneralSettings } from '../common/common';
 // import BrowserWindow = electron.BrowserWindow;
 import MenuItemConstructorOptions = electron.MenuItemConstructorOptions;
 import * as _ from 'lodash';
@@ -64,14 +64,14 @@ import { Event } from 'electron/main';
 import { autoUpdater, UpdateCheckResult } from 'electron-updater';
 import Axios from 'axios';
 import { registerPreviewPageFetch } from './preview-page-fetch';
-import { ProfileViewerGalleryType } from '../site/utils';
-import { getSafeLanguages } from './language';
+import { ProfileViewerGalleryType } from '../../../../packages/client/src/site/utils';
+import { getSafeLanguages } from '../common/language';
 import {
   cancelSyncJobs,
   hasSyncJobs,
   registerSyncJobHandlers
 } from './services/sync/main-jobs';
-import { registerApiTicketProvider } from './api-ticket';
+import { registerApiTicketProvider } from '../common/api-ticket';
 
 const configuredSessions = new WeakSet<electron.Session>();
 

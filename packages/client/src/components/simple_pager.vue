@@ -48,7 +48,7 @@
 <script lang="ts">
   import cloneDeep = require('lodash/cloneDeep'); //tslint:disable-line:no-require-imports
   import Vue from 'vue';
-  import l from '../chat/localize';
+  import l from '../lib/localize';
 
   type ParamDictionary = { [key: string]: number | undefined };
   interface RouteParams {

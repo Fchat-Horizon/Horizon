@@ -1,13 +1,13 @@
 import { isToday, format } from 'date-fns';
 import { dateLocale } from './localize';
-import { Keys } from '../keys';
+import { Keys } from '../../../core/src/keys';
 import {
   AvailableSort,
   Character,
   Conversation,
   Settings as ISettings
-} from './interfaces';
-import core from './core';
+} from '../chat/core/interfaces';
+import core from '../chat/core/core';
 
 export function normalizeCharacterName(
   this: any | never,

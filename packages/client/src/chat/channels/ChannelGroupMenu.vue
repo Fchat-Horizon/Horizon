@@ -20,12 +20,12 @@
 
 <script lang="ts">
   import Vue from 'vue';
-  import { Conversation } from './interfaces';
+  import { Conversation } from '../core/interfaces';
   import CustomContextMenu, {
     ContextMenuItemProps
-  } from '../components/CustomContextMenu.vue';
-  import l from './localize';
-  import core from './core';
+  } from '../../components/CustomContextMenu.vue';
+  import l from '../../lib/localize';
+  import core from '../core/core';
 
   export default Vue.extend({
     name: 'ChannelGroupMenu',

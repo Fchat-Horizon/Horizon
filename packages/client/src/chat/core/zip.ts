@@ -1,4 +1,4 @@
-import { getByteLength } from './common';
+import { getByteLength } from '../../lib/common';
 
 let crcTable!: number[];
 

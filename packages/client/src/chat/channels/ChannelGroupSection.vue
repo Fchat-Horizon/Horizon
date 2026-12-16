@@ -116,14 +116,14 @@
 <script lang="ts">
   import Sortable from 'sortablejs'; // tslint:disable-line:no-require-imports
   import Vue, { PropType } from 'vue';
-  import core from './core';
+  import core from '../core/core';
   import {
     endChannelDragging,
     setActiveDropZone,
     startChannelDragging
   } from './channelDragDropHighlight';
-  import { Conversation } from './interfaces';
-  import l from './localize';
+  import { Conversation } from '../core/interfaces';
+  import l from '../../lib/localize';
 
   const unreadClasses = {
     [Conversation.UnreadState.None]: '',

@@ -16,7 +16,7 @@ fi
 
 # & Sets our paths
 REPO_ROOT="$(git rev-parse --show-toplevel)"
-DIST_PATH="$REPO_ROOT/electron/dist/"
+DIST_PATH="$REPO_ROOT/apps/desktop/dist/"
 
 # & Ensure we're at the root of the repo
 cd "$REPO_ROOT"
@@ -33,9 +33,9 @@ pnpm install --frozen-lockfile
 rm -rf "$DIST_PATH"
 
 # & Build the project
-cd electron
+cd apps/desktop
 rm -rf app dist
-node ../webpack production
+node ../../webpack production
 node build/build.mjs --os linux --format deb tar.gz AppImage rpm --arch x64 arm64
 
 # & Prepare release directory
@@ -48,4 +48,4 @@ cp "$DIST_PATH"/*.rpm "$RELEASE_PATH"/ 2>/dev/null || true
 cp "$DIST_PATH"/*.AppImage "$RELEASE_PATH"/ 2>/dev/null || true
 cp "$DIST_PATH"/latest*.yml "$RELEASE_PATH"/ 2>/dev/null || true
 cp "$DIST_PATH"/*.blockmap "$RELEASE_PATH"/ 2>/dev/null || true
-bash "$REPO_ROOT/electron/release-scripts/linux-portable.sh" "$DIST_PATH" "$RELEASE_PATH"
+bash "$REPO_ROOT/apps/desktop/release-scripts/linux-portable.sh" "$DIST_PATH" "$RELEASE_PATH"

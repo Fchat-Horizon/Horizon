@@ -1,5 +1,5 @@
-import { GeneralSettings } from './general-settings';
-import { MediaFrame, MediaFrameEvents } from './preview/media-frame';
+import { GeneralSettings } from './chat/core/general-settings';
+import { MediaFrame, MediaFrameEvents } from './chat/preview/media-frame';
 
 export interface DirectoryPickerOptions {
   defaultPath?: string;

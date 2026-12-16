@@ -283,14 +283,14 @@
 
 <script lang="ts">
   import Vue from 'vue';
-  import Tabs from '../components/tabs';
-  import core from './core';
-  import { Channel, Character, Conversation } from './interfaces';
-  import l, { lp } from './localize';
+  import Tabs from '../../components/tabs';
+  import core from '../core/core';
+  import { Channel, Character, Conversation } from '../core/interfaces';
+  import l, { lp } from '../../lib/localize';
   import Sidebar from './Sidebar.vue';
   import UserView from './UserView.vue';
-  import characterPage from '../site/character_page/character_page.vue';
-  import { profileLink } from './common';
+  import characterPage from '../../site/character_page/character_page.vue';
+  import { profileLink } from '../../lib/common';
   import {
     genderOptions as builtInGenderOptions,
     filterByName,
@@ -299,10 +299,10 @@
     sortMembers
   } from './memberFilters';
   import { computeGenderPreferenceBuckets } from './memberFilters';
-  import Dropdown from '../components/Dropdown.vue';
-  import VirtualList from '../components/VirtualList.vue';
-  import { isFilteredByChatGender } from '../learn/filter/smart-filter';
-  import { EventBus } from './preview/event-bus';
+  import Dropdown from '../../components/Dropdown.vue';
+  import VirtualList from '../../components/VirtualList.vue';
+  import { isFilteredByChatGender } from '../../../../core/src/learn/filter/smart-filter';
+  import { EventBus } from '../../lib/event-bus';
 
   // the friends and "all" views are three sections with headers between them,
   // and VirtualList takes one flat array, so headers become rows of their own

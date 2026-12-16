@@ -62,12 +62,12 @@
 </template>
 <script lang="ts">
   import Vue from 'vue';
-  import core from '../../chat/core';
+  import core from '../../chat/core/core';
   import {
     ProfileRecommendation,
     ProfileRecommendationAnalyzer
   } from './profile-recommendation';
-  import { CharacterAnalysis } from '../matcher';
+  import { CharacterAnalysis } from '../../../../core/src/learn/matcher';
   import { methods } from '../../site/character_page/data_store';
 
   export default Vue.extend({

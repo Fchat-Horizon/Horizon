@@ -96,11 +96,11 @@
     ]
   },
   "scripts": {
-    "webpack:dev": "node -e \"require('fs').mkdirSync('dist', {recursive: true})\" && node ../webpack development",
-    "webpack:prod": "node -e \"require('fs').mkdirSync('dist', {recursive: true})\" && node ../webpack production",
+    "webpack:dev": "node -e \"require('fs').mkdirSync('dist', {recursive: true})\" && node ../../webpack development",
+    "webpack:prod": "node -e \"require('fs').mkdirSync('dist', {recursive: true})\" && node ../../webpack production",
     "build": "pnpm run webpack:dev",
     "build:dist": "pnpm run webpack:prod",
-    "watch": "node ../webpack watch",
+    "watch": "node ../../webpack watch",
     "start": "electron app",
     "typecheck": "tsc -p tsconfig-main.json --noEmit && tsc -p tsconfig-renderer.json --noEmit",
     "startDebugMain": "ELECTRON_ENABLE_LOGGING=1 electron --serve --inspect-brk=9229 .",

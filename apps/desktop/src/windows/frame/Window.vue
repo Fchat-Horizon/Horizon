@@ -162,12 +162,15 @@
   import * as path from 'path';
   import * as url from 'url';
   import Vue from 'vue';
-  import l from '../chat/localize';
-  import { GeneralSettings } from './common';
-  import { getSafeLanguages, updateSupportedLanguages } from './language';
+  import l from '../../../../../packages/client/src/lib/localize';
+  import { GeneralSettings } from '../../common/common';
+  import {
+    getSafeLanguages,
+    updateSupportedLanguages
+  } from '../../common/language';
   import log from 'electron-log';
-  import { setLogLevel } from './logging';
-  import { Dialog } from './dialog';
+  import { setLogLevel } from '../../common/logging';
+  import { Dialog } from '../../platform/dialog';
 
   const browserWindow = remote.getCurrentWindow();
 

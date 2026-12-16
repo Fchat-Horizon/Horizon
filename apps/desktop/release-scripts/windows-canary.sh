@@ -1,6 +1,6 @@
 #!/bin/bash -ex
 
-DIST_PATH="${HOME}/fchat-rising/electron/dist"
+DIST_PATH="${HOME}/fchat-rising/apps/desktop/dist"
 
 export NODE_OPTIONS=--openssl-legacy-provider
 
@@ -11,7 +11,7 @@ pnpm
 
 rm -rf "${DIST_PATH}"
 
-cd electron
+cd apps/desktop
 rm -rf app
 pnpm build
 node pack.js

@@ -19,7 +19,7 @@ Copy the portable folders instead of zipping them, for CI artifacts that GitHub
 already zips.
 
 .EXAMPLE
-.\windows-portable.ps1 -DistPath "C:\Horizon\electron\dist" -ReleasePath "C:\release"
+.\windows-portable.ps1 -DistPath "C:\Horizon\apps\desktop\dist" -ReleasePath "C:\release"
 #>
 
 Param(

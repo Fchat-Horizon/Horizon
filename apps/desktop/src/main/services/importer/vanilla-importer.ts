@@ -9,7 +9,7 @@
 
 import * as fs from 'fs';
 import * as path from 'path';
-import { GeneralSettings } from '../../common';
+import { GeneralSettings } from '../../../common/common';
 
 /**
  * Type of data being imported from vanilla F-Chat clients.

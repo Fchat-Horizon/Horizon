@@ -2,17 +2,19 @@ import * as remote from '@electron/remote';
 import * as fs from 'fs';
 import * as path from 'path';
 import { promisify } from 'util';
-import { Message as MessageImpl } from '../chat/common';
-import core, { GLOBAL_SETTINGS_CHARACTER } from '../chat/core';
-import { emptyMap } from '../fchat/common';
+import { Message as MessageImpl } from '../../../../packages/client/src/lib/common';
+import core, {
+  GLOBAL_SETTINGS_CHARACTER
+} from '../../../../packages/client/src/chat/core/core';
+import { emptyMap } from '../../../../packages/core/src/fchat/common';
 import {
   Character,
   Conversation,
   Logs as Logging,
   Settings
-} from '../chat/interfaces';
-import l from '../chat/localize';
-import { isFilesystemArtifact } from './services/log-backup';
+} from '../../../../packages/client/src/chat/core/interfaces';
+import l from '../../../../packages/client/src/lib/localize';
+import { isFilesystemArtifact } from '../main/services/log-backup';
 
 const dayMs = 86400000;
 const read = promisify(fs.read);

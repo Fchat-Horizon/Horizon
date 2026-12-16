@@ -1,5 +1,9 @@
 import axios, { AxiosError, AxiosResponse } from 'axios';
-import { InlineDisplayMode, Settings, SimpleCharacter } from '../interfaces';
+import {
+  InlineDisplayMode,
+  Settings,
+  SimpleCharacter
+} from '../../../core/src/interfaces';
 
 type FlashMessageType = 'info' | 'success' | 'warning' | 'danger';
 type FlashMessageImpl = (type: FlashMessageType, message: string) => void;

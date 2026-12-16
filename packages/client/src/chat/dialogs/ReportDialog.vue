@@ -21,14 +21,14 @@
 </template>
 
 <script lang="ts">
-  import { BBCodeElement } from '../bbcode/core';
-  import CustomDialog from '../components/custom_dialog';
-  import Modal from '../components/Modal.vue';
-  import BBCodeParser from './bbcode';
-  import { errorToString, messageToString } from './common';
-  import core from './core';
-  import { Character, Conversation } from './interfaces';
-  import l from './localize';
+  import { BBCodeElement } from '../../bbcode/core';
+  import CustomDialog from '../../components/custom_dialog';
+  import Modal from '../../components/Modal.vue';
+  import BBCodeParser from '../core/bbcode';
+  import { errorToString, messageToString } from '../../lib/common';
+  import core from '../core/core';
+  import { Character, Conversation } from '../core/interfaces';
+  import l from '../../lib/localize';
 
   export default CustomDialog.extend({
     components: { modal: Modal },

@@ -23,12 +23,16 @@
 
 <script lang="ts">
   import Vue, { PropType } from 'vue';
-  import { CharacterInfotag, Infotag, InfotagGroup } from '../../interfaces';
+  import {
+    CharacterInfotag,
+    Infotag,
+    InfotagGroup
+  } from '../../../../core/src/interfaces';
   import { Store } from './data_store';
   import InfotagView from './infotag.vue';
-  import { MatchReport } from '../../learn/matcher';
+  import { MatchReport } from '../../../../core/src/learn/matcher';
   import { Character } from './interfaces';
-  import l from '../../chat/localize';
+  import l from '../../lib/localize';
 
   export default Vue.extend({
     components: { infotag: InfotagView },

@@ -127,12 +127,12 @@
 
 <script lang="ts">
   import CustomDialog from '../../components/custom_dialog';
-  import core from '../../chat/core';
+  import core from '../../chat/core/core';
   import Modal from '../../components/Modal.vue';
   import * as Utils from '../utils';
   import { methods } from './data_store';
   import { Character, Friend, FriendRequest } from './interfaces';
-  import l from './../../chat/localize';
+  import l from '../../lib/localize';
   import { PropType } from 'vue';
 
   export default CustomDialog.extend({

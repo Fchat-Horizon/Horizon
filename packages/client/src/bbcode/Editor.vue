@@ -188,16 +188,16 @@
   import _ from 'lodash';
   import Vue from 'vue';
   import { mixin as clickaway } from 'vue-clickaway';
-  import { getKey } from '../chat/common';
-  import { Keys } from '../keys';
+  import { getKey } from '../lib/common';
+  import { Keys } from '../../../core/src/keys';
   import { BBCodeElement, CoreBBCodeParser, urlRegex } from './core';
-  import core from '../chat/core';
+  import core from '../chat/core/core';
   import { defaultButtons, EditorButton, EditorSelection } from './editor';
   import { BBCodeParser } from './parser';
   import { default as IconView } from './IconView.vue';
   import { default as EIconSelector } from './EIconSelector.vue';
   import Modal from '../components/Modal.vue';
-  import l from '../chat/localize';
+  import l from '../lib/localize';
 
   export default Vue.extend({
     components: {

@@ -1,5 +1,5 @@
 import _ from 'lodash';
-import log from '../helpers/log';
+import log from '../../../core/src/log';
 import throat from 'throat';
 import { NoteChecker } from './note-checker';
 import {
@@ -7,7 +7,7 @@ import {
   HttpResponse,
   HttpService,
   HttpSession
-} from '../chat/platform';
+} from '../platform';
 
 const SITE_URL = 'https://www.f-list.net';
 

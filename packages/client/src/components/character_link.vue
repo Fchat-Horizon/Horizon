@@ -9,9 +9,9 @@
 
 <script lang="ts">
   import Vue from 'vue';
-  import { SimpleCharacter } from '../interfaces';
+  import { SimpleCharacter } from '../../../core/src/interfaces';
   import * as Utils from '../site/utils';
-  import l from '../chat/localize';
+  import l from '../lib/localize';
 
   export default Vue.extend({
     props: {

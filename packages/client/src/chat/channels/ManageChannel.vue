@@ -81,14 +81,14 @@
 </template>
 
 <script lang="ts">
-  import CustomDialog from '../components/custom_dialog';
-  import Modal from '../components/Modal.vue';
-  import { Editor } from './bbcode';
-  import { getByteLength } from './common';
-  import core from './core';
-  import { Channel, Character, channelModes } from './interfaces';
-  import l from './localize';
-  import UserView from './UserView.vue';
+  import CustomDialog from '../../components/custom_dialog';
+  import Modal from '../../components/Modal.vue';
+  import { Editor } from '../core/bbcode';
+  import { getByteLength } from '../../lib/common';
+  import core from '../core/core';
+  import { Channel, Character, channelModes } from '../core/interfaces';
+  import l from '../../lib/localize';
+  import UserView from '../views/UserView.vue';
 
   const isPublicChannel = (channel: Channel): boolean =>
     core.channels.openRooms[channel.id] !== undefined;

@@ -232,19 +232,19 @@
 </template>
 
 <script setup lang="ts">
-  import log from '../../helpers/log';
+  import log from '../../../../core/src/log';
   import { onUnmounted, ref, watch } from 'vue';
-  import { CharacterImage } from '../../interfaces';
+  import { CharacterImage } from '../../../../core/src/interfaces';
   import * as Utils from '../utils';
   import { methods } from './data_store';
   import { Character } from './interfaces';
-  import core from '../../chat/core';
+  import core from '../../chat/core/core';
   import _ from 'lodash';
-  import l from '../../chat/localize';
-  import { Keys } from '../../keys';
-  import { getKey } from '../../chat/common';
+  import l from '../../lib/localize';
+  import { Keys } from '../../../../core/src/keys';
+  import { getKey } from '../../lib/common';
   import { ProfileViewerGalleryType } from '../utils';
-  import { EventBus } from '../../chat/preview/event-bus';
+  import { EventBus } from '../../lib/event-bus';
 
   const props = defineProps<{
     character: Character;

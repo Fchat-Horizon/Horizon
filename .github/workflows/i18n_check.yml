@@ -5,11 +5,11 @@ on:
     branches:
       - development
     paths:
-      - 'chat/locales/*.json'
+      - 'packages/client/src/locales/*.json'
       - 'scripts/i18n-check.js'
   pull_request:
     paths:
-      - 'chat/locales/*.json'
+      - 'packages/client/src/locales/*.json'
       - 'scripts/i18n-check.js'
 
 permissions:

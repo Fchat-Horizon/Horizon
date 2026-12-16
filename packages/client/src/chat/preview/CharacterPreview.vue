@@ -137,7 +137,7 @@
 
 <script lang="ts">
   import Vue from 'vue';
-  import core from '../core';
+  import core from '../core/core';
   import { methods } from '../../site/character_page/data_store';
   import { Character as ComplexCharacter } from '../../site/character_page/interfaces';
   import {
@@ -145,13 +145,13 @@
     Matcher,
     MatchReport,
     Score
-  } from '../../learn/matcher';
-  import { Character as CharacterStatus } from '../../fchat';
-  import { getStatusClasses, StatusClasses } from '../UserView.vue';
+  } from '../../../../core/src/learn/matcher';
+  import { Character as CharacterStatus } from '../../../../core/src/fchat';
+  import { getStatusClasses, StatusClasses } from '../views/UserView.vue';
   import * as _ from 'lodash';
   import { AdCachedPosting } from '../../learn/ad-cache';
   import { ProfileCache } from '../../learn/profile-cache';
-  import { formatTime } from '../common';
+  import { formatTime } from '../../lib/common';
   import * as Utils from '../../site/utils';
   import MatchTags from './MatchTags.vue';
   import {
@@ -162,18 +162,18 @@
     Species,
     SubDomRole,
     TagId
-  } from '../../learn/matcher-types';
+  } from '../../../../core/src/learn/matcher-types';
   import { truncateBBCode } from '../../bbcode/parser';
   import { BBCodeView } from '../../bbcode/view';
-  import { EventBus } from './event-bus';
-  import { Character, CustomKink } from '../../interfaces';
+  import { EventBus } from '../../lib/event-bus';
+  import { Character, CustomKink } from '../../../../core/src/interfaces';
   import {
     matchesSmartFilters,
     testSmartFilters
-  } from '../../learn/filter/smart-filter';
-  import { smartFilterTypes } from '../../learn/filter/types';
-  import { Conversation } from '../interfaces';
-  import MessageView from '../message_view';
+  } from '../../../../core/src/learn/filter/smart-filter';
+  import { smartFilterTypes } from '../../../../core/src/learn/filter/types';
+  import { Conversation } from '../core/interfaces';
+  import MessageView from '../core/message_view';
 
   interface CustomKinkWithScore extends CustomKink {
     score: number;

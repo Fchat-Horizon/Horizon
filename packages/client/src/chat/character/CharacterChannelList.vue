@@ -32,10 +32,10 @@
   import * as _ from 'lodash';
   import CustomDialog from '../../components/custom_dialog';
   import Modal from '../../components/Modal.vue';
-  import { Character } from '../../fchat/interfaces';
-  import core from '../core';
-  import { Conversation } from '../interfaces';
-  import UserView from '../UserView.vue';
+  import { Character } from '../../../../core/src/fchat/interfaces';
+  import core from '../core/core';
+  import { Conversation } from '../core/interfaces';
+  import UserView from '../views/UserView.vue';
   import ChannelConversation = Conversation.ChannelConversation;
   import { PropType } from 'vue';
 

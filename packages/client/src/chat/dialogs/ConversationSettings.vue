@@ -137,12 +137,12 @@
 </template>
 
 <script lang="ts">
-  import CustomDialog from '../components/custom_dialog';
-  import SettingsRadio from '../components/settings/SettingsRadio.vue';
-  import SettingsCheckbox from '../components/settings/SettingsCheckbox.vue';
-  import Modal from '../components/Modal.vue';
-  import { Conversation } from './interfaces';
-  import l from './localize';
+  import CustomDialog from '../../components/custom_dialog';
+  import SettingsRadio from '../../components/settings/SettingsRadio.vue';
+  import SettingsCheckbox from '../../components/settings/SettingsCheckbox.vue';
+  import Modal from '../../components/Modal.vue';
+  import { Conversation } from '../core/interfaces';
+  import l from '../../lib/localize';
 
   export default CustomDialog.extend({
     components: {

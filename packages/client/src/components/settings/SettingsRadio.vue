@@ -18,8 +18,8 @@
 
 <script setup lang="ts">
   import { computed } from 'vue';
-  import { Conversation as Interfaces } from '../../chat/interfaces';
-  import l from '../../chat/localize';
+  import { Conversation as Interfaces } from '../../chat/core/interfaces';
+  import l from '../../lib/localize';
 
   interface Props {
     value: Interfaces.Setting;

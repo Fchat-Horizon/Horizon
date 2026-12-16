@@ -2,8 +2,8 @@ import Axios, { AxiosError, AxiosResponse } from 'axios';
 import * as qs from 'qs';
 import { Connection as Interfaces, WebSocketConnection } from './interfaces';
 import ReadyState = WebSocketConnection.ReadyState;
-import log from '../helpers/log';
-import core from '../chat/core';
+import log from '../log';
+import core from '../../../client/src/chat/core/core';
 import throat from 'throat';
 
 const fatalErrors = [2, 3, 4, 9, 30, 31, 33, 39, 40, 62, -4];

@@ -241,7 +241,7 @@
 </template>
 
 <script lang="ts">
-  import l from '../../chat/localize';
+  import l from '../../lib/localize';
   import Vue, {
     Component as VueComponent,
     ComponentOptions,
@@ -250,7 +250,7 @@
     PropType
   } from 'vue';
   import DateDisplay from '../../components/date_display.vue';
-  import { Infotag } from '../../interfaces';
+  import { Infotag } from '../../../../core/src/interfaces';
   import * as Utils from '../utils';
   import { methods, registeredComponents, Store } from './data_store';
   import FriendDialog from './friend_dialog.vue';
@@ -258,7 +258,7 @@
   import { Character, CONTACT_GROUP_ID, SharedStore } from './interfaces';
   import MemoDialog from './memo_dialog.vue';
   import ReportDialog from './report_dialog.vue';
-  import core from '../../chat/core';
+  import core from '../../chat/core/core';
   import {
     getContributorAlias,
     getTranslatorAlias,
@@ -267,8 +267,8 @@
     getStaffAlias,
     getStaffRole,
     getSupporterAlias
-  } from '../../chat/profile_api';
-  import { MatchReport } from '../../learn/matcher';
+  } from '../../chat/core/profile_api';
+  import { MatchReport } from '../../../../core/src/learn/matcher';
 
   interface ShowableVueDialog extends Vue {
     show(): void;

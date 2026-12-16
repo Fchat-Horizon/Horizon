@@ -1,14 +1,14 @@
 import * as _ from 'lodash';
-import core from '../chat/core';
+import core from '../chat/core/core';
 import {
   ChannelAdEvent,
   ChannelMessageEvent,
   CharacterDataEvent,
   EventBus,
   SelectConversationEvent
-} from '../chat/preview/event-bus';
-import { Channel, Conversation } from '../chat/interfaces';
-import { requiresProfileMatching } from '../chat/common';
+} from '../lib/event-bus';
+import { Channel, Conversation } from '../chat/core/interfaces';
+import { requiresProfileMatching } from '../lib/common';
 import { methods } from '../site/character_page/data_store';
 import { Character as ComplexCharacter } from '../site/character_page/interfaces';
 import { AdCache } from './ad-cache';
@@ -21,17 +21,17 @@ import {
 } from './conversation-draft-cache';
 import ChannelConversation = Conversation.ChannelConversation;
 import Message = Conversation.Message;
-import { Character } from '../fchat/interfaces';
-import { emptyMap } from '../fchat/common';
+import { Character } from '../../../core/src/fchat/interfaces';
+import { emptyMap } from '../../../core/src/fchat/common';
 import Bluebird from 'bluebird';
 import ChatMessage = Conversation.ChatMessage;
-import { GeneralSettings } from '../chat/general-settings';
-import { Gender } from './matcher-types';
+import { GeneralSettings } from '../chat/core/general-settings';
+import { Gender } from '../../../core/src/learn/matcher-types';
 import { WorkerStore } from './store/worker';
 import { PermanentIndexedStore } from './store/types';
 
-import log from '../helpers/log';
-import { testSmartFilterForPrivateMessage } from '../chat/conversations'; //tslint:disable-line:match-default-export-name
+import log from '../../../core/src/log';
+import { testSmartFilterForPrivateMessage } from '../chat/core/conversations'; //tslint:disable-line:match-default-export-name
 
 export interface ProfileCacheQueueEntry {
   name: string;

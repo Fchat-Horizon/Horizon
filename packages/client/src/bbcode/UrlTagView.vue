@@ -20,7 +20,7 @@
 
 <script lang="ts">
   import Vue from 'vue';
-  import { EventBus } from '../chat/preview/event-bus';
+  import { EventBus } from '../lib/event-bus';
 
   export default Vue.extend({
     props: {

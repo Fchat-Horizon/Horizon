@@ -1397,15 +1397,18 @@
   import * as remote from '@electron/remote';
   import Vue from 'vue';
   import { format } from 'date-fns';
-  import l, { dateLocale, setLanguage } from '../chat/localize';
-  import { GeneralSettings } from './common';
+  import l, {
+    dateLocale,
+    setLanguage
+  } from '../../../../../packages/client/src/lib/localize';
+  import { GeneralSettings } from '../../common/common';
   import fs from 'fs';
   import path from 'path';
   import { ipcRenderer } from 'electron';
-  import * as ImportExport from './services';
-  import type { VanillaContext } from './services/importer/vanilla-importer';
-  import type { BackupCharacterInfo } from './services/importer/backup-import';
-  import type { ExportManifest } from './services';
+  import * as ImportExport from '../../main/services';
+  import type { VanillaContext } from '../../main/services/importer/vanilla-importer';
+  import type { BackupCharacterInfo } from '../../main/services/importer/backup-import';
+  import type { ExportManifest } from '../../main/services';
 
   const browserWindow = remote.getCurrentWindow();
 

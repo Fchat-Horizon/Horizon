@@ -1,6 +1,6 @@
-import { queuedJoin } from '../fchat/channels';
-import { decodeHTML, emptyMap, toMap } from '../fchat/common';
-import { AdManager } from './ads/ad-manager';
+import { queuedJoin } from '../../../../core/src/fchat/channels';
+import { decodeHTML, emptyMap, toMap } from '../../../../core/src/fchat/common';
+import { AdManager } from '../ads/ad-manager';
 import {
   characterImage,
   ConversationSettings,
@@ -8,10 +8,10 @@ import {
   BroadcastMessage,
   Message,
   messageToString
-} from './common';
+} from '../../lib/common';
 import core, { effectiveList } from './core';
 import { Channel, Character, Conversation as Interfaces } from './interfaces';
-import l, { LocaleKey } from './localize';
+import l, { LocaleKey } from '../../lib/localize';
 import {
   CommandContext,
   isAction,
@@ -21,10 +21,10 @@ import {
   indentedCommandName
 } from './slash_commands';
 import MessageType = Interfaces.Message.Type;
-import { EventBus } from './preview/event-bus';
+import { EventBus } from '../../lib/event-bus';
 import throat from 'throat';
 import Bluebird from 'bluebird';
-import log from '../helpers/log';
+import log from '../../../../core/src/log';
 import isChannel = Interfaces.isChannel;
 
 /**

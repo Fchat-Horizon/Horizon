@@ -246,9 +246,11 @@
   import * as remote from '@electron/remote';
   import { clipboard, ipcRenderer, shell } from 'electron';
   import Vue from 'vue';
-  import l, { setLanguage } from '../chat/localize';
-  import LocalizedText from '../components/localized_text';
-  import { GeneralSettings, defaultHost } from './common';
+  import l, {
+    setLanguage
+  } from '../../../../../packages/client/src/lib/localize';
+  import LocalizedText from '../../../../../packages/client/src/components/localized_text';
+  import { GeneralSettings, defaultHost } from '../../common/common';
   import os from 'os';
   import fs from 'fs';
   import path from 'path';
@@ -256,9 +258,9 @@
 
   const browserWindow = remote.getCurrentWindow();
   // tslint:disable-next-line:no-require-imports
-  const logoSrc = require('./build/icon.png').default;
+  const logoSrc = require('../../../build/icon.png').default;
   // tslint:disable-next-line:no-require-imports
-  const aboutIconSrc = require('../assets/images/logo.svg').default;
+  const aboutIconSrc = require('../../../../../assets/images/logo.svg').default;
 
   const PLATFORM_NAMES: Record<string, string> = {
     win32: 'Windows',

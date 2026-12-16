@@ -69,7 +69,7 @@
   import * as Utils from '../utils';
   import { methods } from './data_store';
   import { Character } from './interfaces';
-  import l from './../../chat/localize';
+  import l from '../../lib/localize';
 
   export default CustomDialog.extend({
     components: { modal: Modal, 'localized-text': LocalizedText },

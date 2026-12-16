@@ -102,28 +102,28 @@
 
 <script lang="ts">
   import Vue from 'vue';
-  import { BBCodeView } from '../bbcode/view';
-  import Modal from '../components/Modal.vue';
-  import CharacterAdView from './character/CharacterAdView.vue';
+  import { BBCodeView } from '../../bbcode/view';
+  import Modal from '../../components/Modal.vue';
+  import CharacterAdView from '../character/CharacterAdView.vue';
   import {
     characterImage,
     errorToString,
     getByteLength,
     isOwnCharacter,
     profileLink
-  } from './common';
-  import core from './core';
-  import { Channel, Character } from './interfaces';
-  import l from './localize';
-  import ReportDialog from './ReportDialog.vue';
-  import { MatchReport } from '../learn/matcher';
-  import { ProfileCache } from '../learn/profile-cache';
+  } from '../../lib/common';
+  import core from '../core/core';
+  import { Channel, Character } from '../core/interfaces';
+  import l from '../../lib/localize';
+  import ReportDialog from '../dialogs/ReportDialog.vue';
+  import { MatchReport } from '../../../../core/src/learn/matcher';
+  import { ProfileCache } from '../../learn/profile-cache';
   import _ from 'lodash';
-  import MatchTags from './preview/MatchTags.vue';
-  import { MemoManager } from './character/memo';
+  import MatchTags from '../preview/MatchTags.vue';
+  import { MemoManager } from '../character/memo';
   import CustomContextMenu, {
     ContextMenuItemProps
-  } from '../components/CustomContextMenu.vue';
+  } from '../../components/CustomContextMenu.vue';
 
   export default Vue.extend({
     components: {

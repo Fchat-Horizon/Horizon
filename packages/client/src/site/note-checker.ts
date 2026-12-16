@@ -1,7 +1,7 @@
 import { SiteSession, SiteSessionInterface } from './site-session';
-import log from '../helpers/log';
-import { EventBus } from '../chat/preview/event-bus';
-import core from '../chat/core';
+import log from '../../../core/src/log';
+import { EventBus } from '../lib/event-bus';
+import core from '../chat/core/core';
 /* tslint:disable:no-unsafe-any */
 
 export interface NoteCheckerCount {

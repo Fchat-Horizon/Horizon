@@ -95,9 +95,9 @@
 <script lang="ts">
   import * as _ from 'lodash';
   import Vue from 'vue';
-  import core from '../core';
-  import { normalizeCharacterName } from '../common';
-  import { EventBus, EventBusEvent } from './event-bus';
+  import core from '../core/core';
+  import { normalizeCharacterName } from '../../lib/common';
+  import { EventBus, EventBusEvent } from '../../lib/event-bus';
   import { domain } from '../../bbcode/core';
 
   import {
@@ -109,7 +109,7 @@
   } from './helper';
 
   import CharacterPreview from './CharacterPreview.vue';
-  import l from '../localize';
+  import l from '../../lib/localize';
   import { PreviewPage } from './helper/external';
   import { MediaFrame } from './media-frame';
 
@@ -628,9 +628,9 @@
 </script>
 
 <style lang="scss">
-  @import '../../node_modules/bootstrap/scss/functions';
-  @import '../../node_modules/bootstrap/scss/variables';
-  @import '../../node_modules/bootstrap/scss/mixins/breakpoints';
+  @import '../../../../../node_modules/bootstrap/scss/functions';
+  @import '../../../../../node_modules/bootstrap/scss/variables';
+  @import '../../../../../node_modules/bootstrap/scss/mixins/breakpoints';
 
   .image-preview-wrapper {
     z-index: 10000;

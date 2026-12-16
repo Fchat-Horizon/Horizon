@@ -5,7 +5,7 @@ import {
   KinkChoice,
   SharedDefinitions,
   SimpleCharacter
-} from '../../interfaces';
+} from '../../../../core/src/interfaces';
 
 export interface SharedStore {
   shared: SharedDefinitions;

@@ -43,14 +43,14 @@
 </template>
 
 <script lang="ts">
-  import CustomDialog from '../components/custom_dialog';
-  import Modal from '../components/Modal.vue';
-  import Tabs from '../components/tabs';
-  import ChannelView from './ChannelTagView.vue';
-  import core from './core';
-  import { Character, Conversation } from './interfaces';
-  import l from './localize';
-  import UserView from './UserView.vue';
+  import CustomDialog from '../../components/custom_dialog';
+  import Modal from '../../components/Modal.vue';
+  import Tabs from '../../components/tabs';
+  import ChannelView from '../channels/ChannelTagView.vue';
+  import core from '../core/core';
+  import { Character, Conversation } from '../core/interfaces';
+  import l from '../../lib/localize';
+  import UserView from '../views/UserView.vue';
 
   export default CustomDialog.extend({
     components: {

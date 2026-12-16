@@ -25,10 +25,10 @@
 </template>
 
 <script lang="ts">
-  import CustomDialog from '../components/custom_dialog';
-  import Modal from '../components/Modal.vue';
-  import core from './core';
-  import l from './localize';
+  import CustomDialog from '../../components/custom_dialog';
+  import Modal from '../../components/Modal.vue';
+  import core from '../core/core';
+  import l from '../../lib/localize';
 
   export default CustomDialog.extend({
     components: { modal: Modal },

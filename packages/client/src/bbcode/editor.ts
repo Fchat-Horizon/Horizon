@@ -1,5 +1,5 @@
 import Vue from 'vue';
-import { Keys } from '../keys';
+import { Keys } from '../../../core/src/keys';
 
 export interface EditorButton {
   titleKey: string;
