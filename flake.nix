@@ -11,7 +11,7 @@
       let
         pkgs = nixpkgs.legacyPackages.${system};
         nodejs = pkgs.nodejs_24;
-        pnpm = pkgs.pnpm;
+        pnpm = pkgs.pnpm_11;
         electron = pkgs.electron_44;
       in
       {
