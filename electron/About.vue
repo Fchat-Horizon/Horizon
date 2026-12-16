@@ -244,7 +244,8 @@
 
 <script lang="ts">
   import * as remote from '@electron/remote';
-  import { clipboard, ipcRenderer, shell } from 'electron';
+  import { ipcRenderer, shell } from 'electron';
+  import { writeText } from './clipboard';
   import Vue from 'vue';
   import l, { setLanguage } from '../chat/localize';
   import LocalizedText from '../components/localized_text';
@@ -503,7 +504,11 @@
         // ! overflow, copy the report to the clipboard and open a blank form so
         // ! the user can paste into the field (its placeholder says to).
         if (info && url.length > 6000) {
-          clipboard.writeText(info);
+          try {
+            await writeText(info);
+          } catch (e) {
+            console.warn('Failed to copy debug info', e);
+          }
           url = `${base}?template=bug.yml`;
         }
         try {
@@ -520,7 +525,12 @@
           console.warn('Failed to build debug info', e);
           text = `Version: ${this.appVersion || 'N/A'}\nCommit: ${this.displayCommit}`;
         }
-        clipboard.writeText(text);
+        try {
+          await writeText(text);
+        } catch (e) {
+          console.warn('Failed to copy debug info', e);
+          return;
+        }
         this.copySuccess = true;
         window.setTimeout(() => {
           this.copySuccess = false;

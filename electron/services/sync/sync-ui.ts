@@ -14,10 +14,11 @@
  */
 
 import * as remote from '@electron/remote';
-import { clipboard, ipcRenderer } from 'electron';
+import { ipcRenderer } from 'electron';
 import log from 'electron-log';
 import * as path from 'path';
 import QRCode from 'qrcode';
+import { writeText } from '../../clipboard';
 import l, { lp } from '../../../chat/localize';
 import type { ExporterVm } from '../exporter-vm';
 import { LogSyncServer } from './server';
@@ -235,7 +236,7 @@ export function abortSyncForConnectedCharacter(vm: ExporterVm): void {
 }
 
 export function copySyncPayload(vm: ExporterVm): void {
-  if (vm.syncPayloadText !== undefined) clipboard.writeText(vm.syncPayloadText);
+  if (vm.syncPayloadText !== undefined) void writeText(vm.syncPayloadText);
 }
 
 /** Localized progress line for the current session state. */

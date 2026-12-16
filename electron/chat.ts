@@ -39,6 +39,7 @@
  */
 
 import { setLogLevel } from './logging';
+import { writeLink, writeText } from './clipboard';
 import * as electron from 'electron';
 
 import * as remote from '@electron/remote';
@@ -189,17 +190,7 @@ webContents.on('context-menu', (_, props) => {
       id: 'copyLink',
       label: l('action.copyLink'),
       click(): void {
-        if (process.platform === 'darwin')
-          void electron.clipboard.write([
-            new electron.ClipboardItem({
-              'electron application/bookmark': {
-                title: props.linkText,
-                url: props.linkURL
-              },
-              'text/plain': props.linkURL
-            })
-          ]);
-        else void electron.clipboard.writeText(props.linkURL);
+        void writeLink(props.linkText, props.linkURL);
       }
     });
 
@@ -219,7 +210,7 @@ webContents.on('context-menu', (_, props) => {
       label: l('action.copyWithoutBBCode'),
       enabled: can('Copy'),
       accelerator: 'CmdOrCtrl+Shift+C',
-      click: () => electron.clipboard.writeText(props.selectionText)
+      click: () => void writeText(props.selectionText)
     });
   if (props.misspelledWord !== '') {
     const corrections = props.dictionarySuggestions; //spellchecker.getCorrectionsForMisspelling(props.misspelledWord);
@@ -293,14 +284,14 @@ webContents.on('context-menu', (_, props) => {
       {
         label: l('action.eicon.copy'),
         click: () => {
-          electron.clipboard.writeText(eiconName);
+          void writeText(eiconName);
         }
       },
       {
         label: l('action.eicon.copyBbcode'),
 
         click: () => {
-          electron.clipboard.writeText(`[eicon]${eiconName}[/eicon]`);
+          void writeText(`[eicon]${eiconName}[/eicon]`);
         }
       },
       {
