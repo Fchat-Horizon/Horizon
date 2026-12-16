@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "paths": {
+      "@horizon/client/*": ["./packages/client/src/*"],
+      "@horizon/core/*": ["./packages/core/src/*"]
+    }
+  }
+}

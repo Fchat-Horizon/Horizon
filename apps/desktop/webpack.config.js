@@ -28,6 +28,12 @@ const APP_COMMIT =
 
 const nodeModulesPath = path.resolve(__dirname, '../../node_modules');
 
+// ! Keep in sync with tsconfig.paths.json
+const alias = {
+  '@horizon/client': path.resolve(__dirname, '../../packages/client/src'),
+  '@horizon/core': path.resolve(__dirname, '../../packages/core/src')
+};
+
 const sharedConfig = {
   snapshot: {
     managedPaths: [nodeModulesPath, path.resolve(__dirname, 'node_modules')]
@@ -83,7 +89,8 @@ const mainConfig = {
       })
     ],
     resolve: {
-      extensions: ['.ts', '.js']
+      extensions: ['.ts', '.js'],
+      alias
     },
     experiments: { cacheUnaffected: true },
     optimization: {
@@ -288,8 +295,8 @@ const mainConfig = {
       })
     ],
     resolve: {
-      extensions: ['.ts', '.js', '.vue', '.css']
-      // alias: {qs: 'querystring'}
+      extensions: ['.ts', '.js', '.vue', '.css'],
+      alias
     },
     experiments: { cacheUnaffected: true },
     optimization: {
@@ -396,7 +403,8 @@ module.exports = function (mode) {
   const sharedBuildDeps = [
     __filename,
     path.resolve(__dirname, '../..', 'pnpm-lock.yaml'),
-    path.resolve(__dirname, '../..', 'tsconfig.json')
+    path.resolve(__dirname, '../..', 'tsconfig.json'),
+    path.resolve(__dirname, '../..', 'tsconfig.paths.json')
   ];
 
   mainConfig.cache = {

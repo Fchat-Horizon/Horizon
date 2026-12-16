@@ -229,6 +229,10 @@ We use [Prettier](https://prettier.io/) to enforce a consistent coding style. Pl
    - Ensure `<script>` and `<style>` in `.vue` files are properly indented.
    - Follow the [Vue style guide](https://v2.vuejs.org/v2/style-guide) to the best of your ability.
 
+4. **Imports**
+   - Use `@horizon/client/...` for `packages/client/src` and `@horizon/core/...` for `packages/core/src` instead of climbing out with `../../..`.
+   - `./` and `../` are still fine for files that live close together.
+
 An important part of Horizon is a strict code quality standard. Prettier should do most of the work for you.
 
 When writing user-facing text strings, please make sure to **always** use the [localization system](./docs/localize.md).
