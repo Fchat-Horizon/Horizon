@@ -1,5 +1,6 @@
 {
-  "name": "horizon-electron",
+  "name": "@horizon/desktop",
+  "productName": "horizon-electron",
   "version": "2.5.5",
   "author": "The F-List Team and Horizon Contributors",
   "description": "Horizon",
@@ -9,6 +10,9 @@
   "build": {
     "appId": "net.flist.fchat",
     "productName": "Horizon",
+    "extraMetadata": {
+      "name": "horizon-electron"
+    },
     "artifactName": "F-Chat.${productName}-${version}-${os}-${arch}.${ext}",
     "directories": {
       "app": "app",

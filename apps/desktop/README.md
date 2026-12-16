@@ -78,13 +78,13 @@ From the repo root, you can target this package with pnpm filters (or run the sa
 
 ```bash
 # From repo root
-pnpm --filter horizon-electron run build:dev:linux    # Linux development build
-pnpm --filter horizon-electron run build:dev:mac      # macOS development build
-pnpm --filter horizon-electron run build:dev:win      # Windows development build
+pnpm --filter @horizon/desktop run build:dev:linux    # Linux development build
+pnpm --filter @horizon/desktop run build:dev:mac      # macOS development build
+pnpm --filter @horizon/desktop run build:dev:win      # Windows development build
 
-pnpm --filter horizon-electron run build:linux        # Linux production build
-pnpm --filter horizon-electron run build:mac          # macOS production build
-pnpm --filter horizon-electron run build:win          # Windows production build
+pnpm --filter @horizon/desktop run build:linux        # Linux production build
+pnpm --filter @horizon/desktop run build:mac          # macOS production build
+pnpm --filter @horizon/desktop run build:win          # Windows production build
 
 # From apps/desktop/
 pnpm run build:dev:linux
@@ -212,6 +212,9 @@ Build configuration is centralized in `package.json` under the `build` key:
 }
 ```
 
+> [!WARNING]
+> Leave `horizon-electron` alone in both the top-level `productName` and `build.extraMetadata.name`. It's the folder everyone's logs and settings live in, and it's also the name of the deb package, the updater cache and the Mac keychain entry. The name people actually see is `build.productName`.
+
 ### Docker Configuration
 
 Docker-specific settings are in `build/docker-config.mjs`:
@@ -229,15 +232,15 @@ Docker-specific settings are in `build/docker-config.mjs`:
 pnpm install
 
 # Build webpack assets (from repo root)
-pnpm --filter horizon-electron run webpack:dev    # Development build
-pnpm --filter horizon-electron run webpack:prod   # Production build
+pnpm --filter @horizon/desktop run webpack:dev    # Development build
+pnpm --filter @horizon/desktop run webpack:prod   # Production build
 
 # Start Electron
-pnpm --filter horizon-electron start
+pnpm --filter @horizon/desktop start
 
 # Debug modes
-pnpm --filter horizon-electron run startDebugMain    # Debug main process
-pnpm --filter horizon-electron run startDebugRender  # Debug renderer process
+pnpm --filter @horizon/desktop run startDebugMain    # Debug main process
+pnpm --filter @horizon/desktop run startDebugRender  # Debug renderer process
 ```
 
 ### File Organization

@@ -91,8 +91,8 @@ pnpm start
 Tip: this repo uses a pnpm workspace, so you can target subprojects with filters:
 
 ```
-pnpm --filter horizon-electron build
-pnpm --filter horizon-electron start
+pnpm --filter @horizon/desktop build
+pnpm --filter @horizon/desktop start
 ```
 
 **For distribution:**

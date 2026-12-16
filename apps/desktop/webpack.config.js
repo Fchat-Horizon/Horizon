@@ -42,10 +42,7 @@ const sharedConfig = {
 
 const mainConfig = {
     entry: {
-      main: [
-        path.join(__dirname, 'src/main/main.ts'),
-        path.join(__dirname, 'package.json')
-      ],
+      main: path.join(__dirname, 'src/main/main.ts'),
       'sync-worker': path.join(__dirname, 'src/main/services/sync/worker.ts')
     },
     output: {
@@ -63,12 +60,6 @@ const mainConfig = {
             target: 'es2022',
             tsconfig: path.join(__dirname, 'tsconfig-main.json')
           }
-        },
-        {
-          test: path.join(__dirname, 'package.json'),
-          loader: 'file-loader',
-          options: { name: 'package.json' },
-          type: 'javascript/auto'
         },
         {
           test: /\.(png|ico|html)$/,
