@@ -282,6 +282,18 @@
 // looking ugly somewhere
 @include media-breakpoint-down(md) {
   .bbcode-editor:has(.chat-text-box) .char-count {
-    display: none;
+    visibility: invisible;
+    opacity: 0;
+    transform: translate(0px, 1em);
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease;
+    //I agree. Too bad people were complaining about it.
+    //So now they get a sexy animation too
+    &.entered {
+      visibility: initial;
+      opacity: initial;
+      transform: initial;
+    }
   }
 }
