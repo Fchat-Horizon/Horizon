@@ -35,7 +35,7 @@ This directory contains the Electron application for F-Chat Horizon and its comp
 ## Directory Structure
 
 ```
-electron/
+apps/desktop/
 ├── build/                     # Build scripts and configuration
 │   ├── build.mjs              # Main build script
 │   ├── docker-config.mjs      # Docker configuration for builds
@@ -43,6 +43,12 @@ electron/
 │   ├── icon.icns              # macOS icon
 │   ├── icon.png               # Linux icon
 │   └── ...                    # Other build assets
+├── src/
+│   ├── main/                  # Main process (windows, IPC, services)
+│   ├── common/                # Shared by main and renderers
+│   ├── platform/              # Desktop implementations of client platform hooks
+│   ├── windows/               # Renderer entry points (chat, about, exporter, ...)
+│   └── workers/               # Web workers
 ├── release-scripts/           # Platform-specific release scripts
 │   ├── linux.sh               # Linux release build
 │   ├── linux-dev.sh           # Linux development build
@@ -53,6 +59,7 @@ electron/
 ├── app/                       # Built application files
 ├── dist/                      # Distribution artifacts
 ├── package.json               # Electron build configuration
+├── webpack.config.js          # Bundles main + renderer
 └── README.md                  # This file
 ```
 
@@ -67,7 +74,7 @@ electron/
 
 ### Build Commands
 
-From the repo root, you can target this package with pnpm filters (or run the same commands inside `electron/`).
+From the repo root, you can target this package with pnpm filters (or run the same commands inside `apps/desktop/`).
 
 ```bash
 # From repo root
@@ -79,7 +86,7 @@ pnpm --filter horizon-electron run build:linux        # Linux production build
 pnpm --filter horizon-electron run build:mac          # macOS production build
 pnpm --filter horizon-electron run build:win          # Windows production build
 
-# From electron/
+# From apps/desktop/
 pnpm run build:dev:linux
 pnpm run build:dev:mac
 pnpm run build:dev:win
@@ -235,7 +242,7 @@ pnpm --filter horizon-electron run startDebugRender  # Debug renderer process
 
 ### File Organization
 
-- **Source code**: Located in parent directories (`../chat/`, `../components/`, etc.) as well as some in the root directories
+- **Source code**: `src/` here for the main process and windows, shared UI in `packages/client/`, protocol and matcher code in `packages/core/`
 - **Build assets**: `build/` directory (icons, configuration)
 - **Output**: `dist/` directory (final distributables)
 - **Temporary**: `app/` directory (built application, auto-generated)

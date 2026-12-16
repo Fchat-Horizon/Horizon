@@ -71,7 +71,7 @@ git push origin beta main   # tag already pushed by release-it
 
 1. Prompt you to confirm the version bump (patch / minor / major).
 2. Rename `[Unreleased]` in `CHANGELOG.md` to the new version and date.
-3. Bump `package.json` (root and `electron/`) to the new version.
+3. Bump `package.json` (root and `apps/desktop/`) to the new version.
 4. Commit, tag, and push `development`.
 
 CI then builds all platforms and opens a draft release on GitHub. Review and publish when satisfied.

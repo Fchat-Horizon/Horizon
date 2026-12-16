@@ -13,20 +13,20 @@ Localization is maintained by
 
 All translatable UI text is keyed. Instead of hard-coding a string in a
 component, you call `l('some.key')`, and the active locale decides what text is
-shown. Locale data lives in flat JSON files under `chat/locales/`, one per
+shown. Locale data lives in flat JSON files under `packages/client/src/locales/`, one per
 language. `en-US.json` is the main localization file: every key originates
 there, and any string missing from another locale falls back to it
 automatically.
 
-| Piece                           | Location                                    |
-| ------------------------------- | ------------------------------------------- |
-| Translation functions `l`, `lp` | `chat/localize.ts`                          |
-| Inline-element sentences        | `components/localized_text.ts`              |
-| Date formatting `dateLocale()`  | `chat/localize.ts`                          |
-| Locale files (`<code>.json`)    | `chat/locales/`                             |
-| Display-language list + picker  | `chat/localize.ts`, `electron/Settings.vue` |
-| Persisted setting               | `displayLanguage` (`electron/common.ts`)    |
-| Validator (`pnpm i18n:check`)   | `scripts/i18n-check.js`                     |
+| Piece                           | Location                                                                                   |
+| ------------------------------- | ------------------------------------------------------------------------------------------ |
+| Translation functions `l`, `lp` | `packages/client/src/lib/localize.ts`                                                      |
+| Inline-element sentences        | `packages/client/src/components/localized_text.ts`                                         |
+| Date formatting `dateLocale()`  | `packages/client/src/lib/localize.ts`                                                      |
+| Locale files (`<code>.json`)    | `packages/client/src/locales/`                                                             |
+| Display-language list + picker  | `packages/client/src/lib/localize.ts`, `packages/client/src/chat/dialogs/SettingsView.vue` |
+| Persisted setting               | `displayLanguage` (`apps/desktop/src/common/common.ts`)                                    |
+| Validator (`pnpm i18n:check`)   | `scripts/i18n-check.js`                                                                    |
 
 Locale codes are valid BCP47 (`en-US`, `en-x-uwu`, `fr`, ...), and the file
 name is the code. That lets `Intl` APIs (plural rules) consume the active
@@ -35,7 +35,7 @@ migrated transparently when `setLanguage()` sees them in old settings.
 
 ## The `l()` function
 
-`l` is the default export of `chat/localize.ts`:
+`l` is the default export of `packages/client/src/lib/localize.ts`:
 
 ```ts
 export default function l(key: string, params?: LocalizeParams): string;
@@ -49,7 +49,7 @@ export default function l(key: string, params?: LocalizeParams): string;
 
 ### Using a string in code
 
-1. Add the key and English text to `chat/locales/en-US.json`. Keys are kept in
+1. Add the key and English text to `packages/client/src/locales/en-US.json`. Keys are kept in
    sorted order.
 2. Import `l` and expose it to the template. Components register it as a data
    property so it can be used in the markup:
@@ -93,7 +93,7 @@ string in the locale files uses it anymore.
 
 Never split a sentence across multiple keys to wrap part of it in a link or
 button; word order differs between languages. Use `localized-text`
-(`components/localized_text.ts`): tokens not covered by `params` render as
+(`packages/client/src/components/localized_text.ts`): tokens not covered by `params` render as
 named slots, so the translation controls where the element sits.
 
 ```json
@@ -160,14 +160,14 @@ import { dateLocale } from './localize';
 format(date, 'PPpp', { locale: dateLocale() });
 ```
 
-Message timestamps (`formatTime` in `chat/common.ts`) and relative dates
-(`components/date_display.vue`) already do this. Never localize filenames or
+Message timestamps (`formatTime` in `packages/client/src/lib/common.ts`) and relative dates
+(`packages/client/src/components/date_display.vue`) already do this. Never localize filenames or
 serialized dates; those keep fixed numeric patterns.
 
 ## The validator
 
 `pnpm i18n:check` runs `scripts/i18n-check.js`, and CI runs it on every PR
-touching `chat/locales/` (`.github/workflows/i18n_check.yml`). Errors fail CI;
+touching `packages/client/src/locales/` (`.github/workflows/i18n_check.yml`). Errors fail CI;
 warnings are informational.
 
 - Errors: invalid JSON, duplicate keys, non-string values, stale keys missing
@@ -197,7 +197,7 @@ and why a brand-new language can ship with just a handful of translated keys.
 
 ## How a locale is loaded
 
-`chat/localize.ts` bundles every `chat/locales/*.json` file via Webpack's
+`packages/client/src/lib/localize.ts` bundles every `packages/client/src/locales/*.json` file via Webpack's
 `require.context`, so adding a JSON file is enough for it to be bundled.
 `en-US.json` is loaded eagerly as the base; switching language merges the
 requested file over it:
@@ -217,7 +217,7 @@ file cannot be loaded it logs a warning (dev only) and falls back to `en-US`.
 ## Display languages and the picker
 
 The dropdown in Settings is driven by `availableDisplayLanguages` in
-`chat/localize.ts`. Each entry pairs the file `code` with the `name` shown to
+`packages/client/src/lib/localize.ts`. Each entry pairs the file `code` with the `name` shown to
 the user:
 
 ```ts
@@ -228,10 +228,10 @@ export const availableDisplayLanguages = [
 ];
 ```
 
-`electron/Settings.vue` binds the picker to `settings.displayLanguage` and
+`packages/client/src/chat/dialogs/SettingsView.vue` binds the picker to `settings.displayLanguage` and
 watches it: on change it calls `setLanguage()` and persists the setting via
 `general-settings-update`. The selected language is applied early at startup in
-`electron/chat.ts`, and defaults to `en-US` (`electron/common.ts`).
+`apps/desktop/src/windows/chat/chat.ts`, and defaults to `en-US` (`apps/desktop/src/common/common.ts`).
 
 > [!NOTE]  
 > Adding a JSON file alone does not surface a language in the UI. It must also
@@ -260,10 +260,10 @@ new keys. Weblate then exposes those keys to translators for every language.
 
 ## Adding a new language
 
-1. Create the language on Weblate (preferred), or add `chat/locales/<code>.json`
+1. Create the language on Weblate (preferred), or add `packages/client/src/locales/<code>.json`
    with at least one translated key. The `<code>` becomes the locale identifier
    and must be valid BCP47.
-2. Add an entry to `availableDisplayLanguages` in `chat/localize.ts` with the
+2. Add an entry to `availableDisplayLanguages` in `packages/client/src/lib/localize.ts` with the
    `code` and a human-readable `name` so it appears in the Settings picker.
 3. Credit the translators in the **Translation** section of `README.md` (kept
    alphabetical).
