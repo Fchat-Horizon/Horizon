@@ -83,13 +83,13 @@
 
 <script lang="ts">
   import Vue, { PropType } from 'vue';
-  import CharacterLink from '../../components/character_link.vue';
-  import DateDisplay from '../../components/date_display.vue';
+  import CharacterLink from '@horizon/client/components/character_link.vue';
+  import DateDisplay from '@horizon/client/components/date_display.vue';
   import * as Utils from '../utils';
   import { methods } from './data_store';
   import { Character, GuestbookPost } from './interfaces';
-  import { StandardBBCodeParser } from '../../bbcode/standard';
-  import { BBCodeView } from '../../bbcode/view';
+  import { StandardBBCodeParser } from '@horizon/client/bbcode/standard';
+  import { BBCodeView } from '@horizon/client/bbcode/view';
 
   const standardParser = new StandardBBCodeParser();
 

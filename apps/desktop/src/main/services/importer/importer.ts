@@ -3,9 +3,9 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { promisify } from 'util';
 // todo: maybe we should change how we import the following?
-import { Settings } from '../../../../../../packages/client/src/lib/common';
-import { Conversation } from '../../../../../../packages/client/src/chat/core/interfaces';
-import { isAction } from '../../../../../../packages/client/src/chat/core/slash_commands';
+import { Settings } from '@horizon/client/lib/common';
+import { Conversation } from '@horizon/client/chat/core/interfaces';
+import { isAction } from '@horizon/client/chat/core/slash_commands';
 import { GeneralSettings } from '../../../common/common';
 import {
   checkIndex,

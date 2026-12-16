@@ -8,11 +8,8 @@
 
 <script lang="ts">
   import Vue from 'vue';
-  import {
-    MatchReport,
-    MatchResultScores
-  } from '../../../../core/src/learn/matcher';
-  import { TagId } from '../../../../core/src/learn/matcher-types';
+  import { MatchReport, MatchResultScores } from '@horizon/core/learn/matcher';
+  import { TagId } from '@horizon/core/learn/matcher-types';
 
   export default Vue.extend({
     components: {},

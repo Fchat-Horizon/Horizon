@@ -144,14 +144,14 @@
     onMounted,
     PropType
   } from 'vue';
-  import core from '../../chat/core/core';
-  import { kinkComparisonSwaps } from '../../../../core/src/learn/matcher-types';
-  import { Kink, KinkChoice } from '../../../../core/src/interfaces';
+  import core from '@horizon/client/chat/core/core';
+  import { kinkComparisonSwaps } from '@horizon/core/learn/matcher-types';
+  import { Kink, KinkChoice } from '@horizon/core/interfaces';
   import * as Utils from '../utils';
   import { methods, Store } from './data_store';
   import { Character, CharacterKink, DisplayKink } from './interfaces';
   import KinkView from './kink.vue';
-  import l from '../../lib/localize';
+  import l from '@horizon/client/lib/localize';
   import anyAscii from 'any-ascii';
 
   export default defineComponent({

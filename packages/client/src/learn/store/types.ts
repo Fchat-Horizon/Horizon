@@ -1,22 +1,19 @@
 // tslint:disable-next-line:no-duplicate-imports
 // import * as path from 'path';
-// import core from '../../chat/core/core';
+// import core from '@horizon/client/chat/core/core';
 
 import {
   Character as ComplexCharacter,
   CharacterGroup,
   Guestbook
-} from '../../site/character_page/interfaces';
-import {
-  CharacterImage,
-  SimpleCharacter
-} from '../../../../core/src/interfaces';
+} from '@horizon/client/site/character_page/interfaces';
+import { CharacterImage, SimpleCharacter } from '@horizon/core/interfaces';
 import {
   FurryPreference,
   Gender,
   Orientation,
   Species
-} from '../../../../core/src/learn/matcher-types';
+} from '@horizon/core/learn/matcher-types';
 
 // This design should be refactored; it's bad
 export interface ProfileRecord {

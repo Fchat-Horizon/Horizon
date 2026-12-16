@@ -1,4 +1,4 @@
-import { ProfileViewerGalleryType } from '../../site/utils';
+import { ProfileViewerGalleryType } from '@horizon/client/site/utils';
 
 export type ColorblindMode =
   | 'none'

@@ -1220,10 +1220,10 @@
 </template>
 
 <script lang="ts">
-  import CustomDialog from '../../components/custom_dialog';
-  import Modal from '../../components/Modal.vue';
-  import Tabs from '../../components/tabs';
-  import l from '../../lib/localize';
+  import CustomDialog from '@horizon/client/components/custom_dialog';
+  import Modal from '@horizon/client/components/Modal.vue';
+  import Tabs from '@horizon/client/components/tabs';
+  import l from '@horizon/client/lib/localize';
 
   export default CustomDialog.extend({
     components: { modal: Modal, tabs: Tabs },

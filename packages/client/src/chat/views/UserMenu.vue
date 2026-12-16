@@ -102,8 +102,8 @@
 
 <script lang="ts">
   import Vue from 'vue';
-  import { BBCodeView } from '../../bbcode/view';
-  import Modal from '../../components/Modal.vue';
+  import { BBCodeView } from '@horizon/client/bbcode/view';
+  import Modal from '@horizon/client/components/Modal.vue';
   import CharacterAdView from '../character/CharacterAdView.vue';
   import {
     characterImage,
@@ -111,19 +111,19 @@
     getByteLength,
     isOwnCharacter,
     profileLink
-  } from '../../lib/common';
+  } from '@horizon/client/lib/common';
   import core from '../core/core';
   import { Channel, Character } from '../core/interfaces';
-  import l from '../../lib/localize';
+  import l from '@horizon/client/lib/localize';
   import ReportDialog from '../dialogs/ReportDialog.vue';
-  import { MatchReport } from '../../../../core/src/learn/matcher';
-  import { ProfileCache } from '../../learn/profile-cache';
+  import { MatchReport } from '@horizon/core/learn/matcher';
+  import { ProfileCache } from '@horizon/client/learn/profile-cache';
   import _ from 'lodash';
   import MatchTags from '../preview/MatchTags.vue';
   import { MemoManager } from '../character/memo';
   import CustomContextMenu, {
     ContextMenuItemProps
-  } from '../../components/CustomContextMenu.vue';
+  } from '@horizon/client/components/CustomContextMenu.vue';
 
   export default Vue.extend({
     components: {

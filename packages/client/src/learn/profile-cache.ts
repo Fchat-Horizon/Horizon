@@ -19,12 +19,12 @@ import {
   Guestbook
 } from '../site/character_page/interfaces';
 import { AsyncCache } from './async-cache';
-import { Matcher, MatchReport } from '../../../core/src/learn/matcher';
+import { Matcher, MatchReport } from '@horizon/core/learn/matcher';
 import { PermanentIndexedStore } from './store/types';
-import { CharacterImage, SimpleCharacter } from '../../../core/src/interfaces';
-import { Scoring } from '../../../core/src/learn/matcher-types';
-import { matchesSmartFilters } from '../../../core/src/learn/filter/smart-filter';
-import log from '../../../core/src/log';
+import { CharacterImage, SimpleCharacter } from '@horizon/core/interfaces';
+import { Scoring } from '@horizon/core/learn/matcher-types';
+import { matchesSmartFilters } from '@horizon/core/learn/filter/smart-filter';
+import log from '@horizon/core/log';
 
 export interface MetaRecord {
   images: CharacterImage[] | null;

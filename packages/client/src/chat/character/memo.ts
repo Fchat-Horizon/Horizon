@@ -1,7 +1,7 @@
 import core from '../core/core';
-import { CharacterMemo } from '../../site/character_page/interfaces';
-import { EventBus } from '../../lib/event-bus';
-import { decodeHTML } from '../../../../core/src/fchat/common';
+import { CharacterMemo } from '@horizon/client/site/character_page/interfaces';
+import { EventBus } from '@horizon/client/lib/event-bus';
+import { decodeHTML } from '@horizon/core/fchat/common';
 
 export class MemoManager {
   memo?: CharacterMemo;

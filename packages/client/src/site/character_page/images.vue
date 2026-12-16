@@ -232,19 +232,19 @@
 </template>
 
 <script setup lang="ts">
-  import log from '../../../../core/src/log';
+  import log from '@horizon/core/log';
   import { onUnmounted, ref, watch } from 'vue';
-  import { CharacterImage } from '../../../../core/src/interfaces';
+  import { CharacterImage } from '@horizon/core/interfaces';
   import * as Utils from '../utils';
   import { methods } from './data_store';
   import { Character } from './interfaces';
-  import core from '../../chat/core/core';
+  import core from '@horizon/client/chat/core/core';
   import _ from 'lodash';
-  import l from '../../lib/localize';
-  import { Keys } from '../../../../core/src/keys';
-  import { getKey } from '../../lib/common';
+  import l from '@horizon/client/lib/localize';
+  import { Keys } from '@horizon/core/keys';
+  import { getKey } from '@horizon/client/lib/common';
   import { ProfileViewerGalleryType } from '../utils';
-  import { EventBus } from '../../lib/event-bus';
+  import { EventBus } from '@horizon/client/lib/event-bus';
 
   const props = defineProps<{
     character: Character;

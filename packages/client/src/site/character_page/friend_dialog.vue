@@ -126,13 +126,13 @@
 </template>
 
 <script lang="ts">
-  import CustomDialog from '../../components/custom_dialog';
-  import core from '../../chat/core/core';
-  import Modal from '../../components/Modal.vue';
+  import CustomDialog from '@horizon/client/components/custom_dialog';
+  import core from '@horizon/client/chat/core/core';
+  import Modal from '@horizon/client/components/Modal.vue';
   import * as Utils from '../utils';
   import { methods } from './data_store';
   import { Character, Friend, FriendRequest } from './interfaces';
-  import l from '../../lib/localize';
+  import l from '@horizon/client/lib/localize';
   import { PropType } from 'vue';
 
   export default CustomDialog.extend({

@@ -1,7 +1,7 @@
 import * as electron from 'electron';
 import * as remote from '@electron/remote';
 import request from 'request-promise';
-import { GeneralSettings } from '../../../../packages/client/src/chat/core/general-settings';
+import { GeneralSettings } from '@horizon/client/chat/core/general-settings';
 import {
   ConfirmOptions,
   DialogService,
@@ -18,8 +18,8 @@ import {
   ShellService,
   SpellcheckLanguage,
   SystemService
-} from '../../../../packages/client/src/platform';
-import { formatLanguage } from '../../../../packages/client/src/lib/languages';
+} from '@horizon/client/platform';
+import { formatLanguage } from '@horizon/client/lib/languages';
 import { Dialog } from './dialog';
 import { createPreviewMediaFrame } from './preview-media-frame';
 

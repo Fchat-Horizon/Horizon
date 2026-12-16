@@ -1,8 +1,8 @@
 import * as remote from '@electron/remote';
-import log from '../../../../core/src/log';
+import log from '@horizon/core/log';
 import * as fs from 'fs';
 import * as path from 'path';
-import { FisherYatesShuffle } from '../../lib/common';
+import { FisherYatesShuffle } from '@horizon/client/lib/common';
 
 import { EIconUpdater } from './updater';
 

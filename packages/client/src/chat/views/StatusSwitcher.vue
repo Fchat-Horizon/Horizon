@@ -48,14 +48,14 @@
 </template>
 
 <script lang="ts">
-  import CustomDialog from '../../components/custom_dialog';
-  import Dropdown from '../../components/Dropdown.vue';
-  import Modal from '../../components/Modal.vue';
+  import CustomDialog from '@horizon/client/components/custom_dialog';
+  import Dropdown from '@horizon/client/components/Dropdown.vue';
+  import Modal from '@horizon/client/components/Modal.vue';
   import { Editor } from '../core/bbcode';
-  import { getByteLength } from '../../lib/common';
+  import { getByteLength } from '@horizon/client/lib/common';
   import core from '../core/core';
   import { Character, userStatuses } from '../core/interfaces';
-  import l from '../../lib/localize';
+  import l from '@horizon/client/lib/localize';
   import { getStatusIcon } from './UserView.vue';
   import StatusPicker, {
     capHistory,

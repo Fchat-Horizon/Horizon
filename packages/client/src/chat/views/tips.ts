@@ -1,5 +1,5 @@
-import { FisherYatesShuffle } from '../../lib/common';
-import l, { LocaleKey } from '../../lib/localize';
+import { FisherYatesShuffle } from '@horizon/client/lib/common';
+import l, { LocaleKey } from '@horizon/client/lib/localize';
 import core from '../core/core';
 import Vue from 'vue';
 

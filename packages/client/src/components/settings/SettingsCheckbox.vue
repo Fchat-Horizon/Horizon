@@ -18,7 +18,7 @@
 </template>
 
 <script setup lang="ts">
-  import l from '../../lib/localize';
+  import l from '@horizon/client/lib/localize';
 
   interface Props {
     value?: boolean;

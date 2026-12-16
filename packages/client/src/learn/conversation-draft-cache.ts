@@ -4,7 +4,7 @@
  */
 
 import { Cache, CacheCollection } from './cache';
-import { emptyMap } from '../../../core/src/fchat/common';
+import { emptyMap } from '@horizon/core/fchat/common';
 import {
   getDrafts,
   saveDrafts

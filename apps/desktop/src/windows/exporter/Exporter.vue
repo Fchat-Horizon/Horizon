@@ -1397,10 +1397,7 @@
   import * as remote from '@electron/remote';
   import Vue from 'vue';
   import { format } from 'date-fns';
-  import l, {
-    dateLocale,
-    setLanguage
-  } from '../../../../../packages/client/src/lib/localize';
+  import l, { dateLocale, setLanguage } from '@horizon/client/lib/localize';
   import { GeneralSettings } from '../../common/common';
   import fs from 'fs';
   import path from 'path';

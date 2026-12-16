@@ -1,5 +1,5 @@
 import _ from 'lodash';
-import log from '../../../core/src/log';
+import log from '@horizon/core/log';
 import throat from 'throat';
 import { NoteChecker } from './note-checker';
 import {

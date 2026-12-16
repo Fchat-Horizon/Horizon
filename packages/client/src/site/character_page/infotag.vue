@@ -15,18 +15,18 @@
 <script setup lang="ts">
   import { computed } from 'vue';
   import { safeAnyAscii } from './safe-ascii';
-  import core from '../../chat/core/core';
+  import core from '@horizon/client/chat/core/core';
   import {
     CharacterInfotag,
     Infotag,
     ListItem
-  } from '../../../../core/src/interfaces';
+  } from '@horizon/core/interfaces';
   import { formatContactLink, formatContactValue } from './contact_utils';
   import { Store } from './data_store';
   import { CONTACT_GROUP_ID } from './interfaces';
-  import { MatchReport } from '../../../../core/src/learn/matcher';
+  import { MatchReport } from '@horizon/core/learn/matcher';
   import { CssClassMap } from './match-report.vue';
-  import { TagId } from '../../../../core/src/learn/matcher-types';
+  import { TagId } from '@horizon/core/learn/matcher-types';
 
   const props = defineProps<{
     infotag: Infotag;

@@ -432,11 +432,15 @@
   import Sortable from 'sortablejs';
 
   import Vue from 'vue';
-  import { Keys } from '../../../../core/src/keys';
+  import { Keys } from '@horizon/core/keys';
   import ChannelList from '../channels/ChannelList.vue';
-  import Dropdown from '../../components/Dropdown.vue';
+  import Dropdown from '@horizon/client/components/Dropdown.vue';
   import CharacterSearch from '../search/CharacterSearch.vue';
-  import { characterImage, getKey, profileLink } from '../../lib/common';
+  import {
+    characterImage,
+    getKey,
+    profileLink
+  } from '@horizon/client/lib/common';
   import ConversationView from './ConversationView.vue';
   import core from '../core/core';
   import {
@@ -447,7 +451,7 @@
     startGroupDragging
   } from '../channels/channelDragDropHighlight';
   import { Character, Connection, Conversation } from '../core/interfaces';
-  import l from '../../lib/localize';
+  import l from '@horizon/client/lib/localize';
   import PmPartnerAdder from '../dialogs/PmPartnerAdder.vue';
   import RecentConversations from '../search/RecentConversations.vue';
   import ReportDialog from '../dialogs/ReportDialog.vue';
@@ -459,16 +463,16 @@
   import ImagePreview from '../preview/ImagePreview.vue';
   import PrivateConversation = Conversation.PrivateConversation;
   import * as _ from 'lodash';
-  import NoteStatus from '../../site/NoteStatus.vue';
+  import NoteStatus from '@horizon/client/site/NoteStatus.vue';
   import AdCenterDialog from '../ads/AdCenter.vue';
   import AdLauncherDialog from '../ads/AdLauncher.vue';
   import ChannelGroupSection from '../channels/ChannelGroupSection.vue';
   import ChannelGroupMenu from '../channels/ChannelGroupMenu.vue';
   import ChannelMenu from '../channels/ChannelMenu.vue';
-  import CustomDialog from '../../components/custom_dialog';
-  import Modal from '../../components/Modal.vue';
+  import CustomDialog from '@horizon/client/components/custom_dialog';
+  import Modal from '@horizon/client/components/Modal.vue';
   import QuickJump from '../search/QuickJump.vue';
-  import { EventBus } from '../../lib/event-bus';
+  import { EventBus } from '@horizon/client/lib/event-bus';
 
   const unreadClasses = {
     [Conversation.UnreadState.None]: '',

@@ -30,9 +30,9 @@
 
 <script lang="ts">
   import * as _ from 'lodash';
-  import CustomDialog from '../../components/custom_dialog';
-  import Modal from '../../components/Modal.vue';
-  import { Character } from '../../../../core/src/fchat/interfaces';
+  import CustomDialog from '@horizon/client/components/custom_dialog';
+  import Modal from '@horizon/client/components/Modal.vue';
+  import { Character } from '@horizon/core/fchat/interfaces';
   import core from '../core/core';
   import { Conversation } from '../core/interfaces';
   import UserView from '../views/UserView.vue';

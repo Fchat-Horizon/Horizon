@@ -1,5 +1,5 @@
 import _ from 'lodash';
-import log from '../../../../../core/src/log';
+import log from '@horizon/core/log';
 
 import { IndexedRequest, IndexedResponse, ProfileStoreCommand } from './types';
 

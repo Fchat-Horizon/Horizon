@@ -5,7 +5,7 @@ import {
   KinkChoice,
   SharedDefinitions,
   SimpleCharacter
-} from '../../../../core/src/interfaces';
+} from '@horizon/core/interfaces';
 
 export interface SharedStore {
   shared: SharedDefinitions;

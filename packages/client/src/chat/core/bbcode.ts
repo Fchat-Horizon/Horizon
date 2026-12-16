@@ -1,14 +1,14 @@
 import Vue from 'vue';
-import { BBCodeElement, CoreBBCodeParser } from '../../bbcode/core';
+import { BBCodeElement, CoreBBCodeParser } from '@horizon/client/bbcode/core';
 //tslint:disable-next-line:match-default-export-name
-import BaseEditor from '../../bbcode/Editor.vue';
+import BaseEditor from '@horizon/client/bbcode/Editor.vue';
 import {
   BBCodeTextTag,
   BBCodeCustomTag,
   BBCodeSimpleTag
-} from '../../bbcode/parser';
+} from '@horizon/client/bbcode/parser';
 import ChannelView from '../channels/ChannelTagView.vue';
-import { normalizeCharacterName } from '../../lib/common';
+import { normalizeCharacterName } from '@horizon/client/lib/common';
 import core from './core';
 import UserView from '../views/UserView.vue';
 

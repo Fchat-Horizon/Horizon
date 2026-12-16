@@ -1,5 +1,5 @@
-import { queuedJoin } from '../../../../core/src/fchat/channels';
-import { decodeHTML, emptyMap, toMap } from '../../../../core/src/fchat/common';
+import { queuedJoin } from '@horizon/core/fchat/channels';
+import { decodeHTML, emptyMap, toMap } from '@horizon/core/fchat/common';
 import { AdManager } from '../ads/ad-manager';
 import {
   characterImage,
@@ -8,10 +8,10 @@ import {
   BroadcastMessage,
   Message,
   messageToString
-} from '../../lib/common';
+} from '@horizon/client/lib/common';
 import core, { effectiveList } from './core';
 import { Channel, Character, Conversation as Interfaces } from './interfaces';
-import l, { LocaleKey } from '../../lib/localize';
+import l, { LocaleKey } from '@horizon/client/lib/localize';
 import {
   CommandContext,
   isAction,
@@ -21,10 +21,10 @@ import {
   indentedCommandName
 } from './slash_commands';
 import MessageType = Interfaces.Message.Type;
-import { EventBus } from '../../lib/event-bus';
+import { EventBus } from '@horizon/client/lib/event-bus';
 import throat from 'throat';
 import Bluebird from 'bluebird';
-import log from '../../../../core/src/log';
+import log from '@horizon/core/log';
 import isChannel = Interfaces.isChannel;
 
 /**

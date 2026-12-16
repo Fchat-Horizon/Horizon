@@ -40,10 +40,10 @@
 </template>
 
 <script lang="ts">
-  import CustomDialog from '../../components/custom_dialog';
-  import Modal from '../../components/Modal.vue';
+  import CustomDialog from '@horizon/client/components/custom_dialog';
+  import Modal from '@horizon/client/components/Modal.vue';
   import core from '../core/core';
-  import l, { LocaleKey } from '../../lib/localize';
+  import l, { LocaleKey } from '@horizon/client/lib/localize';
   import commands, {
     CommandContext,
     ParamType,

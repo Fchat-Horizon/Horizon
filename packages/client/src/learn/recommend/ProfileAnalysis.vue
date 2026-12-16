@@ -62,13 +62,13 @@
 </template>
 <script lang="ts">
   import Vue from 'vue';
-  import core from '../../chat/core/core';
+  import core from '@horizon/client/chat/core/core';
   import {
     ProfileRecommendation,
     ProfileRecommendationAnalyzer
   } from './profile-recommendation';
-  import { CharacterAnalysis } from '../../../../core/src/learn/matcher';
-  import { methods } from '../../site/character_page/data_store';
+  import { CharacterAnalysis } from '@horizon/core/learn/matcher';
+  import { methods } from '@horizon/client/site/character_page/data_store';
 
   export default Vue.extend({
     props: {

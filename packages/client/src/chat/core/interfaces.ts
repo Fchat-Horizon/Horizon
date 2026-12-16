@@ -1,15 +1,15 @@
 //tslint:disable:no-shadowed-variable
-import { Connection } from '../../../../core/src/fchat';
+import { Connection } from '@horizon/core/fchat';
 
-import { Channel, Character } from '../../../../core/src/fchat/interfaces';
+import { Channel, Character } from '@horizon/core/fchat/interfaces';
 import { AdManager } from '../ads/ad-manager';
-import { SmartFilterSettings } from '../../../../core/src/learn/filter/types';
+import { SmartFilterSettings } from '@horizon/core/learn/filter/types';
 import { GeneralSettings } from './general-settings';
 export {
   type Connection,
   Channel,
   type Character
-} from '../../../../core/src/fchat/interfaces';
+} from '@horizon/core/fchat/interfaces';
 export const userStatuses: ReadonlyArray<Character.Status> = [
   'online',
   'looking',

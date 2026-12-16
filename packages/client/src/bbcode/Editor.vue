@@ -189,7 +189,7 @@
   import Vue from 'vue';
   import { mixin as clickaway } from 'vue-clickaway';
   import { getKey } from '../lib/common';
-  import { Keys } from '../../../core/src/keys';
+  import { Keys } from '@horizon/core/keys';
   import { BBCodeElement, CoreBBCodeParser, urlRegex } from './core';
   import core from '../chat/core/core';
   import { defaultButtons, EditorButton, EditorSelection } from './editor';

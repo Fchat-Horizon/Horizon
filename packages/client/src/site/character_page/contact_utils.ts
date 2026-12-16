@@ -1,5 +1,5 @@
-import { urlRegex as websitePattern } from '../../bbcode/core';
-import { Infotag } from '../../../../core/src/interfaces';
+import { urlRegex as websitePattern } from '@horizon/client/bbcode/core';
+import { Infotag } from '@horizon/core/interfaces';
 
 const daUsernamePattern = /^([a-z0-9_\-]+)$/i;
 const daSitePattern = /^https?:\/\/([a-z0-9_\-]+)\.deviantart\.com\//i;

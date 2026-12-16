@@ -1,6 +1,6 @@
 import * as remote from '@electron/remote';
 
-import l from '../../../../packages/client/src/lib/localize';
+import l from '@horizon/client/lib/localize';
 
 function confirmOptions(
   message: string,

@@ -24,7 +24,7 @@
   import { EventBus } from '../lib/event-bus';
   import * as Utils from '../site/utils';
   import { characterImage, normalizeCharacterName } from '../lib/common';
-  import { Character } from '../../../core/src/fchat';
+  import { Character } from '@horizon/core/fchat';
 
   export default Vue.extend({
     props: {

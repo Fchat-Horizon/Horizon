@@ -2568,20 +2568,20 @@
 <script lang="ts">
   import * as fs from 'fs';
   import * as path from 'path';
-  import CustomDialog from '../../components/custom_dialog';
-  import Modal from '../../components/Modal.vue';
+  import CustomDialog from '@horizon/client/components/custom_dialog';
+  import Modal from '@horizon/client/components/Modal.vue';
   import { Editor } from '../core/bbcode';
-  import Tabs from '../../components/tabs';
-  import { BBCodeView } from '../../bbcode/view';
-  import FilterableSelect from '../../components/FilterableSelect.vue';
-  import SettingsOverride from '../../components/settings/SettingsOverride.vue';
-  import SettingsNumber from '../../components/settings/SettingsNumber.vue';
-  import SettingsArray from '../../components/settings/SettingsArray.vue';
-  import SettingsCheckbox from '../../components/settings/SettingsCheckbox.vue';
-  import SettingsSelectOverride from '../../components/settings/SettingsSelectOverride.vue';
-  import LocalizedText from '../../components/localized_text';
-  import { UserInterfaceBBCodeParser } from '../../bbcode/user-interface';
-  import { Settings as DefaultSettings } from '../../lib/common';
+  import Tabs from '@horizon/client/components/tabs';
+  import { BBCodeView } from '@horizon/client/bbcode/view';
+  import FilterableSelect from '@horizon/client/components/FilterableSelect.vue';
+  import SettingsOverride from '@horizon/client/components/settings/SettingsOverride.vue';
+  import SettingsNumber from '@horizon/client/components/settings/SettingsNumber.vue';
+  import SettingsArray from '@horizon/client/components/settings/SettingsArray.vue';
+  import SettingsCheckbox from '@horizon/client/components/settings/SettingsCheckbox.vue';
+  import SettingsSelectOverride from '@horizon/client/components/settings/SettingsSelectOverride.vue';
+  import LocalizedText from '@horizon/client/components/localized_text';
+  import { UserInterfaceBBCodeParser } from '@horizon/client/bbcode/user-interface';
+  import { Settings as DefaultSettings } from '@horizon/client/lib/common';
   import core from '../core/core';
   import {
     Settings as SettingsInterface,
@@ -2593,19 +2593,19 @@
   import l, {
     availableDisplayLanguages,
     setLanguage
-  } from '../../lib/localize';
-  import { formatLanguage } from '../../lib/languages';
-  import { PlatformOS, SpellcheckLanguage } from '../../platform';
+  } from '@horizon/client/lib/localize';
+  import { formatLanguage } from '@horizon/client/lib/languages';
+  import { PlatformOS, SpellcheckLanguage } from '@horizon/client/platform';
   import {
     SmartFilterSettings,
     SmartFilterSelection
-  } from '../../../../core/src/learn/filter/types';
-  import { smartFilterTypes as smartFilterTypesOrigin } from '../../../../core/src/learn/filter/types';
+  } from '@horizon/core/learn/filter/types';
+  import { smartFilterTypes as smartFilterTypesOrigin } from '@horizon/core/learn/filter/types';
   import _ from 'lodash';
-  import { matchesSmartFilters } from '../../../../core/src/learn/filter/smart-filter';
-  import { EventBus } from '../../lib/event-bus';
+  import { matchesSmartFilters } from '@horizon/core/learn/filter/smart-filter';
+  import { EventBus } from '@horizon/client/lib/event-bus';
   import UserView from '../views/UserView.vue';
-  import VirtualList from '../../components/VirtualList.vue';
+  import VirtualList from '@horizon/client/components/VirtualList.vue';
 
   const bbcodeParser = new UserInterfaceBBCodeParser();
 

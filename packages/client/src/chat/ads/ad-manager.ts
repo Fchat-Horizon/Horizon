@@ -12,7 +12,7 @@
 import throat from 'throat';
 import * as _ from 'lodash';
 
-import log from '../../../../core/src/log';
+import log from '@horizon/core/log';
 
 import core from '../core/core';
 import { Conversation } from '../core/interfaces';

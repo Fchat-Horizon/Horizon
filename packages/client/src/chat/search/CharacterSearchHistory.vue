@@ -48,14 +48,14 @@
 </template>
 
 <script lang="ts">
-  import Modal from '../../components/Modal.vue';
-  import Dropdown from '../../components/Dropdown.vue';
-  import CustomDialog from '../../components/custom_dialog';
+  import Modal from '@horizon/client/components/Modal.vue';
+  import Dropdown from '@horizon/client/components/Dropdown.vue';
+  import CustomDialog from '@horizon/client/components/custom_dialog';
   import core from '../core/core';
-  import { BBCodeView } from '../../bbcode/view';
+  import { BBCodeView } from '@horizon/client/bbcode/view';
   import * as _ from 'lodash';
   import { ExtendedSearchData, SearchData } from '../core/interfaces';
-  import l from '../../lib/localize';
+  import l from '@horizon/client/lib/localize';
 
   export default CustomDialog.extend({
     components: {

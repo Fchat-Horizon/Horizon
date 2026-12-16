@@ -246,10 +246,8 @@
   import * as remote from '@electron/remote';
   import { clipboard, ipcRenderer, shell } from 'electron';
   import Vue from 'vue';
-  import l, {
-    setLanguage
-  } from '../../../../../packages/client/src/lib/localize';
-  import LocalizedText from '../../../../../packages/client/src/components/localized_text';
+  import l, { setLanguage } from '@horizon/client/lib/localize';
+  import LocalizedText from '@horizon/client/components/localized_text';
   import { GeneralSettings, defaultHost } from '../../common/common';
   import os from 'os';
   import fs from 'fs';

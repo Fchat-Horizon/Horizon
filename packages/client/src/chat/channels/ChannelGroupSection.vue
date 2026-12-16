@@ -123,7 +123,7 @@
     startChannelDragging
   } from './channelDragDropHighlight';
   import { Conversation } from '../core/interfaces';
-  import l from '../../lib/localize';
+  import l from '@horizon/client/lib/localize';
 
   const unreadClasses = {
     [Conversation.UnreadState.None]: '',

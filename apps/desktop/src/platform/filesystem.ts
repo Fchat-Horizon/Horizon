@@ -2,18 +2,18 @@ import * as remote from '@electron/remote';
 import * as fs from 'fs';
 import * as path from 'path';
 import { promisify } from 'util';
-import { Message as MessageImpl } from '../../../../packages/client/src/lib/common';
+import { Message as MessageImpl } from '@horizon/client/lib/common';
 import core, {
   GLOBAL_SETTINGS_CHARACTER
-} from '../../../../packages/client/src/chat/core/core';
-import { emptyMap } from '../../../../packages/core/src/fchat/common';
+} from '@horizon/client/chat/core/core';
+import { emptyMap } from '@horizon/core/fchat/common';
 import {
   Character,
   Conversation,
   Logs as Logging,
   Settings
-} from '../../../../packages/client/src/chat/core/interfaces';
-import l from '../../../../packages/client/src/lib/localize';
+} from '@horizon/client/chat/core/interfaces';
+import l from '@horizon/client/lib/localize';
 import { isFilesystemArtifact } from '../main/services/log-backup';
 
 const dayMs = 86400000;

@@ -5,4 +5,4 @@
 // so this file only exists to hook up electron-log before the actual worker code loads. Without it, IndexedStore's logging ends up in the worker's console instead of the log file.
 // Have fun doing this in other build targets too :^)
 import '../common/logging';
-import '../../../../packages/client/src/learn/store/worker/store.worker.endpoint';
+import '@horizon/client/learn/store/worker/store.worker.endpoint';

@@ -18,13 +18,13 @@
 </template>
 
 <script lang="ts">
-  import CustomDialog from '../../components/custom_dialog';
-  import Modal from '../../components/Modal.vue';
-  import { SimpleCharacter } from '../../../../core/src/interfaces';
+  import CustomDialog from '@horizon/client/components/custom_dialog';
+  import Modal from '@horizon/client/components/Modal.vue';
+  import { SimpleCharacter } from '@horizon/core/interfaces';
   import * as Utils from '../utils';
-  import l from '../../lib/localize';
+  import l from '@horizon/client/lib/localize';
   // import {methods} from './data_store';
-  import { MemoManager } from '../../chat/character/memo';
+  import { MemoManager } from '@horizon/client/chat/character/memo';
 
   export interface Memo {
     id: number;

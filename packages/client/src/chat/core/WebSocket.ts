@@ -1,5 +1,5 @@
-import { WebSocketConnection } from '../../../../core/src/fchat';
-import log from '../../../../core/src/log';
+import { WebSocketConnection } from '@horizon/core/fchat';
+import log from '@horizon/core/log';
 
 export default class Socket implements WebSocketConnection {
   static host = 'wss://chat.f-list.net/chat2';

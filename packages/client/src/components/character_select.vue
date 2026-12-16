@@ -25,7 +25,7 @@
 
 <script setup lang="ts">
   import { computed } from 'vue';
-  import { SimpleCharacter } from '../../../core/src/interfaces';
+  import { SimpleCharacter } from '@horizon/core/interfaces';
   import * as Utils from '../site/utils';
   import FilterableSelect from './FilterableSelect.vue';
   import l from '../lib/localize';

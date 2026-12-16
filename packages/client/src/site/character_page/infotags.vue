@@ -27,12 +27,12 @@
     CharacterInfotag,
     Infotag,
     InfotagGroup
-  } from '../../../../core/src/interfaces';
+  } from '@horizon/core/interfaces';
   import { Store } from './data_store';
   import InfotagView from './infotag.vue';
-  import { MatchReport } from '../../../../core/src/learn/matcher';
+  import { MatchReport } from '@horizon/core/learn/matcher';
   import { Character } from './interfaces';
-  import l from '../../lib/localize';
+  import l from '@horizon/client/lib/localize';
 
   export default Vue.extend({
     components: { infotag: InfotagView },

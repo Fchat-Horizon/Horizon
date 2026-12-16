@@ -37,16 +37,16 @@
 
 <script lang="ts">
   import * as _ from 'lodash';
-  import CustomDialog from '../../components/custom_dialog';
-  import LocalizedText from '../../components/localized_text';
-  import Modal from '../../components/Modal.vue';
-  import { Character } from '../../../../core/src/fchat/interfaces';
-  import { AdCachedPosting } from '../../learn/ad-cache';
+  import CustomDialog from '@horizon/client/components/custom_dialog';
+  import LocalizedText from '@horizon/client/components/localized_text';
+  import Modal from '@horizon/client/components/Modal.vue';
+  import { Character } from '@horizon/core/fchat/interfaces';
+  import { AdCachedPosting } from '@horizon/client/learn/ad-cache';
   import core from '../core/core';
-  import { formatTime } from '../../lib/common';
+  import { formatTime } from '@horizon/client/lib/common';
   import UserView from '../views/UserView.vue';
-  import { BBCodeView } from '../../bbcode/view';
-  import l from '../../lib/localize';
+  import { BBCodeView } from '@horizon/client/bbcode/view';
+  import l from '@horizon/client/lib/localize';
   import { PropType } from 'vue';
 
   export default CustomDialog.extend({

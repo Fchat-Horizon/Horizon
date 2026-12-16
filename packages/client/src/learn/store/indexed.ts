@@ -1,17 +1,14 @@
-import log from '../../../../core/src/log';
+import log from '@horizon/core/log';
 import * as _ from 'lodash';
 
 import {
   Character as ComplexCharacter,
   CharacterGroup,
   Guestbook
-} from '../../site/character_page/interfaces';
-import { CharacterAnalysis } from '../../../../core/src/learn/matcher';
+} from '@horizon/client/site/character_page/interfaces';
+import { CharacterAnalysis } from '@horizon/core/learn/matcher';
 import { PermanentIndexedStore, ProfileRecord } from './types';
-import {
-  CharacterImage,
-  SimpleCharacter
-} from '../../../../core/src/interfaces';
+import { CharacterImage, SimpleCharacter } from '@horizon/core/interfaces';
 
 async function promisifyRequest<T>(req: IDBRequest): Promise<T> {
   return new Promise<T>((resolve, reject) => {

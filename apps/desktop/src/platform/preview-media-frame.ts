@@ -3,7 +3,7 @@ import {
   MediaFrame,
   MediaFrameEvents,
   MediaFrameRequest
-} from '../../../../packages/client/src/chat/preview/media-frame';
+} from '@horizon/client/chat/preview/media-frame';
 
 interface DidFailLoadEvent extends Event {
   errorCode: number;

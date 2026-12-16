@@ -1,7 +1,7 @@
 import _ from 'lodash';
 import Axios from 'axios';
 
-import { CharacterAnalysis, Matcher } from '../../../../core/src/learn/matcher';
+import { CharacterAnalysis, Matcher } from '@horizon/core/learn/matcher';
 import {
   FurryPreference,
   Gender,
@@ -10,8 +10,8 @@ import {
   Scoring,
   Species,
   TagId
-} from '../../../../core/src/learn/matcher-types';
-import { characterImage } from '../../lib/common';
+} from '@horizon/core/learn/matcher-types';
+import { characterImage } from '@horizon/client/lib/common';
 import { ProfileCache } from '../profile-cache';
 
 export enum ProfileRecommendationLevel {

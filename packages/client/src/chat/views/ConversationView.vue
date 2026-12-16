@@ -500,12 +500,12 @@
 
 <script lang="ts">
   import Vue from 'vue';
-  import { EditorButton, EditorSelection } from '../../bbcode/editor';
-  import { BBCodeView } from '../../bbcode/view';
+  import { EditorButton, EditorSelection } from '@horizon/client/bbcode/editor';
+  import { BBCodeView } from '@horizon/client/bbcode/view';
   import Modal, {
     isShowing as anyDialogsShown
-  } from '../../components/Modal.vue';
-  import { Keys } from '../../../../core/src/keys';
+  } from '@horizon/client/components/Modal.vue';
+  import { Keys } from '@horizon/core/keys';
   import CharacterAdView from '../character/CharacterAdView.vue';
   import { Editor } from '../core/bbcode';
   import CommandHelp from '../dialogs/CommandHelp.vue';
@@ -514,7 +514,7 @@
     errorToString,
     getByteLength,
     getKey
-  } from '../../lib/common';
+  } from '@horizon/client/lib/common';
   import ConversationSettings from '../dialogs/ConversationSettings.vue';
   import ConversationAdSettings from '../ads/ConversationAdSettings.vue';
   import core from '../core/core';
@@ -525,7 +525,7 @@
     Conversation,
     Settings
   } from '../core/interfaces';
-  import l from '../../lib/localize';
+  import l from '@horizon/client/lib/localize';
   import Logs from '../dialogs/Logs.vue';
   import ManageChannel from '../channels/ManageChannel.vue';
   import MessageView from '../core/message_view';
@@ -534,11 +534,11 @@
   import UserView from './UserView.vue';
   import CharacterChannelList from '../character/CharacterChannelList.vue';
   import * as _ from 'lodash';
-  import Dropdown from '../../components/Dropdown.vue';
-  import { EventBus } from '../../lib/event-bus';
+  import Dropdown from '@horizon/client/components/Dropdown.vue';
+  import { EventBus } from '@horizon/client/lib/event-bus';
   import { MemoManager } from '../character/memo';
-  import { CharacterMemo } from '../../site/character_page/interfaces';
-  import { UserInterfaceBBCodeParser } from '../../bbcode/user-interface';
+  import { CharacterMemo } from '@horizon/client/site/character_page/interfaces';
+  import { UserInterfaceBBCodeParser } from '@horizon/client/bbcode/user-interface';
 
   const UIBbcodeParser = new UserInterfaceBBCodeParser();
 

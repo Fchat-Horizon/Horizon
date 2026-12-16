@@ -12,7 +12,7 @@ import { openURLExternally } from './main';
 import { app, DownloadItem, IpcMainEvent } from 'electron';
 import { getSafeLanguages, updateSupportedLanguages } from '../common/language';
 import { BlockerIntegration } from './blocker/blocker';
-import l from '../../../../packages/client/src/lib/localize';
+import l from '@horizon/client/lib/localize';
 
 /**
  * @constant

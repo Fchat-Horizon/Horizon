@@ -138,21 +138,21 @@
 <script lang="ts">
   import Vue from 'vue';
   import core from '../core/core';
-  import { methods } from '../../site/character_page/data_store';
-  import { Character as ComplexCharacter } from '../../site/character_page/interfaces';
+  import { methods } from '@horizon/client/site/character_page/data_store';
+  import { Character as ComplexCharacter } from '@horizon/client/site/character_page/interfaces';
   import {
     CharacterAnalysis,
     Matcher,
     MatchReport,
     Score
-  } from '../../../../core/src/learn/matcher';
-  import { Character as CharacterStatus } from '../../../../core/src/fchat';
+  } from '@horizon/core/learn/matcher';
+  import { Character as CharacterStatus } from '@horizon/core/fchat';
   import { getStatusClasses, StatusClasses } from '../views/UserView.vue';
   import * as _ from 'lodash';
-  import { AdCachedPosting } from '../../learn/ad-cache';
-  import { ProfileCache } from '../../learn/profile-cache';
-  import { formatTime } from '../../lib/common';
-  import * as Utils from '../../site/utils';
+  import { AdCachedPosting } from '@horizon/client/learn/ad-cache';
+  import { ProfileCache } from '@horizon/client/learn/profile-cache';
+  import { formatTime } from '@horizon/client/lib/common';
+  import * as Utils from '@horizon/client/site/utils';
   import MatchTags from './MatchTags.vue';
   import {
     furryPreferenceMapping,
@@ -162,16 +162,16 @@
     Species,
     SubDomRole,
     TagId
-  } from '../../../../core/src/learn/matcher-types';
-  import { truncateBBCode } from '../../bbcode/parser';
-  import { BBCodeView } from '../../bbcode/view';
-  import { EventBus } from '../../lib/event-bus';
-  import { Character, CustomKink } from '../../../../core/src/interfaces';
+  } from '@horizon/core/learn/matcher-types';
+  import { truncateBBCode } from '@horizon/client/bbcode/parser';
+  import { BBCodeView } from '@horizon/client/bbcode/view';
+  import { EventBus } from '@horizon/client/lib/event-bus';
+  import { Character, CustomKink } from '@horizon/core/interfaces';
   import {
     matchesSmartFilters,
     testSmartFilters
-  } from '../../../../core/src/learn/filter/smart-filter';
-  import { smartFilterTypes } from '../../../../core/src/learn/filter/types';
+  } from '@horizon/core/learn/filter/smart-filter';
+  import { smartFilterTypes } from '@horizon/core/learn/filter/types';
   import { Conversation } from '../core/interfaces';
   import MessageView from '../core/message_view';
 

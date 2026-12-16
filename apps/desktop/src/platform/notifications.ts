@@ -1,9 +1,9 @@
 import * as remote from '@electron/remote';
-import core from '../../../../packages/client/src/chat/core/core';
-import { Conversation } from '../../../../packages/client/src/chat/core/interfaces';
+import core from '@horizon/client/chat/core/core';
+import { Conversation } from '@horizon/client/chat/core/interfaces';
 //tslint:disable-next-line:match-default-export-name
-import BaseNotifications from '../../../../packages/client/src/chat/core/notifications';
-import l from '../../../../packages/client/src/lib/localize';
+import BaseNotifications from '@horizon/client/chat/core/notifications';
+import l from '@horizon/client/lib/localize';
 
 const browserWindow = remote.getCurrentWindow();
 

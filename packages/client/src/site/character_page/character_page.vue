@@ -232,14 +232,14 @@
 
   import { safeAnyAscii } from './safe-ascii';
   import Vue from 'vue';
-  import log from '../../../../core/src/log';
+  import log from '@horizon/core/log';
 
-  import { StandardBBCodeParser } from '../../bbcode/standard';
-  import { BBCodeView } from '../../bbcode/view';
+  import { StandardBBCodeParser } from '@horizon/client/bbcode/standard';
+  import { BBCodeView } from '@horizon/client/bbcode/view';
   import {
     CharacterCacheRecord,
     ProfileCache
-  } from '../../learn/profile-cache';
+  } from '@horizon/client/learn/profile-cache';
   import * as Utils from '../utils';
   import { methods, Store } from './data_store';
   import {
@@ -249,8 +249,8 @@
     SharedStore
   } from './interfaces';
 
-  import DateDisplay from '../../components/date_display.vue';
-  import Tabs from '../../components/tabs';
+  import DateDisplay from '@horizon/client/components/date_display.vue';
+  import Tabs from '@horizon/client/components/tabs';
   import FriendsView from './friends.vue';
   import GuestbookView from './guestbook.vue';
   import ImagesView from './images.vue';
@@ -258,15 +258,12 @@
   import CharacterKinksView from './kinks.vue';
   import ReconView from './recon.vue';
   import Sidebar from './sidebar.vue';
-  import core from '../../chat/core/core';
-  import { MatchReport } from '../../../../core/src/learn/matcher';
+  import core from '@horizon/client/chat/core/core';
+  import { MatchReport } from '@horizon/core/learn/matcher';
   import MatchReportView from './match-report.vue';
-  import ProfileAnalysis from '../../learn/recommend/ProfileAnalysis.vue';
-  import {
-    CharacterImage,
-    SimpleCharacter
-  } from '../../../../core/src/interfaces';
-  import l from '../../lib/localize';
+  import ProfileAnalysis from '@horizon/client/learn/recommend/ProfileAnalysis.vue';
+  import { CharacterImage, SimpleCharacter } from '@horizon/core/interfaces';
+  import l from '@horizon/client/lib/localize';
   import { ProfileViewerGalleryType } from '../utils';
 
   const CHARACTER_CACHE_EXPIRE = 7 * 24 * 60 * 60 * 1000; // 7 days (milliseconds)

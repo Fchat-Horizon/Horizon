@@ -153,12 +153,12 @@
 </template>
 
 <script lang="ts">
-  import CustomDialog from '../../components/custom_dialog';
-  import LocalizedText from '../../components/localized_text';
-  import Modal from '../../components/Modal.vue';
+  import CustomDialog from '@horizon/client/components/custom_dialog';
+  import LocalizedText from '@horizon/client/components/localized_text';
+  import Modal from '@horizon/client/components/Modal.vue';
   import core from '../core/core';
   import _ from 'lodash';
-  import l, { lp } from '../../lib/localize';
+  import l, { lp } from '@horizon/client/lib/localize';
 
   export default CustomDialog.extend({
     components: { modal: Modal, 'localized-text': LocalizedText },

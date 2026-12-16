@@ -87,11 +87,11 @@
 
 <script lang="ts">
   import Vue from 'vue';
-  import { getKey } from '../../lib/common';
+  import { getKey } from '@horizon/client/lib/common';
   import core from '../core/core';
   import { Conversation } from '../core/interfaces';
-  import { Keys } from '../../../../core/src/keys';
-  import l, { lp } from '../../lib/localize';
+  import { Keys } from '@horizon/core/keys';
+  import l, { lp } from '@horizon/client/lib/localize';
 
   interface SearchResult {
     key: string;

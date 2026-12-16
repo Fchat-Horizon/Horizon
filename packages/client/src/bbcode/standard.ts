@@ -1,6 +1,6 @@
 import Vue from 'vue';
 import { BBCodeElement } from './core';
-import { InlineDisplayMode, InlineImage } from '../../../core/src/interfaces';
+import { InlineDisplayMode, InlineImage } from '@horizon/core/interfaces';
 import * as Utils from '../site/utils';
 import { CoreBBCodeParser } from './core';
 import { BBCodeCustomTag, BBCodeSimpleTag, BBCodeTextTag } from './parser';

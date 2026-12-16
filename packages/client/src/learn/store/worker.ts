@@ -2,15 +2,12 @@ import {
   Character as ComplexCharacter,
   CharacterGroup,
   Guestbook
-} from '../../site/character_page/interfaces';
+} from '@horizon/client/site/character_page/interfaces';
 import { PermanentIndexedStore, ProfileRecord } from './types';
-import {
-  CharacterImage,
-  SimpleCharacter
-} from '../../../../core/src/interfaces';
+import { CharacterImage, SimpleCharacter } from '@horizon/core/interfaces';
 
 import { WorkerClient } from './worker/client';
-import log from '../../../../core/src/log';
+import log from '@horizon/core/log';
 
 export class WorkerStore implements PermanentIndexedStore {
   // @ts-ignore

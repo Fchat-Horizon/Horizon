@@ -309,31 +309,28 @@
   import * as fs from 'fs';
   import * as path from 'path';
   import Vue from 'vue';
-  import Chat from '../../../../../packages/client/src/chat/views/Chat.vue';
-  import {
-    characterImage,
-    Settings
-  } from '../../../../../packages/client/src/lib/common';
-  import core from '../../../../../packages/client/src/chat/core/core';
-  import l from '../../../../../packages/client/src/lib/localize';
-  import Logs from '../../../../../packages/client/src/chat/dialogs/Logs.vue';
-  import SettingsView from '../../../../../packages/client/src/chat/dialogs/SettingsView.vue';
-  import UITest from '../../../../../packages/client/src/chat/views/UITest.vue';
-  import Socket from '../../../../../packages/client/src/chat/core/WebSocket';
-  import Modal from '../../../../../packages/client/src/components/Modal.vue';
-  import Toast from '../../../../../packages/client/src/components/Toast.vue';
+  import Chat from '@horizon/client/chat/views/Chat.vue';
+  import { characterImage, Settings } from '@horizon/client/lib/common';
+  import core from '@horizon/client/chat/core/core';
+  import l from '@horizon/client/lib/localize';
+  import Logs from '@horizon/client/chat/dialogs/Logs.vue';
+  import SettingsView from '@horizon/client/chat/dialogs/SettingsView.vue';
+  import UITest from '@horizon/client/chat/views/UITest.vue';
+  import Socket from '@horizon/client/chat/core/WebSocket';
+  import Modal from '@horizon/client/components/Modal.vue';
+  import Toast from '@horizon/client/components/Toast.vue';
   import {
     toasts,
     showToast,
     updateToast,
     dismissToast
-  } from '../../../../../packages/client/src/lib/toast';
-  import { SimpleCharacter } from '../../../../../packages/core/src/interfaces';
-  import CharacterPage from '../../../../../packages/client/src/site/character_page/character_page.vue';
+  } from '@horizon/client/lib/toast';
+  import { SimpleCharacter } from '@horizon/core/interfaces';
+  import CharacterPage from '@horizon/client/site/character_page/character_page.vue';
   import WordDefinition, {
     DictionaryMode
-  } from '../../../../../packages/client/src/learn/dictionary/WordDefinition.vue';
-  import ProfileAnalysis from '../../../../../packages/client/src/learn/recommend/ProfileAnalysis.vue';
+  } from '@horizon/client/learn/dictionary/WordDefinition.vue';
+  import ProfileAnalysis from '@horizon/client/learn/recommend/ProfileAnalysis.vue';
   import { defaultHost, GeneralSettings } from '../../common/common';
   import {
     requestApiTicket,
@@ -345,13 +342,13 @@
   import {
     EventBus,
     OpenSettingsMenuEvent
-  } from '../../../../../packages/client/src/lib/event-bus';
+  } from '@horizon/client/lib/event-bus';
 
-  import BBCodeTester from '../../../../../packages/client/src/bbcode/Tester.vue';
-  import { BBCodeView } from '../../../../../packages/client/src/bbcode/view';
-  import { EIconStore } from '../../../../../packages/client/src/learn/eicon/store';
+  import BBCodeTester from '@horizon/client/bbcode/Tester.vue';
+  import { BBCodeView } from '@horizon/client/bbcode/view';
+  import { EIconStore } from '@horizon/client/learn/eicon/store';
   import { SecureStore } from '../../platform/secure-store';
-  import { ProfileViewerGalleryType } from '../../../../../packages/client/src/site/utils';
+  import { ProfileViewerGalleryType } from '@horizon/client/site/utils';
 
   const webContents = remote.getCurrentWebContents();
   const parent = remote.getCurrentWindow().webContents;

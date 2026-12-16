@@ -2,7 +2,7 @@ import * as _ from 'lodash';
 import {
   formatLanguage,
   knownLanguageNames
-} from '../../../../packages/client/src/lib/languages';
+} from '@horizon/client/lib/languages';
 
 export { formatLanguage, knownLanguageNames };
 

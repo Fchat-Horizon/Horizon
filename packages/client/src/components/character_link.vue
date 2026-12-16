@@ -9,7 +9,7 @@
 
 <script lang="ts">
   import Vue from 'vue';
-  import { SimpleCharacter } from '../../../core/src/interfaces';
+  import { SimpleCharacter } from '@horizon/core/interfaces';
   import * as Utils from '../site/utils';
   import l from '../lib/localize';
 

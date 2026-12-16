@@ -24,9 +24,9 @@
   import * as Utils from '../utils';
   import { methods } from './data_store';
   import { Character } from './interfaces';
-  import { SimpleCharacter } from '../../../../core/src/interfaces';
-  import core from '../../chat/core/core';
-  import l from '../../lib/localize';
+  import { SimpleCharacter } from '@horizon/core/interfaces';
+  import core from '@horizon/client/chat/core/core';
+  import l from '@horizon/client/lib/localize';
 
   const props = defineProps<{
     character: Character;

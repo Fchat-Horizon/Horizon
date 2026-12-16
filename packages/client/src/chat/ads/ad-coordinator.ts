@@ -20,7 +20,7 @@
  * No `navigator.locks`? Then we fall back to a local lock.
  */
 
-import log from '../../../../core/src/log';
+import log from '@horizon/core/log';
 import core from '../core/core';
 
 /**

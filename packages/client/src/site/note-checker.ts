@@ -1,5 +1,5 @@
 import { SiteSession, SiteSessionInterface } from './site-session';
-import log from '../../../core/src/log';
+import log from '@horizon/core/log';
 import { EventBus } from '../lib/event-bus';
 import core from '../chat/core/core';
 /* tslint:disable:no-unsafe-any */

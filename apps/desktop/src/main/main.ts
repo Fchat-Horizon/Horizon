@@ -52,7 +52,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { execFile, execFileSync, execSync, spawn } from 'child_process';
 // import * as url from 'url';
-import l from '../../../../packages/client/src/lib/localize';
+import l from '@horizon/client/lib/localize';
 import { defaultHost, GeneralSettings } from '../common/common';
 // import BrowserWindow = electron.BrowserWindow;
 import MenuItemConstructorOptions = electron.MenuItemConstructorOptions;
@@ -64,7 +64,7 @@ import { Event } from 'electron/main';
 import { autoUpdater, UpdateCheckResult } from 'electron-updater';
 import Axios from 'axios';
 import { registerPreviewPageFetch } from './preview-page-fetch';
-import { ProfileViewerGalleryType } from '../../../../packages/client/src/site/utils';
+import { ProfileViewerGalleryType } from '@horizon/client/site/utils';
 import { getSafeLanguages } from '../common/language';
 import {
   cancelSyncJobs,

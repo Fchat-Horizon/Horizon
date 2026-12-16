@@ -4,15 +4,15 @@ import {
   VNode,
   VNodeChildrenArrayContents
 } from 'vue';
-import { Channel } from '../../../../core/src/fchat';
-import { Score } from '../../../../core/src/learn/matcher';
-import { BBCodeView } from '../../bbcode/view';
-import { formatTime } from '../../lib/common';
+import { Channel } from '@horizon/core/fchat';
+import { Score } from '@horizon/core/learn/matcher';
+import { BBCodeView } from '@horizon/client/bbcode/view';
+import { formatTime } from '@horizon/client/lib/common';
 import core from './core';
 import { Conversation } from './interfaces';
 import UserView from '../views/UserView.vue';
-import IconView from '../../bbcode/IconView.vue';
-import { Scoring } from '../../../../core/src/learn/matcher-types';
+import IconView from '@horizon/client/bbcode/IconView.vue';
+import { Scoring } from '@horizon/core/learn/matcher-types';
 
 const userPostfix: { [key: number]: string | undefined } = {
   [Conversation.Message.Type.Message]: ': ',

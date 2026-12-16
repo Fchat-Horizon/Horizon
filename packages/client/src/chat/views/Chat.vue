@@ -207,26 +207,23 @@
 </template>
 
 <script lang="ts">
-  import log from '../../../../core/src/log';
+  import log from '@horizon/core/log';
   import Vue from 'vue';
-  import { getKey } from '../../lib/common';
-  import Modal from '../../components/Modal.vue';
-  import CustomDialog from '../../components/custom_dialog';
-  import {
-    InlineDisplayMode,
-    SimpleCharacter
-  } from '../../../../core/src/interfaces';
-  import { Keys } from '../../../../core/src/keys';
+  import { getKey } from '@horizon/client/lib/common';
+  import Modal from '@horizon/client/components/Modal.vue';
+  import CustomDialog from '@horizon/client/components/custom_dialog';
+  import { InlineDisplayMode, SimpleCharacter } from '@horizon/core/interfaces';
+  import { Keys } from '@horizon/core/keys';
   import ChatView from './ChatView.vue';
-  import { errorToString, characterImage } from '../../lib/common';
+  import { errorToString, characterImage } from '@horizon/client/lib/common';
   import core from '../core/core';
-  import l from '../../lib/localize';
-  import LocalizedText from '../../components/localized_text';
+  import l from '@horizon/client/lib/localize';
+  import LocalizedText from '@horizon/client/components/localized_text';
   import Logs from '../dialogs/Logs.vue';
   import Tips from './Tips.vue';
   import { init as profileApiInit } from '../core/profile_api';
   import { AdManager } from '../ads/ad-manager';
-  import { EventBus } from '../../lib/event-bus';
+  import { EventBus } from '@horizon/client/lib/event-bus';
 
   type BBCodeNode = Node & { bbcodeTag?: string; bbcodeParam?: string };
 

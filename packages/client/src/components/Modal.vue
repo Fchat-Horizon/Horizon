@@ -71,7 +71,7 @@
 <script lang="ts">
   import Vue from 'vue';
   import { getKey } from '../lib/common';
-  import { Keys } from '../../../core/src/keys';
+  import { Keys } from '@horizon/core/keys';
   import l from '../lib/localize';
 
   //sorry for importing core here. let's not pretend like this component is going to be used in a site/ build like it was intended for Maya's 2.0 anyway

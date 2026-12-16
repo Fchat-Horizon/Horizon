@@ -7,7 +7,7 @@
  */
 import log from 'electron-log'; //tslint:disable-line:match-default-export-name
 
-import { setLogger } from '../../../../packages/core/src/log';
+import { setLogger } from '@horizon/core/log';
 
 setLogger(log);
 

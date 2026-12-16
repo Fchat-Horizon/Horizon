@@ -1,6 +1,6 @@
 import { ImageUrlMutator } from '../image-url-mutator';
 import { ImagePreviewHelper } from './helper';
-import core from '../../core/core';
+import core from '@horizon/client/chat/core/core';
 
 export interface PreviewPage {
   mediaUrl?: string;

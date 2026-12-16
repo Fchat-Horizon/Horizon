@@ -1,5 +1,5 @@
 import { ipcRenderer } from 'electron';
-import l from '../../../../../packages/client/src/lib/localize';
+import l from '@horizon/client/lib/localize';
 
 /** Acquire before the first write/await; release only the lease we acquired. */
 export function acquireDataSession(): () => void {

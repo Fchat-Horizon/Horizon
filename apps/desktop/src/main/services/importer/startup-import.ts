@@ -1,7 +1,7 @@
 import * as remote from '@electron/remote';
 import fs from 'node:fs';
 import { ipcRenderer } from 'electron';
-import l, { lp } from '../../../../../../packages/client/src/lib/localize';
+import l, { lp } from '@horizon/client/lib/localize';
 import * as VanillaImporter from './vanilla-importer';
 import { SlimcatImporter } from '../index';
 import { GeneralSettings } from '../../../common/common';

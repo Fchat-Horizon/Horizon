@@ -1,10 +1,10 @@
 import core from '../chat/core/core';
-import { Character as CharacterFChatInf } from '../../../core/src/fchat';
+import { Character as CharacterFChatInf } from '@horizon/core/fchat';
 import { Character as ComplexCharacter } from '../site/character_page/interfaces';
-import { Matcher } from '../../../core/src/learn/matcher';
+import { Matcher } from '@horizon/core/learn/matcher';
 import { AdCache } from './ad-cache';
 import { ProfileCacheQueueEntry } from './cache-manager';
-import { TagId } from '../../../core/src/learn/matcher-types';
+import { TagId } from '@horizon/core/learn/matcher-types';
 
 export class CharacterProfiler {
   static readonly ADVERTISEMENT_RECENT_RANGE = 22 * 60 * 1000;

@@ -23,8 +23,8 @@
   import { Conversation } from '../core/interfaces';
   import CustomContextMenu, {
     ContextMenuItemProps
-  } from '../../components/CustomContextMenu.vue';
-  import l from '../../lib/localize';
+  } from '@horizon/client/components/CustomContextMenu.vue';
+  import l from '@horizon/client/lib/localize';
   import core from '../core/core';
 
   export default Vue.extend({

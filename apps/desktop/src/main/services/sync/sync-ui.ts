@@ -18,7 +18,7 @@ import { clipboard, ipcRenderer } from 'electron';
 import log from 'electron-log';
 import * as path from 'path';
 import QRCode from 'qrcode';
-import l, { lp } from '../../../../../../packages/client/src/lib/localize';
+import l, { lp } from '@horizon/client/lib/localize';
 import type { ExporterVm } from '../exporter-vm';
 import { LogSyncServer } from './server';
 import { acquireDataSession } from '../data-session';

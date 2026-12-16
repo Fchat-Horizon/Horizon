@@ -21,16 +21,16 @@ import {
 } from './conversation-draft-cache';
 import ChannelConversation = Conversation.ChannelConversation;
 import Message = Conversation.Message;
-import { Character } from '../../../core/src/fchat/interfaces';
-import { emptyMap } from '../../../core/src/fchat/common';
+import { Character } from '@horizon/core/fchat/interfaces';
+import { emptyMap } from '@horizon/core/fchat/common';
 import Bluebird from 'bluebird';
 import ChatMessage = Conversation.ChatMessage;
 import { GeneralSettings } from '../chat/core/general-settings';
-import { Gender } from '../../../core/src/learn/matcher-types';
+import { Gender } from '@horizon/core/learn/matcher-types';
 import { WorkerStore } from './store/worker';
 import { PermanentIndexedStore } from './store/types';
 
-import log from '../../../core/src/log';
+import log from '@horizon/core/log';
 import { testSmartFilterForPrivateMessage } from '../chat/core/conversations'; //tslint:disable-line:match-default-export-name
 
 export interface ProfileCacheQueueEntry {

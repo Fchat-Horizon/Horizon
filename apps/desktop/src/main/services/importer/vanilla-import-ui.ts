@@ -4,7 +4,7 @@ import os from 'os';
 import path from 'path';
 import { ipcRenderer } from 'electron';
 import log from 'electron-log';
-import l, { lp } from '../../../../../../packages/client/src/lib/localize';
+import l, { lp } from '@horizon/client/lib/localize';
 import type { ExporterVm } from '../exporter-vm';
 import * as VanillaImporter from './vanilla-importer';
 

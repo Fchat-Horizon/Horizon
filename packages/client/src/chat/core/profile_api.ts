@@ -1,13 +1,13 @@
 import Axios from 'axios';
 import Vue from 'vue';
-import Editor from '../../bbcode/Editor.vue';
-import { BBCodeView } from '../../bbcode/view';
-import { InlineDisplayMode } from '../../../../core/src/interfaces';
-import { StandardBBCodeParser } from '../../bbcode/standard';
-import CharacterLink from '../../components/character_link.vue';
-import CharacterSelect from '../../components/character_select.vue';
-import DateDisplay from '../../components/date_display.vue';
-import SimplePager from '../../components/simple_pager.vue';
+import Editor from '@horizon/client/bbcode/Editor.vue';
+import { BBCodeView } from '@horizon/client/bbcode/view';
+import { InlineDisplayMode } from '@horizon/core/interfaces';
+import { StandardBBCodeParser } from '@horizon/client/bbcode/standard';
+import CharacterLink from '@horizon/client/components/character_link.vue';
+import CharacterSelect from '@horizon/client/components/character_select.vue';
+import DateDisplay from '@horizon/client/components/date_display.vue';
+import SimplePager from '@horizon/client/components/simple_pager.vue';
 
 import {
   Character as CharacterInfo,
@@ -23,8 +23,11 @@ import {
   ListItem,
   Settings,
   SimpleCharacter
-} from '../../../../core/src/interfaces';
-import { registerMethod, Store } from '../../site/character_page/data_store';
+} from '@horizon/core/interfaces';
+import {
+  registerMethod,
+  Store
+} from '@horizon/client/site/character_page/data_store';
 import {
   Character,
   CharacterKink,
@@ -34,11 +37,11 @@ import {
   Guestbook,
   GuestbookPost,
   KinkChoiceFull
-} from '../../site/character_page/interfaces';
-import * as Utils from '../../site/utils';
+} from '@horizon/client/site/character_page/interfaces';
+import * as Utils from '@horizon/client/site/utils';
 import core from './core';
-import { EventBus } from '../../lib/event-bus';
-import { decodeHTML } from '../../../../core/src/fchat/common';
+import { EventBus } from '@horizon/client/lib/event-bus';
+import { decodeHTML } from '@horizon/core/fchat/common';
 
 let horizonDevs: string[] = [];
 let horizonContributors: Map<string, string | undefined> = new Map();

@@ -1,4 +1,4 @@
-import { Character as CharacterProfile } from '../../../client/src/site/character_page/interfaces';
+import { Character as CharacterProfile } from '@horizon/client/site/character_page/interfaces';
 import { CharacterOverrides } from './characters';
 
 //tslint:disable:no-shadowed-variable

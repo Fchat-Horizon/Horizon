@@ -117,13 +117,13 @@
 </template>
 
 <script lang="ts">
-  import CustomDialog from '../../components/custom_dialog';
-  import Modal from '../../components/Modal.vue';
-  import Tabs from '../../components/tabs';
-  import VirtualList from '../../components/VirtualList.vue';
-  import { Channel } from '../../../../core/src/fchat';
+  import CustomDialog from '@horizon/client/components/custom_dialog';
+  import Modal from '@horizon/client/components/Modal.vue';
+  import Tabs from '@horizon/client/components/tabs';
+  import VirtualList from '@horizon/client/components/VirtualList.vue';
+  import { Channel } from '@horizon/core/fchat';
   import core from '../core/core';
-  import l from '../../lib/localize';
+  import l from '@horizon/client/lib/localize';
 
   export default CustomDialog.extend({
     components: { modal: Modal, tabs: Tabs, 'virtual-list': VirtualList },

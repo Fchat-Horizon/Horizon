@@ -140,11 +140,11 @@
 
 <script lang="ts">
   import Axios from 'axios';
-  import { BBCodeView } from '../../bbcode/view';
-  import CustomDialog from '../../components/custom_dialog';
-  import FilterableSelect from '../../components/FilterableSelect.vue';
-  import Modal from '../../components/Modal.vue';
-  import { characterImage } from '../../lib/common';
+  import { BBCodeView } from '@horizon/client/bbcode/view';
+  import CustomDialog from '@horizon/client/components/custom_dialog';
+  import FilterableSelect from '@horizon/client/components/FilterableSelect.vue';
+  import Modal from '@horizon/client/components/Modal.vue';
+  import { characterImage } from '@horizon/client/lib/common';
   import core from '../core/core';
   import {
     Character,
@@ -154,12 +154,12 @@
     SearchKink,
     SearchSpecies
   } from '../core/interfaces';
-  import l from '../../lib/localize';
+  import l from '@horizon/client/lib/localize';
   import UserView from '../views/UserView.vue';
   import * as _ from 'lodash';
-  import { EventBus } from '../../lib/event-bus';
+  import { EventBus } from '@horizon/client/lib/event-bus';
   import CharacterSearchHistory from './CharacterSearchHistory.vue';
-  import { Matcher } from '../../../../core/src/learn/matcher';
+  import { Matcher } from '@horizon/core/learn/matcher';
   import {
     Gender,
     kinkMatchScoreMap,
@@ -170,8 +170,8 @@
     speciesMapping,
     speciesNames,
     TagId
-  } from '../../../../core/src/learn/matcher-types';
-  import { CharacterCacheRecord } from '../../learn/profile-cache';
+  } from '@horizon/core/learn/matcher-types';
+  import { CharacterCacheRecord } from '@horizon/client/learn/profile-cache';
   import Bluebird from 'bluebird';
 
   type Options = {

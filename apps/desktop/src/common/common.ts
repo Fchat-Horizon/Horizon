@@ -1,10 +1,10 @@
 import * as electron from 'electron';
 import * as path from 'path';
-import { ProfileViewerGalleryType } from '../../../../packages/client/src/site/utils';
+import { ProfileViewerGalleryType } from '@horizon/client/site/utils';
 import {
   GeneralSettings as GeneralSettingsInterface,
   ColorblindMode
-} from '../../../../packages/client/src/chat/core/general-settings';
+} from '@horizon/client/chat/core/general-settings';
 
 import log from 'electron-log'; //tslint:disable-line:match-default-export-name
 

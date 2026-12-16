@@ -3,7 +3,7 @@ import {
   InlineDisplayMode,
   Settings,
   SimpleCharacter
-} from '../../../core/src/interfaces';
+} from '@horizon/core/interfaces';
 
 type FlashMessageType = 'info' | 'success' | 'warning' | 'danger';
 type FlashMessageImpl = (type: FlashMessageType, message: string) => void;

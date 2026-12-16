@@ -1,4 +1,4 @@
-import { getByteLength } from '../../lib/common';
+import { getByteLength } from '@horizon/client/lib/common';
 
 let crcTable!: number[];
 

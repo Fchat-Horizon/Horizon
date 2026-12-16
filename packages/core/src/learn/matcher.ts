@@ -18,7 +18,7 @@ import log from '../log';
 // @ts-ignore
 import anyAscii from 'any-ascii';
 
-import { Store } from '../../../client/src/site/character_page/data_store';
+import { Store } from '@horizon/client/site/character_page/data_store';
 
 import {
   BodyType,

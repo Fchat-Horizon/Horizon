@@ -72,9 +72,9 @@
     MatchReport,
     MatchResult,
     Score
-  } from '../../../../core/src/learn/matcher';
-  import core from '../../chat/core/core';
-  import { Scoring, TagId } from '../../../../core/src/learn/matcher-types';
+  } from '@horizon/core/learn/matcher';
+  import core from '@horizon/client/chat/core/core';
+  import { Scoring, TagId } from '@horizon/core/learn/matcher-types';
 
   export interface CssClassMap {
     [key: string]: boolean;

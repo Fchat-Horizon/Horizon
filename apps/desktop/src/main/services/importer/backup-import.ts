@@ -15,7 +15,7 @@ import fs from 'fs';
 import path from 'path';
 import { ipcRenderer } from 'electron';
 import log from 'electron-log';
-import l, { lp } from '../../../../../../packages/client/src/lib/localize';
+import l, { lp } from '@horizon/client/lib/localize';
 import AdmZip from 'adm-zip';
 import type { IZipEntry } from 'adm-zip';
 import {

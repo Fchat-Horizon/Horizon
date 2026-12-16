@@ -162,7 +162,7 @@
   import * as path from 'path';
   import * as url from 'url';
   import Vue from 'vue';
-  import l from '../../../../../packages/client/src/lib/localize';
+  import l from '@horizon/client/lib/localize';
   import { GeneralSettings } from '../../common/common';
   import {
     getSafeLanguages,

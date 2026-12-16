@@ -57,9 +57,9 @@
     onBeforeUnmount
   } from 'vue';
   import tip, { previousTip, nextTip } from './tips';
-  import l from '../../lib/localize';
-  import { BBCodeView } from '../../bbcode/view';
-  import { UserInterfaceBBCodeParser } from '../../bbcode/user-interface';
+  import l from '@horizon/client/lib/localize';
+  import { BBCodeView } from '@horizon/client/bbcode/view';
+  import { UserInterfaceBBCodeParser } from '@horizon/client/bbcode/user-interface';
 
   export default defineComponent({
     components: { bbcode: BBCodeView(new UserInterfaceBBCodeParser()) },

@@ -50,19 +50,16 @@
 
 <script lang="ts">
   import Vue from 'vue';
-  import { Channel, Character } from '../../../../core/src/fchat';
-  import { Score } from '../../../../core/src/learn/matcher';
+  import { Channel, Character } from '@horizon/core/fchat';
+  import { Score } from '@horizon/core/learn/matcher';
   import core from '../core/core';
-  import { CharacterDataEvent, EventBus } from '../../lib/event-bus';
-  import {
-    kinkMatchWeights,
-    Scoring
-  } from '../../../../core/src/learn/matcher-types';
+  import { CharacterDataEvent, EventBus } from '@horizon/client/lib/event-bus';
+  import { kinkMatchWeights, Scoring } from '@horizon/core/learn/matcher-types';
   import {
     characterImage,
     isOwnCharacter,
     normalizeCharacterName
-  } from '../../lib/common';
+  } from '@horizon/client/lib/common';
   import {
     getContributorAlias,
     getTranslatorAlias,
@@ -78,9 +75,9 @@
     isHorizonStaff,
     isHorizonSupporter
   } from '../core/profile_api';
-  import { CharacterColor } from '../../../../core/src/fchat/characters';
-  import { isFilteredByChatGender } from '../../../../core/src/learn/filter/smart-filter';
-  import { hasActiveSmartFilters } from '../../../../core/src/learn/filter/types';
+  import { CharacterColor } from '@horizon/core/fchat/characters';
+  import { isFilteredByChatGender } from '@horizon/core/learn/filter/smart-filter';
+  import { hasActiveSmartFilters } from '@horizon/core/learn/filter/types';
 
   export function getStatusIcon(status: Character.Status): string {
     switch (status) {

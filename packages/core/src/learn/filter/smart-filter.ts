@@ -11,9 +11,9 @@ import {
   TagId
 } from '../matcher-types';
 import { SmartFilterSelection, SmartFilterSettings } from './types';
-import { Character } from '../../interfaces';
-import log from '../../log';
-import core from '../../../../client/src/chat/core/core';
+import { Character } from '@horizon/core/interfaces';
+import log from '@horizon/core/log';
+import core from '@horizon/client/chat/core/core';
 
 export interface SmartFilterOpts {
   name: string;

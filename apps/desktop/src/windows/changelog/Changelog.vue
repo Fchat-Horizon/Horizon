@@ -232,9 +232,7 @@
 <script lang="ts">
   import * as remote from '@electron/remote';
   import Vue from 'vue';
-  import l, {
-    setLanguage
-  } from '../../../../../packages/client/src/lib/localize';
+  import l, { setLanguage } from '@horizon/client/lib/localize';
   import { GeneralSettings } from '../../common/common';
   import fs from 'fs';
   import path from 'path';
@@ -247,7 +245,7 @@
     parseChangelog,
     selectSections
   } from './changelog-sections';
-  import ScrollSpy from '../../../../../packages/client/src/components/ScrollSpy.vue';
+  import ScrollSpy from '@horizon/client/components/ScrollSpy.vue';
 
   // tslint:disable-next-line:no-require-imports
   const logoSrc = require('../../../build/icon.png').default;

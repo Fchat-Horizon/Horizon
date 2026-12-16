@@ -60,10 +60,10 @@
     PropType
   } from 'vue';
   import { safeAnyAscii } from './safe-ascii';
-  import core from '../../chat/core/core';
+  import core from '@horizon/client/chat/core/core';
   import { DisplayKink } from './interfaces';
-  import { kinkComparisonSwaps } from '../../../../core/src/learn/matcher-types';
-  import l from '../../lib/localize';
+  import { kinkComparisonSwaps } from '@horizon/core/learn/matcher-types';
+  import l from '@horizon/client/lib/localize';
 
   export default defineComponent({
     name: 'kink',

@@ -1,6 +1,6 @@
 import { isToday, format } from 'date-fns';
 import { dateLocale } from './localize';
-import { Keys } from '../../../core/src/keys';
+import { Keys } from '@horizon/core/keys';
 import {
   AvailableSort,
   Character,

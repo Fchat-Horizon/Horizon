@@ -76,8 +76,8 @@
   import { GuestbookPost, Guestbook } from './interfaces';
 
   import GuestbookPostView from './guestbook_post.vue';
-  import core from '../../chat/core/core';
-  import l from '../../lib/localize';
+  import core from '@horizon/client/chat/core/core';
+  import l from '@horizon/client/lib/localize';
 
   export default Vue.extend({
     components: { 'guestbook-post': GuestbookPostView },
