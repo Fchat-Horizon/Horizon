@@ -32,6 +32,7 @@
   import CustomContextMenu, {
     ContextMenuItemProps
   } from '../components/CustomContextMenu.vue';
+  import log from '../helpers/log';
   import l from './localize';
 
   export default Vue.extend({
@@ -152,7 +153,9 @@
         const code = channel.id.startsWith('adh-')
           ? `[session=${channel.name}]${channel.id}[/session]`
           : `[channel]${channel.name}[/channel]`;
-        navigator.clipboard.writeText(code);
+        navigator.clipboard
+          .writeText(code)
+          .catch(err => log.warn('channelmenu.copy.error', { err }));
         this.close();
       },
       assignToGroup(groupId: string | null): void {
