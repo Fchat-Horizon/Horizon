@@ -106,6 +106,7 @@ export default class Notifications implements Interface {
       this.audioElements.forEach((element: HTMLAudioElement) => {
         element.remove();
       });
+      this.audioElements = [];
     }
 
     for (const sound of sounds) {

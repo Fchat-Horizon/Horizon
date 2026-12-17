@@ -250,6 +250,9 @@
         }
       });
     },
+    beforeDestroy() {
+      Sortable.get(<HTMLElement>this.$refs['channelList'])?.destroy();
+    },
     methods: {
       toggleCollapse() {
         this.group.collapsed = !this.group.collapsed;

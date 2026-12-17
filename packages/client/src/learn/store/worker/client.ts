@@ -21,6 +21,8 @@ export class WorkerClient {
 
   private waiters: WaiterDef[] = [];
 
+  private terminated = false;
+
   constructor(jsFile: string) {
     this.worker = new Worker(jsFile);
     this.worker.onmessage = this.generateMessageProcessor();
@@ -90,10 +92,20 @@ export class WorkerClient {
     // log.silly('store.worker.waiter.clear', this.waiters.length);
   }
 
+  terminate(): void {
+    this.terminated = true;
+    this.worker.terminate();
+    for (const waiter of this.waiters)
+      waiter.reject(new Error('Store worker terminated'));
+    this.waiters = [];
+  }
+
   async request(
     cmd: ProfileStoreCommand,
     params: Record<string, any> = {}
   ): Promise<any> {
+    if (this.terminated) throw new Error('Store worker terminated');
+
     const id = this.generateId();
 
     const request: IndexedRequest = {

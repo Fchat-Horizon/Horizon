@@ -91,6 +91,10 @@ export class WorkerStore implements PermanentIndexedStore {
     return this.workerClient.request('stop');
   }
 
+  close(): void {
+    this.workerClient.terminate();
+  }
+
   async flushProfiles(daysToExpire: number): Promise<void> {
     return this.workerClient.request('flush', { daysToExpire });
   }

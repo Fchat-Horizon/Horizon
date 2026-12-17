@@ -249,8 +249,8 @@ const data = {
   watch<T>(
     getter: (this: VueState) => T,
     callback: (n: any, o: any) => void
-  ): void {
-    vue.$watch(getter, callback);
+  ): () => void {
+    return vue.$watch(getter, callback);
   },
   async loadGlobalSettings(): Promise<boolean> {
     const globalRaw = await core.settingsStore.get(
@@ -452,7 +452,10 @@ export interface Core {
   isHidden(name: string): boolean;
   toggleHidden(name: string): void;
 
-  watch<T>(getter: (this: VueState) => T, callback: WatchHandler<T>): void;
+  watch<T>(
+    getter: (this: VueState) => T,
+    callback: WatchHandler<T>
+  ): () => void;
   reloadSettings(): Promise<void>;
   migrateToGlobalSettings(useCurrentAsGlobal: boolean): Promise<void>;
 }

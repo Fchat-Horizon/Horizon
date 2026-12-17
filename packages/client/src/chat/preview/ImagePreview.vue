@@ -151,6 +151,7 @@
         canDebug: false,
         interval: null as TimerHandle | null,
         exitInterval: null as TimerHandle | null,
+        tickInterval: null as ReturnType<typeof setInterval> | null,
         exitUrl: null as string | null,
         initialMouseMoveToken: null as number | null,
         mouseMoveToken: 0,
@@ -224,7 +225,7 @@
         }
       );
 
-      setInterval(() => {
+      this.tickInterval = setInterval(() => {
         // i could only replicate #1097 twice intentionally, but this seems to fix it
         if (
           this.url &&
@@ -275,6 +276,8 @@
     beforeDestroy(): void {
       this.cancelExitTimer();
       this.cancelTimer();
+      if (this.tickInterval) clearInterval(this.tickInterval);
+      this.tickInterval = null;
       this.mediaFrame?.destroy();
       this.mediaFrame = null;
 

@@ -61,4 +61,5 @@ export interface PermanentIndexedStore {
 
   start(): Promise<void>;
   stop(): Promise<void>;
+  close(): void;
 }
