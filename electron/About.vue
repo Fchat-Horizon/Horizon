@@ -257,9 +257,9 @@
 
   const browserWindow = remote.getCurrentWindow();
   // tslint:disable-next-line:no-require-imports
-  const logoSrc = require('./build/icon.png').default;
+  const logoSrc = require('./build/icon.png');
   // tslint:disable-next-line:no-require-imports
-  const aboutIconSrc = require('../assets/images/logo.svg').default;
+  const aboutIconSrc = require('../assets/images/logo.svg');
 
   const PLATFORM_NAMES: Record<string, string> = {
     win32: 'Windows',

@@ -3216,7 +3216,7 @@
             try {
               const source = document.createElement('source');
               source.type = `audio/${extension === 'mp3' ? 'mpeg' : extension}`;
-              source.src = require(`./assets/${sound}.${extension}`).default;
+              source.src = require(`./assets/${sound}.${extension}`);
               audio.appendChild(source);
             } catch (error) {
               console.warn(

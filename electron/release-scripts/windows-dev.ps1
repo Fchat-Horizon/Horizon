@@ -32,6 +32,8 @@ Param(
 # state: Enforce strict mode and stop on errors
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
+# ! without this, a failing node/pnpm call doesn't stop the script
+$PSNativeCommandUseErrorActionPreference = $true
 
 # Set variables
 $RepoRoot = (git rev-parse --show-toplevel)
