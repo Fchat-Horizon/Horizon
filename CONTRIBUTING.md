@@ -91,8 +91,8 @@ pnpm start
 Tip: this repo uses a pnpm workspace, so you can target subprojects with filters:
 
 ```
-pnpm --filter horizon-electron build
-pnpm --filter horizon-electron start
+pnpm --filter @horizon/desktop build
+pnpm --filter @horizon/desktop start
 ```
 
 **For distribution:**
@@ -102,7 +102,7 @@ pnpm --filter horizon-electron start
 >
 > Please read the [electron-builder](https://www.electron.build/docs/features/multi-platform-build) wiki for more info. If you're a kickass electron dev, please make a pull request to fix this.
 
-Read [the electron README.md](./electron/README.md) for more info.
+Read [the electron README.md](./apps/desktop/README.md) for more info.
 
 #### Mobile
 
@@ -229,6 +229,10 @@ We use [Prettier](https://prettier.io/) to enforce a consistent coding style. Pl
    - Ensure `<script>` and `<style>` in `.vue` files are properly indented.
    - Follow the [Vue style guide](https://v2.vuejs.org/v2/style-guide) to the best of your ability.
 
+4. **Imports**
+   - Use `@horizon/client/...` for `packages/client/src` and `@horizon/core/...` for `packages/core/src` instead of climbing out with `../../..`.
+   - `./` and `../` are still fine for files that live close together.
+
 An important part of Horizon is a strict code quality standard. Prettier should do most of the work for you.
 
 When writing user-facing text strings, please make sure to **always** use the [localization system](./docs/localize.md).
@@ -257,13 +261,13 @@ Note that this does not build a distributable or installable release yet, this j
 4. Run the build/package script:
 
 ```bash
-node electron/build/build.mjs --os <linux|windows|macos> <options>
+node apps/desktop/build/build.mjs --os <linux|windows|macos> <options>
 ```
 
 The options for the build script are quite varied, and thus won't be elaborated on here. You can select the kind of package, system architecture, etc. For more details, run the script with the help flag:
 
 ```bash
-node electron/build/build.mjs -h
+node apps/desktop/build/build.mjs -h
 ```
 
-See also the [README](./electron/README.md) file for the Electron sub-project.
+See also the [README](./apps/desktop/README.md) file for the Electron sub-project.

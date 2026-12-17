@@ -11,8 +11,8 @@ No data about your sessions, chats, characters, passwords, et cetera, is shared 
 Horizon connects to the following hosts:
 
 - `f-list.net` – FChat, FList, profiles, character search, authentication, character images, etc.
-- `github.com` – F-Chat Horizon [update checks](./electron/pack.js)
-- `easylist.to`, `adblockplus.org`, `adtidy.org`, `githubusercontent.com` – [ad blocker updates](./electron/blocker/blocker.ts)
+- `github.com` – F-Chat Horizon [update checks](./apps/desktop/src/main/main.ts)
+- `easylist.to`, `adblockplus.org`, `adtidy.org`, `githubusercontent.com` – [ad blocker updates](./apps/desktop/src/main/blocker/blocker.ts)
 - `xariah.net` – [eicon updates](./learn/eicon/updater.ts)
 
 Your character name, password, messages, and any other private data is only sent to `f-list.net`; the other services are queried anonymously.

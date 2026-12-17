@@ -192,7 +192,7 @@ importers:
         specifier: ^5.99.9
         version: 5.99.9
 
-  electron:
+  apps/desktop:
     dependencies:
       '@ghostery/adblocker-electron-preload':
         specifier: ^2.18.2
@@ -217,7 +217,7 @@ importers:
         specifier: 27.0.0-alpha.8
         version: 27.0.0-alpha.8(electron-builder-squirrel-windows@27.0.0-alpha.8)(supports-color@10.0.0)
 
-  scss:
+  packages/styles:
     dependencies:
       '@fortawesome/fontawesome-free':
         specifier: ^7.2.0

@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./electron/build/icon.png" alt="F-Chat Horizon logo" width="120" />
+<img src="./apps/desktop/build/icon.png" alt="F-Chat Horizon logo" width="120" />
 
 # F-Chat Horizon
 

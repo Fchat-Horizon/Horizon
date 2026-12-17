@@ -103,8 +103,8 @@ jobs:
           NIGHTLY_VERSION: nightly-${{ github.run_number }}
           BUILD_ARCH: ${{ matrix.arch }}
         run: |
-          chmod +x electron/release-scripts/linux-dev.sh
-          electron/release-scripts/linux-dev.sh "$NIGHTLY_VERSION" "$GITHUB_WORKSPACE/release_artifacts/linux/$NIGHTLY_VERSION" "$BUILD_ARCH"
+          chmod +x apps/desktop/release-scripts/linux-dev.sh
+          apps/desktop/release-scripts/linux-dev.sh "$NIGHTLY_VERSION" "$GITHUB_WORKSPACE/release_artifacts/linux/$NIGHTLY_VERSION" "$BUILD_ARCH"
 
       - name: Run Build Script (macOS)
         if: matrix.platform == 'macos'
@@ -117,8 +117,8 @@ jobs:
           APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
           APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
         run: |
-          chmod +x electron/release-scripts/macos-dev.sh
-          bash .github/scripts/with-macos-notarization.sh electron/release-scripts/macos-dev.sh "$NIGHTLY_VERSION" "$GITHUB_WORKSPACE/release_artifacts/macos/$NIGHTLY_VERSION" "$BUILD_ARCH"
+          chmod +x apps/desktop/release-scripts/macos-dev.sh
+          bash .github/scripts/with-macos-notarization.sh apps/desktop/release-scripts/macos-dev.sh "$NIGHTLY_VERSION" "$GITHUB_WORKSPACE/release_artifacts/macos/$NIGHTLY_VERSION" "$BUILD_ARCH"
 
       - name: Run Build Script (Windows)
         if: matrix.platform == 'windows'
@@ -127,7 +127,7 @@ jobs:
           BUILD_ARCH: ${{ matrix.arch }}
         shell: pwsh
         run: |
-          .\electron\release-scripts\windows-dev.ps1 -ReleaseVersion "$env:NIGHTLY_VERSION" -ReleasePath "$env:GITHUB_WORKSPACE\release_artifacts\windows\$env:NIGHTLY_VERSION" -Arch "$env:BUILD_ARCH"
+          .\apps\desktop\release-scripts\windows-dev.ps1 -ReleaseVersion "$env:NIGHTLY_VERSION" -ReleasePath "$env:GITHUB_WORKSPACE\release_artifacts\windows\$env:NIGHTLY_VERSION" -Arch "$env:BUILD_ARCH"
 
       - name: Upload Build Artifacts
         uses: actions/upload-artifact@v7
