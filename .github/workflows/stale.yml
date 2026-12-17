@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '41 4 * * *'
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Only log what would change
+        type: boolean
+        default: true
 
 permissions:
   actions: write
@@ -14,24 +19,72 @@ jobs:
   stale:
     name: Flag stale issues and PRs
     runs-on: ubuntu-latest
+    env:
+      DRY_RUN: ${{ inputs.dry_run || 'false' }}
+      STALE_LABEL: Potentially stale
+      STALE_ISSUE_LABELS: bug
+      EXEMPT_ISSUE_LABELS: Needs Triage,blocks-release
     steps:
       - uses: actions/stale@v11
         with:
-          days-before-issue-stale: 90
+          debug-only: ${{ env.DRY_RUN }}
+          days-before-issue-stale: 150
           days-before-pr-stale: 60
           days-before-close: -1
-          stale-issue-label: Potentially stale
-          stale-pr-label: Potentially stale
+          any-of-issue-labels: ${{ env.STALE_ISSUE_LABELS }}
+          stale-issue-label: ${{ env.STALE_LABEL }}
+          stale-pr-label: ${{ env.STALE_LABEL }}
           stale-issue-message: >
-            This issue has had no activity for 90 days, so we've marked it as
-            potentially stale. If you can reproduce it on the latest version,
-            leave a comment to clear the label.
+            This bug hasn't had any activity in 5 months. If it still happens
+            on the latest version, leave a comment and the label will clear.
           stale-pr-message: >
             This pull request has had no activity for 60 days, so we've marked
             it as potentially stale. Push a commit or leave a comment to clear
             the label.
           exempt-all-milestones: true
           exempt-all-assignees: true
-          exempt-issue-labels: blocks-release
+          exempt-issue-labels: ${{ env.EXEMPT_ISSUE_LABELS }}
           exempt-pr-labels: blocks-release,do not merge
           operations-per-run: 100
+
+      # * the stale action never removes its label when the rules change
+      - name: Unflag issues that shouldn't be stale
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const env = process.env;
+            const list = s => s.split(',').map(l => l.trim());
+            const wanted = list(env.STALE_ISSUE_LABELS);
+            const exempt = list(env.EXEMPT_ISSUE_LABELS);
+            const { owner, repo } = context.repo;
+
+            const issues = await github.paginate(github.rest.issues.listForRepo, {
+              owner,
+              repo,
+              state: 'open',
+              labels: env.STALE_LABEL,
+              per_page: 100
+            });
+            for (const issue of issues) {
+              if (issue.pull_request) continue;
+              const labels = issue.labels.map(l => l.name);
+              const qualifies =
+                labels.some(l => wanted.includes(l)) &&
+                !labels.some(l => exempt.includes(l)) &&
+                !issue.milestone &&
+                !issue.assignees.length;
+              if (qualifies) continue;
+
+              core.info(`#${issue.number}: remove "${env.STALE_LABEL}"`);
+              if (env.DRY_RUN === 'true') continue;
+              await github.rest.issues
+                .removeLabel({
+                  owner,
+                  repo,
+                  issue_number: issue.number,
+                  name: env.STALE_LABEL
+                })
+                .catch(err => {
+                  if (err.status !== 404) throw err;
+                });
+            }

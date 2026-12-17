@@ -1223,6 +1223,11 @@
 
     &.merriam-webster {
       background-color: #0f3850;
+      box-shadow: inset 0 0 0 2px #d71920;
+
+      i {
+        font-family: serif;
+      }
     }
 
     &.wiktionary {

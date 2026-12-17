@@ -16,9 +16,12 @@ class FChatDefinitionMutator {
 
     document
       .querySelectorAll(
-        'header, footer, .serp-nav-button, aside, .sailthru-overlay-container, .bxc, #marketingBanner-right, #marketingBanner-right-button'
+        'header, footer, .serp-nav-button, aside, .sailthru-overlay-container, .bxc, #marketingBanner-right, #marketingBanner-right-button, #toupee-banner'
       )
       .forEach(e => e.setAttribute('style', 'display: none !important'));
+    document
+      .querySelectorAll('.outer-container, .left-sidebar')
+      .forEach(e => e.setAttribute('style', 'top: 0 !important'));
 
     const headword = document.querySelector('.entry-headword');
 
@@ -81,7 +84,7 @@ class FChatDefinitionMutator {
 
   run(site) {
     switch (site) {
-      case 'dictionary':
+      case 'merriam-webster':
         this.mutateDictionary();
         break;
 
@@ -93,7 +96,7 @@ class FChatDefinitionMutator {
         this.mutateUrbanDictionary();
         break;
 
-      case 'wikipedia':
+      case 'wiktionary':
         this.mutateWikipedia();
         break;
     }
