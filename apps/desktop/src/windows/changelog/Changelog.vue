@@ -248,7 +248,7 @@
   import ScrollSpy from '@horizon/client/components/ScrollSpy.vue';
 
   // tslint:disable-next-line:no-require-imports
-  const logoSrc = require('../../../build/icon.png').default;
+  const logoSrc = require('../../../build/icon.png');
 
   const browserWindow = remote.getCurrentWindow();
 

@@ -11,7 +11,7 @@
       let
         pkgs = nixpkgs.legacyPackages.${system};
         nodejs = pkgs.nodejs_24;
-        pnpm = pkgs.pnpm;
+        pnpm = pkgs.pnpm_11;
         electron = pkgs.electron_44;
       in
       {
@@ -65,6 +65,8 @@
               runHook preBuild
               autoPatchelf node_modules
               pnpm build:dist
+              # * webpack's build cache, installPhase would copy it into $out
+              rm -rf apps/desktop/node_modules/.cache
               runHook postBuild
             '';
 

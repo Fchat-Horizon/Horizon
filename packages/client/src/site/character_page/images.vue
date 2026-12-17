@@ -727,11 +727,15 @@
   };
 
   const copyImageLink = (image: CharacterImage): void => {
-    navigator.clipboard.writeText(imageUrl(image));
-    copySuccess.value = true;
-    window.setTimeout(() => {
-      copySuccess.value = false;
-    }, COPY_SUCCESS_TIMEOUT);
+    navigator.clipboard.writeText(imageUrl(image)).then(
+      () => {
+        copySuccess.value = true;
+        window.setTimeout(() => {
+          copySuccess.value = false;
+        }, COPY_SUCCESS_TIMEOUT);
+      },
+      err => log.warn('profile.images.copy.error', { err })
+    );
   };
 
   defineExpose({

@@ -57,7 +57,7 @@ import { defaultHost, GeneralSettings } from '../common/common';
 // import BrowserWindow = electron.BrowserWindow;
 import MenuItemConstructorOptions = electron.MenuItemConstructorOptions;
 import * as _ from 'lodash';
-import { IpcMainEvent, session } from 'electron';
+import { IpcMainEvent, IpcMainInvokeEvent, session } from 'electron';
 import * as browserWindows from './browser_windows';
 import * as remoteMain from '@electron/remote/main';
 import { Event } from 'electron/main';
@@ -1881,6 +1881,33 @@ async function onReady(): Promise<void> {
   );
 
   registerPreviewPageFetch();
+
+  // ! electron 44 took clipboard away from renderers, so they copy through here
+  electron.ipcMain.handle(
+    'clipboard-write-text',
+    async (_event: IpcMainInvokeEvent, text: unknown) => {
+      if (typeof text !== 'string') return;
+      await electron.clipboard.writeText(text);
+    }
+  );
+
+  electron.ipcMain.handle(
+    'clipboard-write-link',
+    async (_event: IpcMainInvokeEvent, title: unknown, url: unknown) => {
+      if (typeof url !== 'string') return;
+      if (process.platform === 'darwin')
+        await electron.clipboard.write([
+          new electron.ClipboardItem({
+            'electron application/bookmark': {
+              title: typeof title === 'string' ? title : url,
+              url
+            },
+            'text/plain': url
+          })
+        ]);
+      else await electron.clipboard.writeText(url);
+    }
+  );
 
   electron.ipcMain.handle('get-connected-characters', () => {
     return characters.slice();

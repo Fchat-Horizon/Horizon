@@ -244,7 +244,8 @@
 
 <script lang="ts">
   import * as remote from '@electron/remote';
-  import { clipboard, ipcRenderer, shell } from 'electron';
+  import { ipcRenderer, shell } from 'electron';
+  import { writeText } from '../../platform/clipboard';
   import Vue from 'vue';
   import l, { setLanguage } from '@horizon/client/lib/localize';
   import LocalizedText from '@horizon/client/components/localized_text';
@@ -256,9 +257,9 @@
 
   const browserWindow = remote.getCurrentWindow();
   // tslint:disable-next-line:no-require-imports
-  const logoSrc = require('../../../build/icon.png').default;
+  const logoSrc = require('../../../build/icon.png');
   // tslint:disable-next-line:no-require-imports
-  const aboutIconSrc = require('../../../../../assets/images/logo.svg').default;
+  const aboutIconSrc = require('../../../../../assets/images/logo.svg');
 
   const PLATFORM_NAMES: Record<string, string> = {
     win32: 'Windows',
@@ -503,7 +504,11 @@
         // ! overflow, copy the report to the clipboard and open a blank form so
         // ! the user can paste into the field (its placeholder says to).
         if (info && url.length > 6000) {
-          clipboard.writeText(info);
+          try {
+            await writeText(info);
+          } catch (e) {
+            console.warn('Failed to copy debug info', e);
+          }
           url = `${base}?template=bug.yml`;
         }
         try {
@@ -520,7 +525,12 @@
           console.warn('Failed to build debug info', e);
           text = `Version: ${this.appVersion || 'N/A'}\nCommit: ${this.displayCommit}`;
         }
-        clipboard.writeText(text);
+        try {
+          await writeText(text);
+        } catch (e) {
+          console.warn('Failed to copy debug info', e);
+          return;
+        }
         this.copySuccess = true;
         window.setTimeout(() => {
           this.copySuccess = false;
