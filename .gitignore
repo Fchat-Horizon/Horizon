@@ -9,6 +9,7 @@ node_modules/
 /apps/desktop/adblocker.bin
 
 .idea/
+.run/
 
 .DS_Store
 
