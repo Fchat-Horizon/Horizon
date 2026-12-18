@@ -100,11 +100,11 @@
     ]
   },
   "scripts": {
-    "webpack:dev": "node ../../webpack development",
-    "webpack:prod": "node ../../webpack production",
+    "webpack:dev": "node ../../scripts/webpack development",
+    "webpack:prod": "node ../../scripts/webpack production",
     "build": "pnpm run webpack:dev",
     "build:dist": "pnpm run webpack:prod",
-    "watch": "node ../../webpack watch",
+    "watch": "node ../../scripts/webpack watch",
     "start": "electron app",
     "typecheck": "tsc -p tsconfig-main.json --noEmit && tsc -p tsconfig-renderer.json --noEmit",
     "startDebugMain": "ELECTRON_ENABLE_LOGGING=1 electron --serve --inspect-brk=9229 .",
