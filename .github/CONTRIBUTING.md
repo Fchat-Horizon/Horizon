@@ -27,7 +27,7 @@ That being said, _Horizon is an opinionated fork_, and as such we enforce strong
 
 ## Contributor License Agreement
 
-By submitting a pull request or contributing to this project (including translations via Weblate), you agree to the terms of our [Contributor License Agreement](../CLA.md).
+By submitting a pull request or contributing to this project (including translations via Weblate), you agree to the terms of our [Contributor License Agreement](../docs/CLA.md).
 
 In short: you keep ownership of your code, but you grant the project lead the right to license contributions under MPL-2.0 and to provide them to Dragonfruit under MIT.
 
@@ -208,7 +208,7 @@ Oh and mind the ["do not merge"](https://github.com/Fchat-Horizon/Horizon/pulls?
 
 #### Tags
 
-We follow a [semantic versioning](https://semver.org) format. Please read our [versioning document](../VERSIONING.md) for more information, including the way we plan releases.
+We follow a [semantic versioning](https://semver.org) format. Please read our [versioning document](../docs/VERSIONING.md) for more information, including the way we plan releases.
 
 ## Style guidelines
 

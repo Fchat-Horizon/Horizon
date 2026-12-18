@@ -2,7 +2,7 @@
 
 Thank you for helping translate Horizon! This guide is for translators and
 assumes no programming knowledge. If you are a developer adding translatable
-strings to the code, see [docs/localize.md](docs/localize.md) instead.
+strings to the code, see [docs/localize.md](./localize.md) instead.
 
 All translation happens on our Weblate instance:
 
