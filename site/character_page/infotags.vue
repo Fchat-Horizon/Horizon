@@ -45,8 +45,10 @@
       };
     },
     computed: {
-      groups(): { readonly [key: string]: Readonly<InfotagGroup> } {
-        return Store.shared.infotagGroups;
+      groups(): Readonly<InfotagGroup>[] {
+        return Object.values(Store.shared.infotagGroups).sort(
+          (a, b) => a.sort_order - b.sort_order
+        );
       }
     },
     methods: {

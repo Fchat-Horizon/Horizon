@@ -470,13 +470,26 @@ async function fieldsGet(): Promise<void> {
         sort_order: oldListItem.id
       };
     }
+    // the mapping api doesn't tell us what order the site shows these in, and going by id puts Contact details first.
+    // The site goes General, Contact, RPing, Sexual, so that's hardcoded here. Anything new f-list adds goes at the end. Which they totally will. Trust.
+    const infotagGroupOrder: { [id: number]: number } = {
+      // General
+      3: 0,
+      // Contact details
+      1: 1,
+      // RPing
+      5: 2,
+      // Sexual
+      2: 3
+    };
     for (const id in fields.infotag_groups) {
       const oldGroup = fields.infotag_groups[id];
+      const groupId = parseInt(oldGroup.id, 10);
       kinks.infotagGroups[oldGroup.id] = {
-        id: parseInt(oldGroup.id, 10),
+        id: groupId,
         name: oldGroup.name,
         description: oldGroup.description,
-        sort_order: oldGroup.id
+        sort_order: infotagGroupOrder[groupId] ?? 100 + groupId
       };
     }
     Store.shared = kinks;
