@@ -1,6 +1,6 @@
 import { createHash } from 'crypto';
 import * as electron from 'electron';
-import log from 'electron-log'; //tslint:disable-line:match-default-export-name
+import log from 'electron-log';
 import * as qs from 'qs';
 
 export interface ApiTicketResponse {

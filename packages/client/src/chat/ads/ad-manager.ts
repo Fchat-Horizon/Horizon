@@ -62,7 +62,6 @@ export class AdManager {
     this.adIndex += 1;
   }
 
-  // tslint:disable-next-line
   private async delay(ms: number): Promise<void> {
     return new Promise(resolve => setTimeout(resolve, ms));
   }
@@ -165,7 +164,6 @@ export class AdManager {
       )
     );
 
-    // tslint:disable-next-line: no-unnecessary-type-assertion
     this.interval = setTimeout(
       async () => {
         await this.sendNextPost(signal);
@@ -252,7 +250,6 @@ export class AdManager {
     this.expireDue = new Date(Date.now() + timeoutMs);
     this.adMap = this.generateAdMap();
 
-    // tslint:disable-next-line: no-unnecessary-type-assertion
     this.interval = setTimeout(
       async () => {
         if (signal.aborted) return;
@@ -271,7 +268,6 @@ export class AdManager {
       clearTimeout(this.interval);
     }
 
-    // tslint:disable-next-line: no-unnecessary-type-assertion
     this.interval = setTimeout(async () => {
       await this.sendNextPost(signal);
     }, waitTime) as Timer;

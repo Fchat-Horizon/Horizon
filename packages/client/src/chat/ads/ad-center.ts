@@ -137,7 +137,6 @@ export class AdCenter {
     );
   }
 
-  // tslint:disable-next-line:prefer-function-over-method
   protected scheduleForChannel(
     channelId: string,
     ads: Ad[],

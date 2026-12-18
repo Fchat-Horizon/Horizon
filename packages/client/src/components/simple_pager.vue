@@ -46,7 +46,7 @@
 </template>
 
 <script lang="ts">
-  import cloneDeep = require('lodash/cloneDeep'); //tslint:disable-line:no-require-imports
+  import cloneDeep = require('lodash/cloneDeep');
   import Vue from 'vue';
   import l from '../lib/localize';
 

@@ -362,7 +362,6 @@
     watch: {
       tab(): void {
         const target = <ShowableVueTab>this.$refs[`tab${this.tab}`];
-        //tslint:disable-next-line:no-unbound-method
         if (typeof target.show === 'function') target.show();
       },
       async name(): Promise<void> {
@@ -406,7 +405,6 @@
 
         const target = <ShowableVueTab>this.$refs[`tab${this.tab}`];
 
-        //tslint:disable-next-line:no-unbound-method
         if (typeof target.show === 'function') target.show();
       },
       async load(
@@ -572,7 +570,6 @@
           throw new Error('A man must have a name');
         }
 
-        // tslint:disable-next-line: await-promise
         return (await core.cache.profileCache.get(this.name)) || null;
       },
       async _getCharacter(skipCache: boolean = false): Promise<void> {
@@ -627,7 +624,6 @@
           });
 
           // No await on purpose:
-          // tslint:disable-next-line no-floating-promises
           this.updateMeta(this.name).catch((err: any) =>
             console.error('profile.updateMeta', err)
           );
@@ -643,7 +639,6 @@
             CHARACTER_CACHE_EXPIRE
           ) {
             // No await on purpose:
-            // tslint:disable-next-line no-floating-promises
             this.refreshCharacter();
           }
         }
@@ -671,7 +666,6 @@
           this.updateMatches();
 
           // No awaits on these on purpose:
-          // tslint:disable-next-line no-floating-promises
           this.updateMeta(this.name);
         } finally {
           this.refreshing = false;

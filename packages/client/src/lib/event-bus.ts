@@ -23,7 +23,6 @@ import { NoteCheckerCount } from '../site/note-checker';
  */
 
 export interface EventBusEvent {
-  // tslint:disable: no-any
   [key: string]: any;
 }
 
@@ -32,7 +31,6 @@ export interface ChannelMessageEvent extends EventBusEvent {
   channel: ChannelConversation;
 }
 
-// tslint:disable-next-line no-empty-interface
 export interface ChannelAdEvent extends ChannelMessageEvent {}
 
 export interface CharacterDataEvent {
@@ -49,7 +47,6 @@ export interface OpenSettingsMenuEvent extends EventBusEvent {
 
 export type EventCallback = (data: any) => void | Promise<void>;
 
-// tslint:disable-next-line no-empty-interface
 export interface NoteCountsUpdate extends EventBusEvent, NoteCheckerCount {}
 
 class EventBusManager {

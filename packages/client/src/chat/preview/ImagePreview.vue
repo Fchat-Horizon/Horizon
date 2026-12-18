@@ -409,7 +409,6 @@
         // This timeout makes the preview window disappear with a slight delay, which helps UX
         // when dealing with situations such as quickly scrolling text that moves the cursor away
         // from the link
-        // tslint:disable-next-line no-unnecessary-type-assertion
         this.exitInterval = setTimeout(() => this.hide(), due) as TimerHandle;
       },
       show(initialUrl: string): void {
@@ -452,7 +451,6 @@
 
         // This timer makes sure that just by accidentally brushing across a link won't show (blink) the preview
         // -- you actually have to pause on it
-        // tslint:disable-next-line no-unnecessary-type-assertion
         this.interval = setTimeout(() => {
           this.debugLog('imagePreview.show.timeout', this.url);
 

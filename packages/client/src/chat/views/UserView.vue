@@ -369,7 +369,6 @@
         matchClass: null as string | null,
         matchScore: null as number | string | null,
         avatarUrl: '',
-        // tslint:disable-next-line no-any
         scoreWatcher: null as ((event: CharacterDataEvent) => void) | null
       };
     },
@@ -429,7 +428,6 @@
         }
 
         this.scoreWatcher = (event: CharacterDataEvent): void => {
-          // tslint:disable-next-line no-unsafe-any no-any
           if (
             event.character &&
             event.character.character.name === this.character.name

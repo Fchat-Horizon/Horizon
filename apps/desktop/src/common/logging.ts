@@ -5,7 +5,7 @@
  * (main, renderers and workers), so shared modules write to electron-log
  * from the start instead of falling back to the console.
  */
-import log from 'electron-log'; //tslint:disable-line:match-default-export-name
+import log from 'electron-log';
 
 import { setLogger } from '@horizon/core/log';
 

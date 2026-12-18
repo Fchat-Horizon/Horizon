@@ -507,7 +507,6 @@
           case 'click':
             if (node.dataset['character'] === undefined)
               if (node === this.touchedElement)
-                // tslint:disable-next-line no-floating-promises
                 this.openMenu(
                   touch,
                   node.character,
@@ -521,7 +520,6 @@
             this.touchedElement = node;
             break;
           case 'contextmenu':
-            // tslint:disable-next-line no-floating-promises
             this.openMenu(
               touch,
               node.character,

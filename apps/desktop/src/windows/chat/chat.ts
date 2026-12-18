@@ -45,7 +45,6 @@ import * as electron from 'electron';
 import * as remote from '@electron/remote';
 const webContents = remote.getCurrentWebContents();
 
-// tslint:disable-next-line:no-require-imports no-submodule-imports
 require('@electron/remote/main').enable(webContents);
 
 import Axios from 'axios';
@@ -66,7 +65,7 @@ import { Logs, SettingsStore } from '../../platform/filesystem';
 import Notifications from '../../platform/notifications';
 import { handleStartupImport } from '../../main/services';
 import Index from './Index.vue';
-import log from 'electron-log'; // tslint:disable-line: match-default-export-name
+import log from 'electron-log';
 import { WordPosSearch } from '@horizon/client/learn/dictionary/word-pos-search';
 import { MenuItemConstructorOptions } from 'electron/main';
 import ElectronPlatformService from '../../platform/platform';
@@ -414,7 +413,6 @@ async function startChat(): Promise<void> {
 
   log.debug('init.chat.vue');
 
-  //tslint:disable-next-line:no-unused-expression
   new Index({
     el: '#app',
     data: {

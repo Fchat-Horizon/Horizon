@@ -30,7 +30,6 @@ export class CharacterPreviewHelper extends ImagePreviewHelper {
 
     const characterName = match[1];
 
-    // tslint:disable-next-line no-floating-promises
     this.parent.getCharacterPreview().load(characterName);
   }
 

@@ -273,7 +273,6 @@
           'bodytypes'
         ] as ReadonlyArray<keyof SearchData>, // SearchData is correct
         searchString: '',
-        // tslint:disable-next-line no-any
         scoreWatcher: null as ((event: any) => void) | null,
         errListener: undefined as Connection.CommandHandler<'ERR'> | undefined,
         fksListener: undefined as Connection.CommandHandler<'FKS'> | undefined
@@ -289,12 +288,7 @@
         deep: true,
         handler(): void {
           this.searchString = _.join(
-            _.map(
-              // tslint:disable-next-line no-unsafe-any no-any
-              _.flatten(_.map(this.data as any)),
-              // tslint:disable-next-line no-unsafe-any no-any
-              v => _.get(v, 'name', v)
-            ),
+            _.map(_.flatten(_.map(this.data as any)), v => _.get(v, 'name', v)),
             ', '
           );
         }
@@ -397,13 +391,10 @@
         EventBus.$off('character-score', this.scoreWatcher);
       }
 
-      // tslint:disable-next-line no-unsafe-any no-any
       this.scoreWatcher = (event: any): void => {
         if (
           this.state === 'results' &&
-          // tslint:disable-next-line no-unsafe-any no-any
           event.character &&
-          // tslint:disable-next-line no-unsafe-any no-any
           _.find(
             this.results,
             (s: SearchResult) =>
@@ -662,7 +653,6 @@
 
         core.connection.send('FKS', data);
 
-        // tslint:disable-next-line
         this.updateSearchHistory(this.data);
       },
       showHistory(): void {

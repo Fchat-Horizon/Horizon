@@ -2,7 +2,6 @@ import { SiteSession, SiteSessionInterface } from './site-session';
 import log from '@horizon/core/log';
 import { EventBus } from '../lib/event-bus';
 import core from '../chat/core/core';
-/* tslint:disable:no-unsafe-any */
 
 export interface NoteCheckerCount {
   unreadNotes: number;

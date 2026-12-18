@@ -30,7 +30,6 @@ export function characterURL(name: string): string {
   return `${siteDomain}c/${name}`;
 }
 
-//tslint:disable-next-line:no-any
 export function isJSONError(error: any): error is AxiosError & {
   response: AxiosResponse<{ [key: string]: object | string | number }>;
 } {
@@ -46,7 +45,6 @@ export function ajaxError(
   prefix: string,
   showFlashMessage: boolean = true
 ): void {
-  //tslint:disable-line:no-any
   let message: string | undefined;
   if (error instanceof Error) {
     if (axios.isCancel(error)) return;

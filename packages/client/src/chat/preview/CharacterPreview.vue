@@ -222,7 +222,6 @@
       };
     },
     mounted(): void {
-      // tslint:disable-next-line no-unsafe-any no-any
       this.scoreWatcher = (event: {
         character: Character;
         score: number;

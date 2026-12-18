@@ -47,7 +47,7 @@ import {
 import { initLogLevel, setLogLevel } from '../common/logging';
 import * as electron from 'electron';
 
-import log from 'electron-log'; //tslint:disable-line:match-default-export-name
+import log from 'electron-log';
 import * as fs from 'fs';
 import * as path from 'path';
 import { execFile, execFileSync, execSync, spawn } from 'child_process';
@@ -724,7 +724,6 @@ function openIncognitoWindows(url: string): void {
       'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe';
     if (browser === undefined)
       try {
-        //tslint:disable-next-line:max-line-length
         browser = execSync(
           `FOR /F "skip=2 tokens=3" %A IN ('REG QUERY HKCU\\Software\\Microsoft\\Windows\\Shell\\Associations\\UrlAssociations\\http\\UserChoice /v ProgId') DO @(echo %A)`
         )
@@ -1462,7 +1461,6 @@ async function onReady(): Promise<void> {
       }
     ]
   };
-  //tslint:disable-next-line:no-floating-promises
 
   electron.Menu.setApplicationMenu(
     electron.Menu.buildFromTemplate([

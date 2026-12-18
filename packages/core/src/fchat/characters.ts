@@ -62,8 +62,8 @@ export enum CharacterColor {
 class State implements Interfaces.State {
   characters: { [key: string]: Character | undefined } = emptyMap();
 
-  ownCharacter: Character = <any>undefined; /*tslint:disable-line:no-any*/ //hack
-  ownProfile: CharacterProfile = <any>undefined; /*tslint:disable-line:no-any*/ //hack
+  ownCharacter: Character = <any>undefined; // hack
+  ownProfile: CharacterProfile = <any>undefined; // hack
 
   friends: Character[] = [];
   characterFriends: Character[] = [];
@@ -271,7 +271,6 @@ export default function (this: void, connection: Connection): Interfaces.State {
 
       await state.resolveOwnProfile();
 
-      // tslint:disable-next-line no-unnecessary-type-assertion
       core.cache.setProfile(state.ownProfile as CharacterProfile);
 
       await core.cache.profileCache.register(state.ownProfile as any);

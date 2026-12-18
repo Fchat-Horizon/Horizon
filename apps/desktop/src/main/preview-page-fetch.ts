@@ -1,7 +1,7 @@
 import * as electron from 'electron';
 import * as dns from 'dns';
 import * as net from 'net';
-import log from 'electron-log'; //tslint:disable-line:match-default-export-name
+import log from 'electron-log';
 import Axios, { AxiosRequestConfig, AxiosResponse } from 'axios';
 
 const FETCH_TIMEOUT_MS = 10000;

@@ -107,12 +107,7 @@
       },
       describeSearch(searchData: SearchData | ExtendedSearchData): string {
         return _.join(
-          _.map(
-            // tslint:disable-next-line no-unsafe-any no-any
-            _.flatten(_.map(searchData as any)),
-            // tslint:disable-next-line no-unsafe-any no-any
-            v => _.get(v, 'name', v)
-          ),
+          _.map(_.flatten(_.map(searchData as any)), v => _.get(v, 'name', v)),
           ', '
         );
       },

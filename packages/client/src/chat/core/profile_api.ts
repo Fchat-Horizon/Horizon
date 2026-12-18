@@ -241,7 +241,6 @@ const characterDataThroat = throat(2);
  *
  * Comment imported from Frolic; may be inaccurate if significant changes occured.
  */
-// tslint:disable-next-line: ban-ts-ignore
 // @ts-ignore
 async function characterData(
   name: string | undefined,
@@ -253,7 +252,6 @@ async function characterData(
   );
 }
 
-// tslint:disable-next-line: ban-ts-ignore
 // @ts-ignore
 async function executeCharacterData(
   name: string | undefined,
@@ -296,7 +294,7 @@ async function executeCharacterData(
     custom.id = parseInt(key, 10);
     for (const childId of custom.children) newKinks[childId] = custom.id;
   }
-  (<any>data.settings).block_bookmarks = (<any>data.settings).prevent_bookmarks; //tslint:disable-line:no-any
+  (<any>data.settings).block_bookmarks = (<any>data.settings).prevent_bookmarks;
   const newInfotags: { [key: string]: CharacterInfotag } = {};
   for (const key in data.infotags) {
     const characterInfotag = data.infotags[key];
@@ -410,7 +408,7 @@ function contactMethodIconUrl(name: string): string {
  * Comment imported from Frolic; may be inaccurate if significant changes occured.
  */
 async function fieldsGet(): Promise<void> {
-  if (Store.shared !== undefined) return; //tslint:disable-line:strict-type-predicates
+  if (Store.shared !== undefined) return;
   try {
     const fields = (
       await Axios.get(`${Utils.siteDomain}json/api/mapping-list.php`)

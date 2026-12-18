@@ -305,7 +305,7 @@
   import * as electron from 'electron';
   import * as remote from '@electron/remote';
   import settings from 'electron-settings';
-  import log from 'electron-log'; //tslint:disable-line:match-default-export-name
+  import log from 'electron-log';
   import * as fs from 'fs';
   import * as path from 'path';
   import Vue from 'vue';
@@ -356,7 +356,6 @@
   // Allow requests to imgur.com
   const session = remote.session;
 
-  /* tslint:disable:no-unsafe-any no-any no-unnecessary-type-assertion */
   session!.defaultSession!.webRequest!.onBeforeSendHeaders(
     {
       urls: ['*://api.imgur.com/*', '*://i.imgur.com/*']
@@ -370,7 +369,6 @@
   );
   // log.info('init.chat.keytar.load.start');
   //
-  /* tslint:disable: no-any no-unsafe-any */ //because this is hacky
   //
 
   // const keyStore = nativeRequire<
@@ -390,7 +388,6 @@
   // const keyStore = import('keytar');
   //
   // for(const key in keyStore) keyStore[key] = promisify(<(...args: any[]) => any>keyStore[key].bind(keyStore, 'fchat'));
-  //tslint:enable
 
   // log.info('init.chat.keytar.load.done');
 
@@ -867,7 +864,6 @@
         if ((<HTMLElement>e.target).tagName === 'A') {
           const target = <HTMLAnchorElement>e.target;
           if (target.hostname !== '') {
-            //tslint:disable-next-line:prefer-template
             preview.className =
               'link-preview ' +
               (e.clientX < window.innerWidth / 2 &&
@@ -888,7 +884,6 @@
           `https://www.f-list.net/c/${this.profileName}`
         );
 
-        // tslint:disable-next-line: no-any no-unsafe-any
         (this.$refs.profileViewer as any).hide();
       },
       openConversation(): void {
@@ -899,7 +894,6 @@
 
         conversation.show();
 
-        // tslint:disable-next-line: no-any no-unsafe-any
         (this.$refs.profileViewer as any).hide();
       },
       isRefreshingProfile(): boolean {
@@ -910,7 +904,6 @@
         return cp && cp.refreshing;
       },
       reloadCharacter(): void {
-        // tslint:disable-next-line: no-any no-unsafe-any
         (this.$refs.characterPage as any).reload();
       },
       getThemeClass(): Record<string, boolean> {
@@ -1133,7 +1126,6 @@
         );
         //await remote.shell.openExternal((this.$refs.wordDefinitionLookup as any).getWebUrl());
 
-        // tslint:disable-next-line: no-any no-unsafe-any
         (this.$refs.wordDefinitionViewer as any).hide();
       },
       unpinUrlPreview(e: Event): void {

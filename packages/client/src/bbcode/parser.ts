@@ -48,7 +48,6 @@ export class BBCodeSimpleTag extends BBCodeTag {
     if (this.classes !== undefined && this.classes.length > 0)
       el.className = this.classes.join(' ');
     parent.appendChild(el);
-    /*tslint:disable-next-line:no-unsafe-any*/ // false positive
     return el;
   }
 }
@@ -339,7 +338,6 @@ export class BBCodeParser {
             (<HTMLElement & { bbcodeParam: string }>element).bbcodeParam =
               param;
         } else if (self !== undefined) {
-          //tslint:disable-line:curly
           if (self.tag === tagKey) {
             if (parent !== undefined)
               parent.appendChild(

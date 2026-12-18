@@ -28,10 +28,8 @@ export abstract class Cache<RecordType> {
     return null;
   }
 
-  // tslint:disable-next-line: no-any
   abstract register(record: any): void;
 
-  // tslint:disable-next-line: no-any
   abstract deregister(record: any): void;
 
   has(name: string): boolean {

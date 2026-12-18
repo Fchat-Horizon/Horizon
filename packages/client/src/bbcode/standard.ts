@@ -163,7 +163,6 @@ export class StandardBBCodeParser extends CoreBBCodeParser {
     this.addTag(
       new BBCodeCustomTag('collapse', (parser, parent, param) => {
         if (param === '') {
-          //tslint:disable-line:curly
           parser.warning('title parameter is required.');
           // HACK: Compatability fix with old site. Titles are not trimmed on old site, so empty collapse titles need to be allowed.
           //return null;

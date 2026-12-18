@@ -5,7 +5,7 @@
 
 import * as electron from 'electron';
 import * as remoteMain from '@electron/remote/main';
-import log from 'electron-log'; //tslint:disable-line:match-default-export-name
+import log from 'electron-log';
 import path from 'path';
 import { GeneralSettings } from '../common/common';
 import { openURLExternally } from './main';
@@ -451,7 +451,6 @@ export function createMainWindow(
     }
   );
 
-  // tslint:disable-next-line:no-floating-promises
   const query = {
     settings: JSON.stringify(settings),
     import: ImporterHint === 'none' ? '' : ImporterHint

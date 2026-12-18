@@ -31,7 +31,7 @@ import { WorkerStore } from './store/worker';
 import { PermanentIndexedStore } from './store/types';
 
 import log from '@horizon/core/log';
-import { testSmartFilterForPrivateMessage } from '../chat/core/conversations'; //tslint:disable-line:match-default-export-name
+import { testSmartFilterForPrivateMessage } from '../chat/core/conversations';
 
 export interface ProfileCacheQueueEntry {
   name: string;
@@ -354,19 +354,16 @@ export class CacheManager {
 
     EventBus.$on('character-data', async (data: CharacterDataEvent) => {
       // this promise is intentionally NOT chained
-      // tslint:disable-next-line: no-floating-promises
       this.onCharacterData(data);
     });
 
     EventBus.$on('channel-message', async (data: ChannelMessageEvent) => {
       // this promise is intentionally NOT chained
-      // tslint:disable-next-line: no-floating-promises
       this.onChannelMessage(data);
     });
 
     EventBus.$on('channel-ad', async (data: ChannelAdEvent) => {
       // this promise is intentionally NOT chained
-      // tslint:disable-next-line: no-floating-promises
       this.onChannelAd(data);
     });
 
@@ -374,7 +371,6 @@ export class CacheManager {
       'select-conversation',
       async (data: SelectConversationEvent) => {
         // this promise is intentionally NOT chained
-        // tslint:disable-next-line: no-floating-promises
         this.onSelectConversation(data);
       }
     );
@@ -383,7 +379,6 @@ export class CacheManager {
       'conversation-load-more',
       async (data: SelectConversationEvent) => {
         // this promise is intentionally NOT chained
-        // tslint:disable-next-line: no-floating-promises
         this.onLoadMoreConversation(data);
       }
     );
@@ -412,7 +407,6 @@ export class CacheManager {
               skipFetch = true;
             }
 
-            // tslint:disable-next-line: binary-expression-operand-order
             if (false && next) {
               console.log(
                 `Fetch '${next!.name}' for channel '${next!.channelId}', gap: ${Date.now() - this.lastFetch}ms`
@@ -679,7 +673,6 @@ export class CacheManager {
     return p;
   }
 
-  // tslint:disable-next-line: prefer-function-over-method
   public populateAllConversationsWithScore(
     characterName: string,
     score: number,

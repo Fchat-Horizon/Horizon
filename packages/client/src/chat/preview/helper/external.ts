@@ -227,7 +227,6 @@ export class ExternalImagePreviewHelper extends ImagePreviewHelper {
     frame.clear();
 
     // Broken promise chain on purpose
-    // tslint:disable-next-line:no-floating-promises
     void this.resolvePage(url)
       .then(async (page: PreviewPage) => {
         if (this.url !== url || !this.visible) return;

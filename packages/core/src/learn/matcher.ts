@@ -14,7 +14,6 @@
 import * as _ from 'lodash';
 import { Character, CharacterInfotag, KinkChoice } from '../interfaces';
 import log from '../log';
-// tslint:disable-next-line ban-ts-ignore
 // @ts-ignore
 import anyAscii from 'any-ascii';
 
@@ -349,14 +348,12 @@ export class Matcher {
     return bestReport!;
   }
 
-  // tslint:disable-next-line
   private static mergeResultScores(
     scores: MatchResultScores,
     results: MatchResultScores
   ): void {
     _.each(scores, (v: Score, k: any) => {
       if (
-        // tslint:disable-next-line no-unsafe-any
         (!(k in results) || v.score < results[k].score) &&
         v.score !== Scoring.NEUTRAL
       ) {

@@ -114,7 +114,7 @@
 </template>
 
 <script lang="ts">
-  import Sortable from 'sortablejs'; // tslint:disable-line:no-require-imports
+  import Sortable from 'sortablejs';
   import Vue, { PropType } from 'vue';
   import core from '../core/core';
   import {

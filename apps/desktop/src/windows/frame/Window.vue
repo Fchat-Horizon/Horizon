@@ -592,7 +592,7 @@
         // Disable animations before cleanup to prevent dangling references
         this.isClosing = true;
         this.$nextTick(() => {
-          browserWindow.setBrowserView(null!); //tslint:disable-line:no-null-keyword
+          browserWindow.setBrowserView(null!);
           this.tabs.forEach(destroyTab);
           this.tabs = [];
         });
@@ -739,7 +739,7 @@
         );
         delete this.tabMap[tab.view.webContents.id];
         if (this.tabs.length === 0) {
-          browserWindow.setBrowserView(null!); //tslint:disable-line:no-null-keyword
+          browserWindow.setBrowserView(null!);
           if (process.env.NODE_ENV === 'production') browserWindow.close();
         } else {
           await this.$nextTick();

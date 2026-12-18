@@ -112,7 +112,6 @@
           statusmsg: this.text
         });
 
-        // tslint:disable-next-line
         this.updateHistory(this.text);
       },
       reset(): void {

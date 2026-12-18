@@ -106,7 +106,6 @@ export default Vue.extend({
       ? core.state.settings.messageSeparators &&
         (showHeader || message.type == Conversation.Message.Type.Event)
       : false;
-    /*tslint:disable-next-line:prefer-template*/ //unreasonable here
     let classes =
       `message message-${Conversation.Message.Type[message.type].toLowerCase()}` +
       (separators ? ' message-block' : ' message-blockless') +

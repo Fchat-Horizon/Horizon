@@ -1,6 +1,6 @@
 import { initLogLevel } from '../../common/logging';
 import * as qs from 'querystring';
-import log from 'electron-log'; //tslint:disable-line:match-default-export-name
+import log from 'electron-log';
 
 import { GeneralSettings } from '../../common/common';
 import Window from './Window.vue';
@@ -18,7 +18,6 @@ initLogLevel(settings.risingSystemLogLevel);
 
 log.info('init.window.vue', Vue.version);
 
-//tslint:disable-next-line:no-unused-expression
 export default new Window({
   el: '#app',
   data: { settings, importHint }

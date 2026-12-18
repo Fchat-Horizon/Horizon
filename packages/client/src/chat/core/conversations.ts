@@ -128,7 +128,6 @@ abstract class Conversation implements Interfaces.Conversation {
   }
 
   get settings(): Interfaces.Settings {
-    //tslint:disable-next-line:strict-boolean-expressions
     return (
       this._settings ||
       (this._settings = state.settings[this.key] || new ConversationSettings())
@@ -137,7 +136,7 @@ abstract class Conversation implements Interfaces.Conversation {
 
   set settings(value: Interfaces.Settings) {
     this._settings = value;
-    state.setSettings(this.key, value); //tslint:disable-line:no-floating-promises
+    state.setSettings(this.key, value);
   }
 
   get isPinned(): boolean {
@@ -147,7 +146,7 @@ abstract class Conversation implements Interfaces.Conversation {
   set isPinned(value: boolean) {
     if (value === this._isPinned) return;
     this._isPinned = value;
-    state.savePinned(); //tslint:disable-line:no-floating-promises
+    state.savePinned();
   }
 
   clearText(): void {
@@ -589,7 +588,7 @@ class ChannelConversation
     )
       state.modes[this.channel.id] = mode;
     else return;
-    state.saveModes(); //tslint:disable-line:no-floating-promises
+    state.saveModes();
   }
 
   get enteredText(): string {
@@ -897,7 +896,7 @@ class State implements Interfaces.State {
     if (index !== -1) this.recent.splice(index, 1);
     if (this.recent.length >= 50) this.recent.pop();
     this.recent.unshift({ character: conv.name });
-    core.settingsStore.set('recent', this.recent); //tslint:disable-line:no-floating-promises
+    core.settingsStore.set('recent', this.recent);
     return conv;
   }
 
@@ -1106,7 +1105,6 @@ class State implements Interfaces.State {
   }
 
   async reloadSettings(): Promise<void> {
-    //tslint:disable:strict-boolean-expressions
     this.pinned = (await core.settingsStore.get('pinned')) || {
       private: [],
       channels: []
@@ -1162,7 +1160,6 @@ class State implements Interfaces.State {
       );
     }
     this.pinned.channels = this.channelGroups.flatMap(g => g.channels);
-    //tslint:enable
   }
 }
 
@@ -1224,8 +1221,6 @@ export async function testSmartFilterForPrivateMessage(
       log.debug('filter.autoresponse', { name: fromChar.name });
 
       await Conversation.testPostDelay();
-
-      // tslint:disable-next-line:prefer-template
 
       if (core.state.settings.risingFilter.autoReplyCustom) {
         const message = {
@@ -1436,7 +1431,7 @@ export default function (this: any): Interfaces.State {
           channel: channel.id,
           name: conv.channel.name
         });
-        core.settingsStore.set('recentChannels', state.recentChannels); //tslint:disable-line:no-floating-promises
+        core.settingsStore.set('recentChannels', state.recentChannels);
 
         AdManager.onNewChannelAvailable(conv);
       } else {
@@ -1536,7 +1531,6 @@ export default function (this: any): Interfaces.State {
       words.push(core.connection.character);
     for (let i = 0; i < words.length; ++i)
       words[i] = words[i].replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&');
-    //tslint:disable-next-line:no-null-keyword
     const results =
       words.length > 0
         ? message.text.match(
@@ -1846,7 +1840,6 @@ export default function (this: any): Interfaces.State {
     let url = 'https://www.f-list.net/';
     let text: string, character: string;
     if (data.type === 'comment') {
-      //tslint:disable-line:prefer-switch
       switch (data.target_type) {
         case 'newspost':
           url += `newspost/${data.target_id}/#Comment${data.id}`;
@@ -1870,7 +1863,6 @@ export default function (this: any): Interfaces.State {
       });
       character = data.name;
     } else if (data.type === 'note') {
-      // tslint:disable-next-line:no-unsafe-any
       core.siteSession.interfaces.notes.incrementNotes();
       text = l('events.rtb_note', {
         character: `[user]${data.sender}[/user]`,
@@ -1878,7 +1870,6 @@ export default function (this: any): Interfaces.State {
       });
       character = data.sender;
     } else if (data.type === 'friendrequest') {
-      // tslint:disable-next-line:no-unsafe-any
       core.siteSession.interfaces.notes.incrementMessages();
       text = l(`events.rtb_friendrequest`, {
         character: `[user]${data.name}[/user]`

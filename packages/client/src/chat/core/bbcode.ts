@@ -1,6 +1,5 @@
 import Vue from 'vue';
 import { BBCodeElement, CoreBBCodeParser } from '@horizon/client/bbcode/core';
-//tslint:disable-next-line:match-default-export-name
 import BaseEditor from '@horizon/client/bbcode/Editor.vue';
 import {
   BBCodeTextTag,

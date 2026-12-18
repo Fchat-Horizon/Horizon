@@ -253,12 +253,10 @@
   import os from 'os';
   import fs from 'fs';
   import path from 'path';
-  import log from 'electron-log'; //tslint:disable-line:match-default-export-name
+  import log from 'electron-log';
 
   const browserWindow = remote.getCurrentWindow();
-  // tslint:disable-next-line:no-require-imports
   const logoSrc = require('../../../build/icon.png');
-  // tslint:disable-next-line:no-require-imports
   const aboutIconSrc = require('../../../../../assets/images/logo.svg');
 
   const PLATFORM_NAMES: Record<string, string> = {

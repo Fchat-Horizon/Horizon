@@ -30,7 +30,6 @@ function fixURL(url: string): string {
   return url.replace(/ /g, '%20');
 }
 
-// tslint:disable-next-line: max-line-length
 export function analyzeUrlTag(
   parser: BBCodeParser,
   param: string,
@@ -73,7 +72,6 @@ export function analyzeUrlTag(
 
 export class CoreBBCodeParser extends BBCodeParser {
   cleanup: Vue[] = [];
-  /*tslint:disable-next-line:typedef*/ //https://github.com/palantir/tslint/issues/711
   constructor(public makeLinksClickable = true) {
     super();
     this.addTag(new BBCodeSimpleTag('b', 'strong'));

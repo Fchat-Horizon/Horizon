@@ -69,7 +69,6 @@
       },
       async submit(): Promise<void> {
         const conversation = core.conversations.selectedConversation;
-        /*tslint:disable-next-line:no-unnecessary-callback-wrapper*/ //https://github.com/palantir/tslint/issues/2430
         const log = conversation.reportMessages.map(x => messageToString(x));
         const tab = Conversation.isChannel(conversation)
           ? `${conversation.name} (${conversation.channel.id})`
@@ -95,7 +94,6 @@
             'report-submit.php',
             data
           );
-          //tslint:disable-next-line:strict-boolean-expressions
           if (!report.log_id) return;
           core.connection.send('SFC', {
             action: 'report',

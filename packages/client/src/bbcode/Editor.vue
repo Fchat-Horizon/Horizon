@@ -238,7 +238,6 @@
         preview: false,
         previewWarnings: [] as ReadonlyArray<string>,
         previewResult: '',
-        // tslint:disable-next-line: no-unnecessary-type-assertion
         text: (this.value !== undefined ? this.value : '') as string,
         element: undefined as any as HTMLTextAreaElement,
         sizer: undefined as any as HTMLTextAreaElement,
@@ -260,7 +259,6 @@
         awaitingNoMatchTimer: null as number | null,
         undoInterval: null as number | null,
         awaitingBuffer: '' as string,
-        //tslint:disable:strict-boolean-expressions
         resizeListener: undefined as any as () => void
       };
     },
@@ -343,8 +341,6 @@
       window.addEventListener('resize', this.resizeListener);
       this.editorContainer = this.$refs['editorContainer'] as HTMLElement;
     },
-
-    //tslint:enable
 
     destroyed(): void {
       window.removeEventListener('resize', this.resizeListener);
@@ -540,7 +536,6 @@
         );
         // noinspection TypeScriptValidateTypes
         if (button.handler !== undefined) {
-          // tslint:ignore-next-line:no-any
           return button.handler.call(this, this);
         }
         const startText =

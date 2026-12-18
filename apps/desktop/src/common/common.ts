@@ -6,7 +6,7 @@ import {
   ColorblindMode
 } from '@horizon/client/chat/core/general-settings';
 
-import log from 'electron-log'; //tslint:disable-line:match-default-export-name
+import log from 'electron-log';
 
 log.debug('init.common');
 

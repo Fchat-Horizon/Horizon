@@ -28,9 +28,8 @@ async function queryApi(
 
 export default class Connection implements Interfaces.Connection {
   character = '';
-  vars: Interfaces.Vars = <any>{}; //tslint:disable-line:no-any
+  vars: Interfaces.Vars = <any>{};
   protected socket: WebSocketConnection | undefined = undefined;
-  //tslint:disable-next-line:no-object-literal-type-assertion
   private messageHandlers = <
     {
       [key in keyof Interfaces.ServerCommands]: Interfaces.CommandHandler<key>[];
@@ -320,7 +319,6 @@ export default class Connection implements Interfaces.Connection {
     }
   }
 
-  //tslint:disable:no-unsafe-any no-any
   protected async handleMessage<T extends keyof Interfaces.ServerCommands>(
     type: T,
     data: any
@@ -358,8 +356,6 @@ export default class Connection implements Interfaces.Connection {
         }
     }
   }
-
-  //tslint:enable
 
   private async invokeHandlers(
     type: Interfaces.EventType,

@@ -128,7 +128,6 @@ class State implements StateInterface {
   set settings(value: Settings) {
     //For backward compatibility, setting settings updates the merged proxy and saves character settings
     this._settings = value;
-    //tslint:disable-next-line:no-floating-promises
     if (data.settingsStore !== undefined)
       data.settingsStore.set('settings', this._characterSettings);
     //Why do we need to this again?
@@ -146,7 +145,6 @@ class State implements StateInterface {
     this._globalSettings = value;
 
     this._settings = createMergedSettingsProxy(value, this._characterSettings);
-    //tslint:disable-next-line:no-floating-promises
     if (data.settingsStore !== undefined)
       data.settingsStore.set('settings', value, GLOBAL_SETTINGS_CHARACTER);
     data.bbCodeParser = createBBCodeParser();
@@ -162,7 +160,6 @@ class State implements StateInterface {
     if (this._globalSettings !== undefined) {
       this._settings = createMergedSettingsProxy(this._globalSettings, value);
     }
-    //tslint:disable-next-line:no-floating-promises
     if (data.settingsStore !== undefined)
       data.settingsStore.set('settings', value);
     data.bbCodeParser = createBBCodeParser();
@@ -174,7 +171,6 @@ class State implements StateInterface {
 
   set globalExclusions(value: GlobalExclusions) {
     this._globalExclusions = value;
-    //tslint:disable-next-line:no-floating-promises
     if (data.settingsStore !== undefined)
       data.settingsStore.set('globalExclusions', value);
     data.bbCodeParser = createBBCodeParser();
@@ -418,7 +414,6 @@ export async function init(
   // when the list is tens of thousands of entries long.
   const saveHiddenUsers = _.debounce((newValue: string[]) => {
     if (data.settingsStore !== undefined) {
-      // tslint:disable-next-line no-floating-promises
       data.settingsStore.set('hiddenUsers', newValue);
     }
   }, 500);
@@ -460,7 +455,7 @@ export interface Core {
   migrateToGlobalSettings(useCurrentAsGlobal: boolean): Promise<void>;
 }
 
-const core = <Core>(<any>data); /*tslint:disable-line:no-any*/ //hack
+const core = <Core>(<any>data); // hack
 
 /**
  * The "character" name used to store global settings in the settings store.

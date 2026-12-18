@@ -28,14 +28,12 @@ export class CharacterProfiler {
     const adScore = genderScore > 0 ? this.getLastAdvertisementStatus(c) : 0;
     const friendlyScore = this.getInterestScoreForFriendlies(c);
 
-    // tslint:disable-next-line: number-literal-format binary-expression-operand-order
     const score =
       1.0 * genderScore +
       1.0 * statusScore +
       1.0 * adScore +
       1.0 * friendlyScore;
 
-    // tslint:disable-next-line: number-literal-format binary-expression-operand-order
     return c.status === 'looking' ? score + 10.0 : score;
   }
 

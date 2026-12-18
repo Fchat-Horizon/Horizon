@@ -1,4 +1,3 @@
-// tslint:disable-next-line:no-duplicate-imports
 // import * as path from 'path';
 // import core from '@horizon/client/chat/core/core';
 

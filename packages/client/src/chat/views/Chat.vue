@@ -311,7 +311,6 @@
     data() {
       const self = this as any;
       return {
-        //tslint:disable-next-line:strict-boolean-expressions
         selectedCharacter:
           self.ownCharacters.find(
             (x: SimpleCharacter) => x.id === self.defaultCharacter
@@ -447,7 +446,6 @@
         core.adCoordinator.clear();
         EventBus.clear();
 
-        // tslint:disable-next-line:no-floating-promises
         core.siteSession.onConnectionClosed();
         core.cache.stop();
 
@@ -497,7 +495,6 @@
           );
         }
 
-        // tslint:disable-next-line:no-floating-promises
         core.siteSession.onConnectionEstablished();
       });
       core.watch(
@@ -608,7 +605,6 @@
         this.connecting = true;
 
         // skipping await
-        // tslint:disable-next-line: no-floating-promises
         core.notifications.initSounds([
           'attention',
           'login',

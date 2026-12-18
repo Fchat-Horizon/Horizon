@@ -892,7 +892,6 @@
         pms: readonly Conversation.PrivateConversation[]
       ): void {
         if (selected === console) {
-          //tslint:disable-line:curly
           if (channels.length > 0) channels[channels.length - 1].show();
           else if (pms.length > 0) pms[pms.length - 1].show();
         } else if (Conversation.isPrivate(selected)) {
@@ -917,7 +916,6 @@
         pms: readonly Conversation.PrivateConversation[]
       ): void {
         if (selected === console) {
-          //tslint:disable-line:curly - false positive
           if (pms.length > 0) pms[0].show();
           else if (channels.length > 0) channels[0].show();
         } else if (Conversation.isPrivate(selected)) {

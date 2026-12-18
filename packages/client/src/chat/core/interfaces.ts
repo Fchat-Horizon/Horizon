@@ -1,4 +1,3 @@
-//tslint:disable:no-shadowed-variable
 import { Connection } from '@horizon/core/fchat';
 
 import { Channel, Character } from '@horizon/core/fchat/interfaces';

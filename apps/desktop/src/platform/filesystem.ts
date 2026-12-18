@@ -183,7 +183,7 @@ export function fixLogs(character: string): void {
       lastDay = 0;
     const nameEnd = buffer.readUInt8(0) + 1;
     fs.ftruncateSync(indexFd, nameEnd);
-    fs.readSync(indexFd, buffer, 0, nameEnd, null); //tslint:disable-line:no-null-keyword
+    fs.readSync(indexFd, buffer, 0, nameEnd, null);
     const size = fs.fstatSync(fd).size;
     try {
       while (pos < size) {
@@ -437,7 +437,6 @@ export class SettingsStore implements Settings.Store {
       .filter(x => isValidCharacterDirectory(baseDir, x));
   }
 
-  //tslint:disable-next-line:no-async-without-await
   async set<K extends keyof Settings.Keys>(
     key: K,
     value: Settings.Keys[K],
@@ -481,7 +480,6 @@ export function getDrafts(): any {
   }
 }
 
-//tslint:disable-next-line:no-async-without-await
 /**
  * Directly fetch the draft file location (located in the log folder for the character) and fully overwrite it with the new cache data.
  * @function

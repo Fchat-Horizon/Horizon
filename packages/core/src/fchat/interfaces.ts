@@ -1,7 +1,6 @@
 import { Character as CharacterProfile } from '@horizon/client/site/character_page/interfaces';
 import { CharacterOverrides } from './characters';
 
-//tslint:disable:no-shadowed-variable
 export namespace Connection {
   export type ClientCommands = {
     ACB: { character: string };
