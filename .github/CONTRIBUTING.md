@@ -27,7 +27,7 @@ That being said, _Horizon is an opinionated fork_, and as such we enforce strong
 
 ## Contributor License Agreement
 
-By submitting a pull request or contributing to this project (including translations via Weblate), you agree to the terms of our [Contributor License Agreement](./CLA.md).
+By submitting a pull request or contributing to this project (including translations via Weblate), you agree to the terms of our [Contributor License Agreement](../CLA.md).
 
 In short: you keep ownership of your code, but you grant the project lead the right to license contributions under MPL-2.0 and to provide them to Dragonfruit under MIT.
 
@@ -39,7 +39,7 @@ You wish to add a new feature to Horizon, or fix that one bug that's been pissin
 
 Horizon is written primarily in _Vue_, _TypeScript_, and _JavaScript._ You'll need **[Node.js](https://nodejs.org/en/download)**, **[PNPM](https://pnpm.io/installation)**, and **[NVM](https://github.com/nvm-sh/nvm)** (or a similar node version manager, such as fnm). You might also want to consider using VS Code to integrate with Prettier.
 
-You should use Node.js **v24.22.1** (see [.nvmrc](./.nvmrc)).
+You should use Node.js **v24.22.1** (see [.nvmrc](../.nvmrc)).
 
 If you intend on _packaging_ for MacOS, you need to install **Xcode 26+** or the build will fail with an error when packing into the desired format. **This includes the Xcode CLI tools**.
 
@@ -102,7 +102,7 @@ pnpm --filter @horizon/desktop start
 >
 > Please read the [electron-builder](https://www.electron.build/docs/features/multi-platform-build) wiki for more info. If you're a kickass electron dev, please make a pull request to fix this.
 
-Read [the electron README.md](./apps/desktop/README.md) for more info.
+Read [the electron README.md](../apps/desktop/README.md) for more info.
 
 #### Mobile
 
@@ -208,14 +208,14 @@ Oh and mind the ["do not merge"](https://github.com/Fchat-Horizon/Horizon/pulls?
 
 #### Tags
 
-We follow a [semantic versioning](https://semver.org) format. Please read our [versioning document](./VERSIONING.md) for more information, including the way we plan releases.
+We follow a [semantic versioning](https://semver.org) format. Please read our [versioning document](../VERSIONING.md) for more information, including the way we plan releases.
 
 ## Style guidelines
 
 We use [Prettier](https://prettier.io/) to enforce a consistent coding style. Please follow these guidelines:
 
 1. **Formatting**
-   - Run `prettier --write .` (or use the lint-staged integration) before committing. This ensures all code is consistent with [.prettierrc](./.prettierrc).
+   - Run `prettier --write .` (or use the lint-staged integration) before committing. This ensures all code is consistent with [.prettierrc](../.prettierrc).
    - Use 2 spaces for indentation.
    - Keep a maximum line length of 80 characters.
    - Declare strings with single quotes (') instead of double quotes (").
@@ -235,7 +235,7 @@ We use [Prettier](https://prettier.io/) to enforce a consistent coding style. Pl
 
 An important part of Horizon is a strict code quality standard. Prettier should do most of the work for you.
 
-When writing user-facing text strings, please make sure to **always** use the [localization system](./docs/localize.md).
+When writing user-facing text strings, please make sure to **always** use the [localization system](../docs/localize.md).
 
 ## Packaging and installing
 
@@ -270,4 +270,4 @@ The options for the build script are quite varied, and thus won't be elaborated 
 node apps/desktop/build/build.mjs -h
 ```
 
-See also the [README](./apps/desktop/README.md) file for the Electron sub-project.
+See also the [README](../apps/desktop/README.md) file for the Electron sub-project.
