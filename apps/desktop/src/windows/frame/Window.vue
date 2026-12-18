@@ -131,7 +131,7 @@
       </ul>
       <div
         style="
-          flex: 1;
+          flex: 1 0 auto;
           display: flex;
           justify-content: flex-end;
           -webkit-app-region: drag;
@@ -900,14 +900,39 @@
       background: transparent;
     }
 
+    // ! the bar can't grow taller, the tab's BrowserView sits right under it
+    .nav-tabs {
+      flex-wrap: nowrap;
+      min-width: 0;
+      overflow: hidden;
+    }
+
     li {
       height: 100%;
+      min-width: 0;
+
+      &.addTab {
+        flex-shrink: 0;
+      }
 
       a {
         display: flex;
         padding: 2px 10px;
         height: 100%;
         align-items: center;
+      }
+
+      span:not(.badge) {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      img,
+      .badge,
+      a a {
+        flex-shrink: 0;
       }
 
       img {
@@ -919,6 +944,7 @@
     }
 
     h4 {
+      flex-shrink: 0;
       font-size: 1.5rem;
       margin: 0 10px;
       user-select: none;
