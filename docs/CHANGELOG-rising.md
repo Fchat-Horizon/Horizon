@@ -5,8 +5,7 @@
 - More NPM package updates
 - Some additional bugs squashed
 - Removed yiffbot integration (Yiffbot is banned.)
-- 
-
+-
 
 ## 1.28.2
 
