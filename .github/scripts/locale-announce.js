@@ -3,7 +3,7 @@
 const { execFileSync } = require('child_process');
 const path = require('path');
 
-const LOCALE_DIR = 'chat/locales';
+const LOCALE_DIR = 'packages/client/src/locales';
 const SOURCE_FILE = 'en-US.json';
 const WEBLATE_BASE = 'https://translate.horizn.moe';
 const WEBLATE_COMPONENT = `${WEBLATE_BASE}/projects/horizon/User-Interface`;

@@ -1,4 +1,5 @@
 {
+  "extends": "./tsconfig.paths.json",
   "compilerOptions": {
     "target": "es2017",
     "module": "commonjs",
@@ -15,5 +16,5 @@
     "resolveJsonModule": true,
     "experimentalDecorators": true
   },
-  "exclude": ["./node_modules/**", "./electron/node_modules/**"]
+  "exclude": ["./node_modules/**", "./apps/desktop/node_modules/**"]
 }

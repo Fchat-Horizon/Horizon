@@ -17,17 +17,14 @@ const { builtinModules } = require('module');
 
 const ROOT = path.join(__dirname, '..');
 const BASELINE_FILE = path.join(__dirname, 'shared-imports-baseline.json');
-const SHARED_DIRS = [
-  'bbcode',
-  'chat',
-  'components',
-  'fchat',
-  'helpers',
-  'learn',
-  'site'
-];
+const SHARED_DIRS = ['packages/client/src', 'packages/core/src'];
 const EXTENSIONS = new Set(['.ts', '.js', '.vue']);
-const ELECTRON_DIR = path.join(ROOT, 'electron');
+const ELECTRON_DIR = path.join(ROOT, 'apps', 'desktop');
+// ! Keep in sync with tsconfig.paths.json
+const ALIASES = {
+  '@horizon/client': path.join(ROOT, 'packages', 'client', 'src'),
+  '@horizon/core': path.join(ROOT, 'packages', 'core', 'src')
+};
 
 const BANNED_PACKAGES = [
   'electron',
@@ -127,8 +124,11 @@ function bannedImport(file, specifier) {
   for (const pkg of BANNED_PACKAGES)
     if (specifier === pkg || specifier.startsWith(pkg + '/'))
       return `module:${pkg}`;
-  if (specifier.startsWith('.')) {
-    const target = path.resolve(path.dirname(file), specifier);
+  const alias = Object.keys(ALIASES).find(a => specifier.startsWith(a + '/'));
+  if (specifier.startsWith('.') || alias) {
+    const target = alias
+      ? path.join(ALIASES[alias], specifier.slice(alias.length))
+      : path.resolve(path.dirname(file), specifier);
     if (target === ELECTRON_DIR || target.startsWith(ELECTRON_DIR + path.sep))
       return `local:${path.relative(ROOT, target).split(path.sep).join('/')}`;
   }
@@ -178,7 +178,7 @@ function main() {
       if (!allowed.has(id))
         error(
           `${rel}:${line}: ${id} is not allowed in shared modules. ` +
-            'Route it through PlatformServices (chat/platform.ts) instead.'
+            'Route it through PlatformServices (packages/client/src/platform.ts) instead.'
         );
     }
   }
