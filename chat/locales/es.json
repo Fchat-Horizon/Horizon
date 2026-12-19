@@ -913,7 +913,6 @@
   "settings.import.zip.summaryFailed_other": "{count} archivos no se pudieron importar.",
   "settings.import.zip.title": "Restaurar desde una copia de seguridad de Horizon",
   "settings.import.zip.useCustomLogLocation": "Importar a una ubicación de registros personalizada",
-  "settings.import.zip.useDefaultLogLocation": "Los registros serán importados en la ubicación por defecto en su lugar.",
   "settings.joinMessages": "Mostrar mensajes de entrada/salida en los canales",
   "settings.leaveEmptyNoLimit": "Déjalo vacío para no poner límite.",
   "settings.logAds": "Registro de anuncios",

@@ -906,7 +906,6 @@
   "settings.import.zip.summaryFailed_other": "{count} fájlt nem sikerült importálni.",
   "settings.import.zip.title": "Visszaállítás Horizon archívumból",
   "settings.import.zip.useCustomLogLocation": "Személyre szabott naplóhelyre való importálás",
-  "settings.import.zip.useDefaultLogLocation": "A naplók az alapértelmezett helyre lesznek importálva.",
   "settings.joinMessages": "Be/kilépési üzenetek megjelenítése csatornákban",
   "settings.leaveEmptyNoLimit": "Hagyd üresen korlátlansághoz",
   "settings.logAds": "Hirdetések naplózása",

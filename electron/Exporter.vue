@@ -762,7 +762,8 @@
                         v-if="!importUseCustomLogLocation"
                         class="form-text text-muted d-block"
                       >
-                        {{ l('settings.import.zip.useDefaultLogLocation') }}
+                        {{ l('settings.import.zip.useCurrentLogLocation') }}
+                        <code>{{ settings.logDirectory }}</code>
                       </small>
                       <div
                         v-if="importCustomLogLocationError"
