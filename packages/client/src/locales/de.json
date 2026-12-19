@@ -859,7 +859,6 @@
   "settings.import.zip.summaryFailed_other": "Fehlgeschlagen {count} Dateien zu importieren",
   "settings.import.zip.title": "Vom Horizon-Export wiederherstellen",
   "settings.import.zip.useCustomLogLocation": "Zu einem benutzdefinierten Log-Verzeichnis importieren",
-  "settings.import.zip.useDefaultLogLocation": "Logs werden zum standard Verzeichnis importiert.",
   "settings.joinMessages": "Anzeigen, wenn jemand einem Raum beitritt oder ihn verlässt",
   "settings.leaveEmptyNoLimit": "Feld leer lassen, um kein Limit zu setzen.",
   "settings.logAds": "Ad-Verlauf erfassen",

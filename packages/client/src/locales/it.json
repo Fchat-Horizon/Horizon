@@ -912,7 +912,6 @@
   "settings.import.zip.summaryFailed_other": "{count} file non riusciti ad importare.",
   "settings.import.zip.title": "Ripristina dati da un backup di Horizon",
   "settings.import.zip.useCustomLogLocation": "Importa a posizione personalizzata dei registri",
-  "settings.import.zip.useDefaultLogLocation": "I registri saranno importati alla cartella standard.",
   "settings.joinMessages": "Mostra messaggi di entrata/uscita nei canali",
   "settings.leaveEmptyNoLimit": "Lascia vuoto per non avere un limite.",
   "settings.logAds": "Registra pubblicità",

@@ -1155,6 +1155,11 @@
       },
 
       refreshMemo(event: { character: string; memo: CharacterMemo }): void {
+        if (
+          !this.isPrivate(this.conversation) ||
+          this.conversation.name.toLowerCase() !== event.character.toLowerCase()
+        )
+          return;
         this.userMemo = event.memo.memo;
       },
 

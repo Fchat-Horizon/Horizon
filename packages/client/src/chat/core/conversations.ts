@@ -1711,6 +1711,10 @@ export default function (this: any): Interfaces.State {
       await conv.addMessage(message);
   });
   connection.onMessage('FLN', async (data, time) => {
+    const conv = state.privateMap[data.character.toLowerCase()];
+    // Clear typing status first, as they can't still be typing if they're gone
+    if (conv !== undefined) conv.typingStatus = 'clear';
+
     if (!core.state.settings.horizonShowSigninNotifications) return;
     const message = new EventMessage(
       l('events.logout', { character: `[user]${data.character}[/user]` }),
@@ -1718,9 +1722,7 @@ export default function (this: any): Interfaces.State {
     );
     if (isOfInterest(core.characters.get(data.character)))
       await addEventMessage(message);
-    const conv = state.privateMap[data.character.toLowerCase()];
     if (conv === undefined) return;
-    conv.typingStatus = 'clear';
     if (
       !core.state.settings.eventMessages ||
       conv !== state.selectedConversation

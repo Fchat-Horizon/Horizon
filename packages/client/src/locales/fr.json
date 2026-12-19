@@ -887,7 +887,6 @@
   "settings.import.zip.summaryFailed_other": "L'importation de {count} fichiers a échoué.",
   "settings.import.zip.title": "Restaurer depuis une exportation d'Horizon",
   "settings.import.zip.useCustomLogLocation": "Importer vers un dossier personnalisé",
-  "settings.import.zip.useDefaultLogLocation": "Les logs seront importés à l'emplacement par défaut.",
   "settings.joinMessages": "Afficher un message dans les salons lorsque que quelqu'un rejoint/part",
   "settings.leaveEmptyNoLimit": "Laisser vide pour retirer la limite.",
   "settings.logAds": "Archiver les annonces",
