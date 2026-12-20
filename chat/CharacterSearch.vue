@@ -531,11 +531,11 @@
           speciesMapping,
           (keywords: string[], speciesIdStr: Species): SearchSpecies => {
             const keywordsStr = `${keywords.join(', ')}`;
-            const details = `${keywordsStr.substr(0, 24)}...`;
+            const details = `${keywordsStr.substring(0, 24)}...`;
             const speciesId = parseInt(speciesIdStr.toString(), 10);
 
             if (speciesId in speciesNames) {
-              const name = `${speciesNames[speciesId].substr(0, 1).toUpperCase()}${speciesNames[speciesId].substr(1)}`;
+              const name = `${speciesNames[speciesId].substring(0, 1).toUpperCase()}${speciesNames[speciesId].substring(1)}`;
 
               return {
                 details,

@@ -9,7 +9,7 @@
         :title="
           report.count + ' ' + (report.count !== 1)
             ? report.title
-            : report.title.substr(0, report.title.length - 1)
+            : report.title.substring(0, report.title.length - 1)
         "
         :class="`status-report ${report.type} ${report.count > 0 && report.count !== report.dismissedCount ? 'visible' : ''}`"
       >

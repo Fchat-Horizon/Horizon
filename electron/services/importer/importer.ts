@@ -134,8 +134,8 @@ function createMessage(
   let lineIndex = line.indexOf(']');
   if (lineIndex === -1) return;
   const time = line.substring(1, lineIndex);
-  let h = parseInt(time.substr(0, 2), 10);
-  const m = parseInt(time.substr(3, 2), 10);
+  let h = parseInt(time.slice(0, 2), 10);
+  const m = parseInt(time.slice(3, 5), 10);
   if (time.slice(-2) === 'AM') h -= 12;
   lineIndex += 2;
   if (line[lineIndex] === '[') {
@@ -147,17 +147,18 @@ function createMessage(
   } else {
     if (
       lineIndex + ownCharacter.length <= line.length &&
-      line.substr(lineIndex, ownCharacter.length) === ownCharacter
+      line.substring(lineIndex, lineIndex + ownCharacter.length) ===
+        ownCharacter
     )
       sender = ownCharacter;
     else if (
       !isChannel &&
       lineIndex + name.length <= line.length &&
-      line.substr(lineIndex, name.length) === name
+      line.substring(lineIndex, lineIndex + name.length) === name
     )
       sender = name;
     else {
-      const matched = charRegex.exec(line.substr(lineIndex, 21));
+      const matched = charRegex.exec(line.substring(lineIndex, lineIndex + 21));
       sender = matched !== null && matched.length > 1 ? matched[1] : '';
     }
     lineIndex += sender.length;
@@ -169,7 +170,7 @@ function createMessage(
         lineIndex += 3;
       }
     } else type = Conversation.Message.Type.Action;
-    text = line.substr(lineIndex, 50000);
+    text = line.substring(lineIndex, lineIndex + 50000);
   }
   return {
     type,
@@ -378,13 +379,16 @@ export async function importCharacter(
         start = 0;
       let ignoreLine = false;
       while (index < content.length) {
-        if (index === start && adRegex.test(content.substr(start, 14)))
+        if (
+          index === start &&
+          adRegex.test(content.substring(start, start + 14))
+        )
           ignoreLine = true;
         else {
           const char = content[index];
           if (ignoreLine) {
             if (char === '\n') {
-              const nextLine = content.substr(index + 1, 29);
+              const nextLine = content.substring(index + 1, index + 1 + 29);
               if (logRegex.test(nextLine)) {
                 ignoreLine = false;
                 start = index + 1;
@@ -394,10 +398,8 @@ export async function importCharacter(
             continue;
           }
           if (char === '\r' || char === '\n') {
-            const nextLine = content.substr(
-              index + (char === '\r' ? 2 : 1),
-              29
-            );
+            start = index + (char === '\r' ? 2 : 1);
+            const nextLine = content.substring(start, start + 29);
             if (logRegex.test(nextLine) || content.length - index <= 2) {
               const line = content.substring(start, index);
               const message = createMessage(
