@@ -481,7 +481,7 @@ export class ProfileCache extends AsyncCache<CharacterCacheRecord> {
         }
       }
 
-      log.info('portrait.hq.url', { name: c.character.name, url: avatarUrl });
+      log.debug('portrait.hq.url', { name: c.character.name, url: avatarUrl });
       core.characters.setOverride(c.character.name, 'avatarUrl', avatarUrl);
     } else {
       core.characters.setOverride(c.character.name, 'avatarUrl', undefined);
@@ -507,7 +507,7 @@ export class ProfileCache extends AsyncCache<CharacterCacheRecord> {
           }
         }
 
-        log.info('character.custom.color.applied', {
+        log.debug('character.custom.color.applied', {
           name: c.character.name,
           color: characterColor
         });
