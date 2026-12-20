@@ -36,10 +36,19 @@
         </div>
       </editor>
     </div>
-    <div class="mb-3">
+    <div class="mb-3 btn-group">
       <button type="button" @click="showStatusPicker" class="btn btn-secondary">
         <i class="fa-solid fa-clock-rotate-left"></i>
         {{ l('statusHistory') }}
+      </button>
+      <button
+        type="button"
+        @click="text = ''"
+        class="btn btn-secondary"
+        :disabled="text === ''"
+      >
+        <i class="fa-solid fa-eraser"></i>
+        {{ l('common.clear') }}
       </button>
     </div>
 
