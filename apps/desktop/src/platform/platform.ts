@@ -1,6 +1,10 @@
 import * as electron from 'electron';
 import * as remote from '@electron/remote';
+import * as fs from 'fs';
+import * as path from 'path';
 import request from 'request-promise';
+import log from '@horizon/core/log';
+import core from '@horizon/client/chat/core/core';
 import { GeneralSettings } from '@horizon/client/chat/core/general-settings';
 import {
   ConfirmOptions,
@@ -17,6 +21,8 @@ import {
   SettingsService,
   ShellService,
   SpellcheckLanguage,
+  StorageKey,
+  StorageService,
   SystemService
 } from '@horizon/client/platform';
 import { formatLanguage } from '@horizon/client/lib/languages';
@@ -134,6 +140,39 @@ class ElectronShellService implements ShellService {
   }
 }
 
+class ElectronStorageService implements StorageService {
+  async load(key: StorageKey): Promise<unknown> {
+    const file = this.getFile(key);
+    if (!fs.existsSync(file)) return undefined;
+
+    try {
+      return JSON.parse(fs.readFileSync(file, 'utf8'));
+    } catch (e) {
+      log.warn('storage.load.failure', { file, e });
+      return undefined;
+    }
+  }
+
+  async save(key: StorageKey, value: unknown): Promise<void> {
+    const file = this.getFile(key);
+
+    // This is sync on purpose. Drafts can get saved twice in quick succession,
+    // and async writes to the same file could end up mixed together.
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, JSON.stringify(value));
+  }
+
+  // Character data goes next to that character's logs, everything else goes in the app's data folder.
+  private getFile(key: StorageKey): string {
+    const dir =
+      key.character !== undefined
+        ? path.join(core.state.generalSettings!.logDirectory, key.character)
+        : path.join(remote.app.getPath('userData'), 'data');
+
+    return path.join(dir, `${key.name}.json`);
+  }
+}
+
 export default class ElectronPlatformService implements PlatformServices {
   readonly settings = new ElectronSettingsService();
   readonly dialogs = new ElectronDialogService();
@@ -141,4 +180,5 @@ export default class ElectronPlatformService implements PlatformServices {
   readonly previews = new ElectronPreviewService();
   readonly http = new ElectronHttpService();
   readonly shell = new ElectronShellService();
+  readonly storage = new ElectronStorageService();
 }

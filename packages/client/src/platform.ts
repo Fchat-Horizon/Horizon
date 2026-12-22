@@ -159,6 +159,33 @@ export interface HttpService {
    */
   createSession(): HttpSession;
 }
+/**
+ *
+ */
+export interface StorageKey {
+  /** The name to save the object as, ie 'drafts'. The platform turns this into an actual file (or whatever else it uses, like a database table).  */
+  name: string;
+  /**
+   * The character name the data belongs to.
+   * Leave this out for anything that's shared between all characters. */
+  character?: string;
+}
+
+/**
+ * Saving and loading JSON data that isn't a setting, like drafts and the eicon list.
+ */
+export interface StorageService {
+  /**
+   * Loads whatever was last saved under `key`.
+   * @returns A promise that resolves to the saved data, or undefined if there's nothing there or it couldn't be read.
+   */
+  load(key: StorageKey): Promise<unknown>;
+  /**
+   * Saves `value` under `key`, overwriting what was there before.
+   * @returns A promise that resolves once it's saved, or rejects if that failed.
+   */
+  save(key: StorageKey, value: unknown): Promise<void>;
+}
 
 /**
  * Fetching and loading for link previews.
@@ -214,4 +241,5 @@ export interface PlatformServices {
   readonly previews: PreviewService;
   readonly http: HttpService;
   readonly shell: ShellService;
+  readonly storage: StorageService;
 }

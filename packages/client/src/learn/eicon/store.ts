@@ -1,7 +1,5 @@
-import * as remote from '@electron/remote';
 import log from '@horizon/core/log';
-import * as fs from 'fs';
-import * as path from 'path';
+import core from '@horizon/client/chat/core/core';
 import { FisherYatesShuffle } from '@horizon/client/lib/common';
 
 import { EIconUpdater } from './updater';
@@ -17,6 +15,11 @@ const EICON_PAGE_RESULTS_COUNT = 7 * 7;
  * used for future eicon store upgrades.
  */
 const CURRENT_STORE_VERSION = 2.0;
+
+/**
+ * The name of the eicon store in the platform's storage.
+ */
+const EICON_STORE_NAME = 'eicons';
 
 /**
  * Frequency to check for updates from the eicon service.
@@ -93,34 +96,31 @@ export class EIconStore {
   private updater = new EIconUpdater();
 
   /**
-   * Save the eicon store to disk alongside its last-updated timestamp and
-   * file version - as long as there is something to save. If it fails, the
-   * error is caught, logged, and ignored.
+   * Save the eicon store to the platform's storage alongside its
+   * last-updated timestamp and file version - as long as there is something
+   * to save. If it fails, the error is caught, logged, and ignored.
    */
   private async save(): Promise<void> {
-    if (this.lookup.length > 0 && this.asOfTimestamp > 0) {
-      log.info('eicons.save', {
-        records: this.lookup.length,
-        asOfTimestamp: this.asOfTimestamp,
-        file: this.getStoreFilename()
-      });
+    if (this.lookup.length === 0 || this.asOfTimestamp <= 0) return;
 
-      try {
-        fs.writeFileSync(
-          this.getStoreFilename(),
-          JSON.stringify({
-            version: CURRENT_STORE_VERSION,
-            asOfTimestamp: this.asOfTimestamp,
-            records: this.lookup
-          })
-        );
-      } catch (e) {
-        // This is not a showstopper.
-        log.error('eicons.save.failure', { e });
-      }
+    log.info('eicons.save', {
+      records: this.lookup.length,
+      asOfTimestamp: this.asOfTimestamp
+    });
+
+    try {
+      await core.platform.storage.save(
+        { name: EICON_STORE_NAME },
+        {
+          version: CURRENT_STORE_VERSION,
+          asOfTimestamp: this.asOfTimestamp,
+          records: this.lookup
+        }
+      );
+    } catch (e) {
+      // This is not a showstopper.
+      log.error('eicons.save.failure', { e });
     }
-
-    remote.ipcMain.emit('eicons.reload', { asOfTimestamp: this.asOfTimestamp });
   }
 
   /**
@@ -135,11 +135,16 @@ export class EIconStore {
    * "array of eicon names".
    */
   private async load(): Promise<void> {
-    const fn = this.getStoreFilename();
-    log.info('eicons.load', { fn });
+    log.info('eicons.load');
 
     try {
-      const data = JSON.parse(fs.readFileSync(fn, 'utf-8'));
+      //why was this untyped originally?
+      //why can't we reliably type things from json in typescript?
+      //why do I hate javascript?
+      //why?
+      const data: any = await core.platform.storage.load({
+        name: EICON_STORE_NAME
+      });
 
       /** Handling old formats is a must.
        *
@@ -180,7 +185,7 @@ export class EIconStore {
 
       if (!this.lookup.length || !this.asOfTimestamp) {
         log.warn('eicons.load.failure.disk', {
-          timestamp: data.asOfTimestamp,
+          timestamp: data?.asOfTimestamp,
           data: this.lookup.length
         });
         throw new Error('Data from disk is strange.');
@@ -207,23 +212,6 @@ export class EIconStore {
         });
       }
     }
-  }
-
-  /**
-   * Returns the hardcoded name for the eicon db file.
-   *
-   * Depends on electron's `userData` path to already be set correctly.
-   *
-   * Uses "data" as a hardcoded settings directory and "eicons.json" as a
-   * hardcoded filename.
-   *
-   * @returns The full path to the eicon db file.
-   */
-  private getStoreFilename(): string {
-    const baseDir = remote.app.getPath('userData');
-    const settingsDir = path.join(baseDir, 'data');
-
-    return path.join(settingsDir, 'eicons.json');
   }
 
   /**
