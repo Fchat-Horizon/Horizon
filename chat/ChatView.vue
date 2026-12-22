@@ -378,7 +378,7 @@
           <span
             class="conversation-icon"
             :class="
-              conversation.channel.id.startsWith('adh-')
+              !conversation.channel.id.startsWith('adh-')
                 ? 'fa fa-star'
                 : 'fas fa-hashtag'
             "

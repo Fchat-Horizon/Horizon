@@ -163,7 +163,7 @@ export function fixLogs(character: string): void {
   for (const file of files) {
     if (isFilesystemArtifact(file)) continue;
     const full = path.join(dir, file);
-    if (file.substring(-4) === '.idx') {
+    if (file.endsWith('.idx')) {
       if (!fs.existsSync(full.slice(0, -4))) fs.unlinkSync(full);
       continue;
     }

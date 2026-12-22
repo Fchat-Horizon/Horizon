@@ -656,7 +656,7 @@
       isOfficialChannel(): boolean {
         if (!this.isChannel(this.conversation)) return false;
         const conv = <Conversation.ChannelConversation>this.conversation;
-        return conv.channel.id.startsWith('adh-');
+        return !conv.channel.id.startsWith('adh-');
       },
       viewModeIconClass(): string {
         const baseClasses = ['fas'];

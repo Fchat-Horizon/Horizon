@@ -398,8 +398,8 @@ export async function importCharacter(
             continue;
           }
           if (char === '\r' || char === '\n') {
-            start = index + (char === '\r' ? 2 : 1);
-            const nextLine = content.substring(start, start + 29);
+            const nextStart = index + (char === '\r' ? 2 : 1);
+            const nextLine = content.substring(nextStart, nextStart + 29);
             if (logRegex.test(nextLine) || content.length - index <= 2) {
               const line = content.substring(start, index);
               const message = createMessage(
