@@ -7,11 +7,39 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [2.5.5] - 2026-12-12
+## [2.5.6] - 2026-12-22
 
 > [!NOTE]  
 > We are planning on reworking the character matcher feature(s) considerably in the nearby future. If you have the time to, please fill in [this survey](https://forms.gle/YF4osawLApJXkmCF9) so we can take your opinions into consideration.
 > Thank you for your time.
+
+### Changed
+
+- The character count number is, once again, visible in mobile-sized views. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/e98d6c02237cf3d3637d2dd95721e9b43624a086)
+- Restoring a data backup with a different log directory in its settings now gives you a proper heads-up telling you where it will actually save your data. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/37e91b7f591e2d69681a25869e94c8367144ec73)
+- You can now clear your current status message from the status picker window. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/fff0e52d9993c9e03ed476092930049088e1df54)
+
+### Fixed
+
+- Fixed the dictionary lookup context menu not hiding site headers for Merriam-Webster and Wiktionary. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/7a7d10828e5a0488b7ace1209b2f8ae3d3774e88)
+- Fixed profile info columns under the "Info" tab not matching the site's order. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/0579745d86a66a69efc1f4e753b8f91bc67323f3)
+- Fixed the typing indicator getting stuck if your DM partner logs off mid-typing while having sign-in messages disabled in the settings. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/f664b773a8af6ec72e536b8f247d2de69a58acf8)
+- Fixed the memo hint in DMs showing the memo text for the wrong character if you edited someone else's memo while looking at a DM. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/3fde4c04b35f767ae149800c2fb422271bf8b5ee)
+- Fixed issues with the status picker being overzealous in counting certain emoji for its limit (which the server doesn't), and not highlighting the correct status from your history. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/4ad668036c7ade3858dac7862f800892aa9bf873)
+
+### Development
+
+- GitHub issues are only marked as stale if they have been triaged. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/1e5f944f2b8deede7b6433911acbf507f3327f9b)
+- Moved some `log.info()` cases to `log.debug()` to reduce system log spam. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/6348f337969bbd1baadfc6f14ca76c0869e0cc66)
+
+### Merged Pull Requests
+
+- https://github.com/Fchat-Horizon/Horizon/pull/1141 by @PandoraHopes
+  - This is their first pull request! 🎉
+
+Non PR'd changes by @CodingWithAnxiety and @FatCatClient
+
+## [2.5.5] - 2026-12-12
 
 ### Changed
 
@@ -26,7 +54,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed issues where text and buttons in the character select screen tips would clip weirdly when changing screen sizes. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/b220a2116a58a4163b08418bfe71112731805328)
 - Fixed a vanilla bug where switching between window widths would leave the left sidebar's dimmer visible if you opened it in a narrower viewport. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/8eff9419376c464314849ba4271f1b51274d56d9)
 
-### Develooment
+### Development
 
 - Added CI jobs for managing issue tracker and PR item states for the project board automatically. [[Commit]](https://github.com/Fchat-Horizon/Horizon/commit/52b71df983ceae4e7d9f73587b77906951c3c02d)
 
@@ -1999,7 +2027,8 @@ Non PR'd changes by @CodingWithAnxiety and @FatCatClient
 - IOS build removed [[Commit](https://github.com/Fchat-Horizon/Horizon/commit/41261d1ba7043eb7dfd5a1a6331dc604ff338814)]
 - Webchat removed [[Commit](https://github.com/Fchat-Horizon/Horizon/commit/b894a180b9be31f68d1458aaa3c59f9c4470da89)]
 
-[Unreleased]: https://github.com/Fchat-Horizon/Horizon/compare/v2.5.5...development
+[Unreleased]: https://github.com/Fchat-Horizon/Horizon/compare/v2.5.6...development
+[2.5.6]: https://github.com/Fchat-Horizon/Horizon/compare/v2.5.5...v2.5.6
 [2.5.5]: https://github.com/Fchat-Horizon/Horizon/compare/v2.5.4...v2.5.5
 [2.5.4]: https://github.com/Fchat-Horizon/Horizon/compare/v2.5.3...v2.5.4
 [2.5.3]: https://github.com/Fchat-Horizon/Horizon/compare/v2.5.2...v2.5.3

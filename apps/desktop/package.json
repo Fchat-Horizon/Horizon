@@ -1,7 +1,7 @@
 {
   "name": "@horizon/desktop",
   "productName": "horizon-electron",
-  "version": "2.5.5",
+  "version": "2.5.6",
   "author": "The F-List Team and Horizon Contributors",
   "description": "Horizon",
   "homepage": "https://horizn.moe",

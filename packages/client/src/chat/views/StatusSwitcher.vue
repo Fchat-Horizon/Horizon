@@ -3,6 +3,7 @@
     :action="l('chat.setStatus')"
     @submit="setStatus"
     @after-leave="reset"
+    :disabled="tooLong"
     dialogClass="w-100 modal-70 statusEditor"
     :iconClass="getStatusIcon(status)"
   >
@@ -27,22 +28,34 @@
     <div class="mb-3">
       <label class="control-label">{{ l('chat.setStatus.message') }}</label>
       <editor id="text" v-model="text" classes="form-control" maxlength="255">
-        <div class="bbcode-editor-controls">
-          {{ getByteLength(text) }} / 255
+        <div
+          class="bbcode-editor-controls"
+          :class="{ 'text-danger-emphasis': tooLong }"
+        >
+          {{ statusByteLength(text) }} / 255
         </div>
       </editor>
     </div>
-    <div class="mb-3">
+    <div class="mb-3 btn-group">
       <button type="button" @click="showStatusPicker" class="btn btn-secondary">
         <i class="fa-solid fa-clock-rotate-left"></i>
         {{ l('statusHistory') }}
+      </button>
+      <button
+        type="button"
+        @click="text = ''"
+        class="btn btn-secondary"
+        :disabled="text === ''"
+      >
+        <i class="fa-solid fa-eraser"></i>
+        {{ l('common.clear') }}
       </button>
     </div>
 
     <status-picker
       ref="statusPicker"
       :callback="insertStatusMessage"
-      :curStatus="enteredText"
+      :curStatus="text"
     ></status-picker>
   </modal>
 </template>
@@ -52,7 +65,6 @@
   import Dropdown from '@horizon/client/components/Dropdown.vue';
   import Modal from '@horizon/client/components/Modal.vue';
   import { Editor } from '../core/bbcode';
-  import { getByteLength } from '@horizon/client/lib/common';
   import core from '../core/core';
   import { Character, userStatuses } from '../core/interfaces';
   import l from '@horizon/client/lib/localize';
@@ -62,6 +74,12 @@
     normalize
   } from '../dialogs/StatusPicker.vue';
   import * as _ from 'lodash';
+
+  const utf8Encoder = new TextEncoder();
+
+  // the server limits status messages to 255 UTF-8 bytes
+  const statusByteLength = (text: string): number =>
+    utf8Encoder.encode(text).length;
 
   export default CustomDialog.extend({
     components: {
@@ -76,7 +94,7 @@
         enteredText: undefined as string | undefined,
         statuses: userStatuses,
         l,
-        getByteLength,
+        statusByteLength,
         getStatusIcon
       };
     },
@@ -103,6 +121,9 @@
       },
       character(): Character {
         return core.characters.ownCharacter;
+      },
+      tooLong(): boolean {
+        return statusByteLength(this.text) > 255;
       }
     },
     methods: {

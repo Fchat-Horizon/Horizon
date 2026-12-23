@@ -65,7 +65,7 @@ export class WorkerClient {
         const t = Date.now() - waiter.initiated;
 
         if (t > 200) {
-          log.info('store.worker.client.msg.slow', {
+          log.debug('store.worker.client.msg.slow', {
             t: t / 1000,
             req: waiter.request,
             res
