@@ -45,10 +45,9 @@
         :id="'adm-tags-' + index"
         v-model="ad.tags"
         :placeholder="l('admgr.tags.placeholder')"
-        :add-tag-on-keys="[13, 188, 9, 32]"
+        separators=", "
         class="form-control form-tag"
         :disabled="ad.disabled"
-        :add-tag-on-blur="true"
       ></tagEditor>
 
       <label class="control-label disable" :for="'adm-disabled-' + index">
@@ -75,11 +74,11 @@
 <script lang="ts">
   import CustomDialog from '@horizon/client/components/custom_dialog';
   import Modal from '@horizon/client/components/Modal.vue';
+  import InputTag from '@horizon/client/components/InputTag.vue';
   import { Conversation } from '../core/interfaces';
   import l from '@horizon/client/lib/localize';
   import { Editor } from '../core/bbcode';
   import core from '../core/core';
-  import InputTag from 'vue-input-tag';
   import { Ad } from './ad-center';
   import _ from 'lodash';
 

@@ -10,8 +10,6 @@
         :read-only="disabled"
         :placeholder="placeholder"
         @input="onGlobalInput"
-        :add-tag-on-blur="true"
-        :add-tag-on-keys="[13, 188, 9]"
       />
     </div>
     <div v-else class="settings-array-overrides form-control form-tag">
@@ -37,8 +35,6 @@
         :placeholder="placeholder"
         @input="onOverrideInput"
         class="override-tags"
-        :add-tag-on-blur="true"
-        :add-tag-on-keys="[13, 188, 9]"
       />
     </div>
     <label class="form-text">
@@ -52,7 +48,7 @@
 
 <script setup lang="ts">
   import { PropType } from 'vue';
-  import InputTag from 'vue-input-tag';
+  import InputTag from '@horizon/client/components/InputTag.vue';
   import l from '@horizon/client/lib/localize';
 
   // Character overrides are additive: the effective list is the global list
@@ -101,12 +97,11 @@
     emit('update:excludedValue', excluded.length > 0 ? excluded : undefined);
   }
 
-  // InputTag emits its internal array and keeps mutating it, so always copy.
   function onGlobalInput(tags: string[]): void {
-    emit('update:globalValue', [...tags]);
+    emit('update:globalValue', tags);
   }
 
   function onOverrideInput(tags: string[]): void {
-    emit('update:overrideValue', tags.length > 0 ? [...tags] : undefined);
+    emit('update:overrideValue', tags.length > 0 ? tags : undefined);
   }
 </script>

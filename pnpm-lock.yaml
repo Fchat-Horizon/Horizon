@@ -179,9 +179,6 @@ importers:
       vue-clickaway:
         specifier: 2.2.2
         version: 2.2.2(vue@2.7.16)
-      vue-input-tag:
-        specifier: ^2.0.7
-        version: 2.0.7
       vue-loader:
         specifier: 15.11.1
         version: 15.11.1(@vue/compiler-sfc@3.5.17)(css-loader@5.2.7(webpack@5.99.9))(ejs@3.1.10)(lodash@4.18.1)(prettier@3.8.3)(webpack@5.99.9)
@@ -3769,10 +3766,6 @@ packages:
 
   vue-hot-reload-api@2.3.4:
     resolution: {integrity: sha512-BXq3jwIagosjgNVae6tkHzzIk6a8MHFtzAdwhnV5VlvPTFxDCvIttgSiHWjdGoTJvXtmRu5HacExfdarRcFhog==}
-
-  vue-input-tag@2.0.7:
-    resolution: {integrity: sha512-MiTVXg/OQ0SEPmQRPBw77akCrANAn/MUvo8U5fXLEwwtzGAASpGSru2uBvCMakDB5zF0ZV3ynkX/V8tOfSU6qA==}
-    engines: {node: '>= 6.0.0', npm: '>= 4.0.0'}
 
   vue-loader@15.11.1:
     resolution: {integrity: sha512-0iw4VchYLePqJfJu9s62ACWUXeSqM30SQqlIftbYWM3C+jpPcEHKSPUZBLjSF9au4HTHQ/naF6OGnO3Q/qGR3Q==}
@@ -7469,10 +7462,6 @@ snapshots:
       vue: 2.7.16
 
   vue-hot-reload-api@2.3.4: {}
-
-  vue-input-tag@2.0.7:
-    dependencies:
-      vue: 2.7.16
 
   vue-loader@15.11.1(@vue/compiler-sfc@3.5.17)(css-loader@5.2.7(webpack@5.99.9))(ejs@3.1.10)(lodash@4.18.1)(prettier@3.8.3)(webpack@5.99.9):
     dependencies:
