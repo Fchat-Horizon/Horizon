@@ -11,8 +11,8 @@
       let
         pkgs = nixpkgs.legacyPackages.${system};
         nodejs = pkgs.nodejs_24;
-        pnpm = pkgs.pnpm;
-        electron = pkgs.electron_43;
+        pnpm = pkgs.pnpm_11;
+        electron = pkgs.electron_44;
       in
       {
         packages = rec {
@@ -23,7 +23,7 @@
 
             pnpmDeps = pkgs.fetchPnpmDeps {
               inherit pname version src;
-              hash = "sha256-hx+Qwa8j8kb02xSyJ77Ddxp1yk2BwDcxoEJhq6Y8ofg=";
+              hash = "sha256-ikFy1n1Haob1mxAgqpb/UN3owV7f87CW4EybSPrkyec=";
               pnpm = pkgs.pnpm_11;
               fetcherVersion = 4;
             };
@@ -65,6 +65,8 @@
               runHook preBuild
               autoPatchelf node_modules
               pnpm build:dist
+              # * webpack's build cache, installPhase would copy it into $out
+              rm -rf apps/desktop/node_modules/.cache
               runHook postBuild
             '';
 
@@ -87,7 +89,7 @@
               export NIXOS_OZONE_WL=1
 
               exec ${electron}/bin/electron \
-                "@OUT@/lib/horizon-electron/electron/app" \
+                "@OUT@/lib/horizon-electron/apps/desktop/app" \
                 --ozone-platform=wayland \
                 "$@"
               EOF
@@ -156,8 +158,8 @@
               fi
 
               # Patch electron node_modules
-              if [ -d "./electron/node_modules/.pnpm" ]; then
-                for dir in ./electron/node_modules/.pnpm/sass-embedded-linux-x64*; do
+              if [ -d "./apps/desktop/node_modules/.pnpm" ]; then
+                for dir in ./apps/desktop/node_modules/.pnpm/sass-embedded-linux-x64*; do
                   if [ -d "$dir" ]; then
                     echo "  Patching $dir"
                     chmod -R +w "$dir"
@@ -189,7 +191,7 @@
             echo "To start your local build"
             echo "  pnpm build:dist"
             echo ""
-            echo "For packaging instructions, please see CONTRIBUTING.md"
+            echo "For packaging instructions, please see .github/CONTRIBUTING.md"
             echo ""
             echo "Double warning!!: Run 'patch_sass_embedded' after pnpm install to fix sass-embedded. It won't work in the Nix shell otherwise!!"
           '';

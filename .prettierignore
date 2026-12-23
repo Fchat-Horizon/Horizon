@@ -1,11 +1,11 @@
 node_modules/
-/electron/app
-/electron/dist
+/apps/desktop/app
+/apps/desktop/dist
 /mobile
 /webchat/dist
 
-/electron/adblocker.bin
-electron/release_artifacts/**
+/apps/desktop/adblocker.bin
+apps/desktop/release_artifacts/**
 .idea/
 .husky/**
 

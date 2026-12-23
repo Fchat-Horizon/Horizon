@@ -1,0 +1,27 @@
+{
+  "extends": "../../tsconfig.paths.json",
+  "compilerOptions": {
+    "target": "es2017",
+    "module": "commonjs",
+    "sourceMap": true,
+    "experimentalDecorators": true,
+    "allowJs": true,
+    "noEmitHelpers": true,
+    "importHelpers": true,
+    "strict": true,
+    "forceConsistentCasingInFileNames": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "skipDefaultLibCheck": true,
+    "skipLibCheck": true
+  },
+  "include": [
+    "src/windows/chat/chat.ts",
+    "src/windows/frame/window.ts",
+    "../../**/*.d.ts"
+  ],
+  "exclude": ["../../node_modules"]
+}

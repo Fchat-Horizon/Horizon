@@ -1,0 +1,419 @@
+@use 'sass:color';
+
+@import '~bootstrap/scss/functions';
+@import '~bootstrap/scss/variables';
+@import '~bootstrap/scss/variables-dark';
+@import '~bootstrap/scss/maps';
+@import '~bootstrap/scss/mixins';
+@import '~bootstrap/scss/root';
+@import '~bootstrap/scss/reboot';
+@import '~bootstrap/scss/type';
+@import '~bootstrap/scss/images';
+@import '~bootstrap/scss/grid';
+@import '~bootstrap/scss/forms';
+@import '~bootstrap/scss/buttons';
+@import '~bootstrap/scss/transitions';
+@import '~bootstrap/scss/dropdown';
+@import '~bootstrap/scss/button-group';
+@import '~bootstrap/scss/nav';
+@import '~bootstrap/scss/card';
+@import '~bootstrap/scss/pagination';
+@import '~bootstrap/scss/alert';
+@import '~bootstrap/scss/progress';
+@import '~bootstrap/scss/list-group';
+@import '~bootstrap/scss/close';
+@import '~bootstrap/scss/toasts';
+@import '~bootstrap/scss/modal';
+@import '~bootstrap/scss/popover';
+@import '~bootstrap/scss/badge';
+@import '~bootstrap/scss/spinners';
+@import '~bootstrap/scss/placeholders';
+@import '~bootstrap/scss/utilities';
+@import '~bootstrap/scss/utilities/api';
+@import '~bootstrap/scss/helpers/color-bg';
+@import '~bootstrap/scss/helpers/colored-links';
+@import '~bootstrap/scss/helpers/text-truncation';
+
+$scorePerfectMatchBg: $teal-400 !default;
+//poor contrast. I don't give a fuck.
+$scorePerfectMatchFg: #d2f4ea !default;
+$scoreMatchBg: var(--bs-info-border-subtle) !default;
+$scoreMatchFg: var(--bs-info-text-emphasis) !default;
+$scoreWeakMatchBg: var(--bs-success-border-subtle) !default;
+$scoreWeakMatchFg: var(--bs-success-text-emphasis) !default;
+$scoreWeakMismatchBg: var(--bs-warning-border-subtle) !default;
+$scoreWeakMismatchFg: var(--bs-warning-text-emphasis) !default;
+$scoreMismatchBg: var(--bs-danger-border-subtle) !default;
+$scoreMismatchFg: var(--bs-danger-text-emphasis) !default;
+$scoreTitleColor: var(--bs-body-color) !default;
+$scoreMinimizeButtonFg: rgba(255, 255, 255, 0.7) !default;
+$scoreMinimizeButtonBg: rgba(0, 0, 0, 0.2) !default;
+$scoreReportBg: rgba(0, 0, 0, 0.2) !default;
+
+$scoreFadedPerfectMatchBg: color-mix(
+  in srgb,
+  #{$scorePerfectMatchBg} 40%,
+  transparent
+);
+$scoreFadedPerfectMatchFg: color-mix(
+  in srgb,
+  #{$scorePerfectMatchFg} 40%,
+  transparent
+);
+$scoreFadedMatchBg: color-mix(in srgb, #{$scoreMatchBg} 40%, transparent);
+$scoreFadedMatchFg: color-mix(in srgb, #{$scoreMatchFg} 40%, transparent);
+$scoreFadedWeakMatchBg: color-mix(
+  in srgb,
+  #{$scoreWeakMatchBg} 40%,
+  transparent
+);
+$scoreFadedWeakMatchFg: color-mix(
+  in srgb,
+  #{$scoreWeakMatchFg} 40%,
+  transparent
+);
+$scoreFadedWeakMismatchBg: color-mix(
+  in srgb,
+  #{$scoreWeakMismatchBg} 40%,
+  transparent
+);
+$scoreFadedWeakMismatchFg: color-mix(
+  in srgb,
+  #{$scoreWeakMismatchFg} 40%,
+  transparent
+);
+$scoreFadedMismatchBg: color-mix(in srgb, #{$scoreMismatchBg} 40%, transparent);
+$scoreFadedMismatchFg: color-mix(in srgb, #{$scoreMismatchFg} 40%, transparent);
+
+$scoreStandoutMatchBorderColor: #048a04 !default;
+$scoreStandoutMatchBgColor: rgba(0, 110, 0, 0.47) !default;
+$scoreStandoutWeakMatchBorderColor: #014a01 !default;
+$scoreStandoutWeakMatchBgColor: rgba(0, 79, 0, 0.4) !default;
+$scoreStandoutNeutralBorderColor: #555 !default;
+$scoreStandoutWeakMismatchBorderColor: rgb(138, 123, 0) !default;
+$scoreStandoutWeakMismatchBgColor: rgba(208, 188, 0, 0) !default;
+$scoreStandoutMismatchBorderColor: #841a1a !default;
+
+@import '../core';
+@import '../chat';
+@import '../character_page';
+@import '../eicons_editor';
+@import '../bbcode_editor';
+@import '../bbcode';
+@import '../flist_overrides';
+@import '../rising';
+
+$selection-bg: $primary;
+$selection-color: color-contrast($primary);
+
+::selection {
+  background-color: $selection-bg;
+  color: $selection-color;
+}
+
+// Color contrast overrides for Bootstrap components
+.list-group-item.active {
+  color: color-contrast($primary);
+}
+
+.list-group-item-action:not(.active):hover,
+.list-group-item-action:not(.active):focus {
+  color: var(--bs-secondary-text-emphasis);
+}
+
+.list-group-item,
+.list-group-item-action {
+  --transition-time: 0.2s;
+  transition:
+    var(--transition-time) background-color,
+    var(--transition-time) color;
+
+  @media (prefers-reduced-motion: reduce) {
+    --transition-time: 0s;
+  }
+}
+
+// Map list-group-action colors to their list-group-item equivalents
+@each $color, $value in $theme-colors {
+  .list-group-item-action.list-group-item-#{$color} {
+    color: var(--bs-#{$color}-text-emphasis);
+    background-color: var(--bs-#{$color}-border-subtle);
+
+    &:hover,
+    &:focus {
+      color: var(--bs-#{$color}-text-emphasis);
+      background-color: color-mix(
+        in srgb,
+        var(--bs-#{$color}-border-subtle) 95%,
+        $black
+      );
+    }
+  }
+}
+
+.list-group-item-danger:not(.active) {
+  &:hover,
+  &:focus {
+    color: color-contrast($danger-bg-subtle);
+  }
+  color: inherit;
+}
+
+.list-group-action.list-group-item {
+  &:hover,
+  &:focus {
+    color: initial;
+  }
+}
+
+.nav-pills .nav-link.active,
+.nav-pills .show > .nav-link,
+.quick-jump-result.active {
+  color: color-contrast($primary);
+}
+
+.btn {
+  @each $color, $value in $theme-colors {
+    &.btn-#{$color} {
+      color: color-contrast($value);
+    }
+  }
+}
+
+.badge {
+  @each $color, $value in $theme-colors {
+    &.text-bg-#{$color} {
+      color: color-contrast($value);
+    }
+  }
+}
+
+.image-preview-wrapper .image-preview-toolbar,
+.image-preview-wrapper .image-preview-status {
+  background-color: rgba($gray-200, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+:root {
+  --bs-warning-bg-subtle: #{mix($warning, $white, 25%)};
+  @each $varName, $value in $risingVariables {
+    --#{$varName}: #{$value};
+  }
+}
+
+$legacyScorePerfectMatchBg: rgb(0, 173, 173) !default;
+$legacyScorePerfectMatchFg: rgb(29, 154, 154) !default;
+$legacyScoreMatchBg: rgb(0, 142, 0) !default;
+$legacyScoreWeakMatchBg: rgb(0, 80, 0) !default;
+$legacyScoreWeakMatchFg: rgb(0, 64, 0) !default;
+$legacyScoreWeakMismatchBg: rgb(152, 134, 0) !default;
+$legacyScoreWeakMismatchFg: rgb(142, 126, 0) !default;
+$legacyScoreMismatchBg: rgb(171, 0, 0) !default;
+$legacyScoreMismatchFg: rgb(128, 0, 0) !default;
+
+@function high-contrast-great-bg() {
+  @if color.alpha($legacyScoreMatchBg) < 1 {
+    @return rgba(0, 140, 230, color.alpha($legacyScoreMatchBg));
+  }
+  @return rgb(90, 170, 230);
+}
+
+$highContrastGreatBg: high-contrast-great-bg();
+
+@function high-contrast-no-bg() {
+  @if color.alpha($legacyScoreMismatchBg) < 1 {
+    @return $legacyScoreMismatchBg;
+  }
+  @return #b10502;
+}
+
+$highContrastNoBg: high-contrast-no-bg();
+
+.horizonHighContrastMatcher {
+  --scorePerfectMatchBg: #{$legacyScorePerfectMatchBg};
+  --scorePerfectMatchFg: #{color-contrast(
+      opaque($body-bg, $legacyScorePerfectMatchBg),
+      #000,
+      #fff
+    )};
+  --scorePerfectMatchBorder: #{$legacyScorePerfectMatchFg};
+  --scoreMatchBg: #{$highContrastGreatBg};
+  --scoreMatchFg: #{color-contrast(
+      opaque($body-bg, $highContrastGreatBg),
+      #000,
+      #fff
+    )};
+  --scoreMatchBorder: #{shade-color(
+      opaque($body-bg, $highContrastGreatBg),
+      20%
+    )};
+  --scoreWeakMatchBg: #{$legacyScoreWeakMatchBg};
+  --scoreWeakMatchFg: #{color-contrast(
+      opaque($body-bg, $legacyScoreWeakMatchBg),
+      #000,
+      #fff
+    )};
+  --scoreWeakMatchBorder: #{$legacyScoreWeakMatchFg};
+  --scoreWeakMismatchBg: #{$legacyScoreWeakMismatchBg};
+  --scoreWeakMismatchFg: #{color-contrast(
+      opaque($body-bg, $legacyScoreWeakMismatchBg),
+      #000,
+      #fff
+    )};
+  --scoreWeakMismatchBorder: #{$legacyScoreWeakMismatchFg};
+  --scoreMismatchBg: #{$highContrastNoBg};
+  --scoreMismatchFg: #{color-contrast(
+      opaque($body-bg, $highContrastNoBg),
+      #000,
+      #fff
+    )};
+  --scoreMismatchBorder: #{if(
+      color.alpha($legacyScoreMismatchBg) < 1,
+      $legacyScoreMismatchFg,
+      shade-color($highContrastNoBg, 20%)
+    )};
+
+  --scoreMatchBgFaint: #{color-mix(
+      in srgb,
+      $highContrastGreatBg 25%,
+      transparent
+    )};
+  --scoreWeakMatchBgFaint: #{color-mix(
+      in srgb,
+      $legacyScoreWeakMatchBg 25%,
+      transparent
+    )};
+  --scoreWeakMismatchBgFaint: #{color-mix(
+      in srgb,
+      $legacyScoreWeakMismatchBg 25%,
+      transparent
+    )};
+  --scoreMismatchBgFaint: #{color-mix(
+      in srgb,
+      $highContrastNoBg 25%,
+      transparent
+    )};
+  --scoreFadedMatchBg: #{color-mix(
+      in srgb,
+      $highContrastGreatBg 40%,
+      transparent
+    )};
+  --scoreFadedWeakMatchBg: #{color-mix(
+      in srgb,
+      $legacyScoreWeakMatchBg 40%,
+      transparent
+    )};
+  --scoreFadedWeakMismatchBg: #{color-mix(
+      in srgb,
+      $legacyScoreWeakMismatchBg 40%,
+      transparent
+    )};
+  --scoreFadedMismatchBg: #{color-mix(
+      in srgb,
+      $highContrastNoBg 40%,
+      transparent
+    )};
+}
+
+$highContrastFg: color-contrast($body-bg, #000, #fff);
+
+.horizonHighContrast {
+  --bs-border-color: var(--bs-body-color);
+  --bs-border-color-translucent: var(--bs-border-color);
+  --horizon-muted-opacity: 1;
+  --horizon-control-opacity: 1;
+  --horizon-muted-text-color: #{$highContrastFg};
+  --bs-secondary-color: var(--horizon-muted-text-color);
+  --horizon-focus-ring-color: #{$highContrastFg};
+  --horizon-focus-box-shadow:
+    0 0 0 2px var(--bs-body-bg), 0 0 0 4px var(--horizon-focus-ring-color);
+  --horizon-last-read-color: #{$highContrastFg};
+  --horizon-last-read-width: 3px;
+
+  :is(.form-control, .form-select, .form-check-input):focus,
+  .vue-input-tag-wrapper:focus-within {
+    border-color: var(--horizon-focus-ring-color);
+    box-shadow: var(--horizon-focus-box-shadow);
+  }
+
+  :is(.btn-outline-primary, .btn-outline-secondary) {
+    --bs-btn-color: #{$highContrastFg};
+    --bs-btn-border-color: #{$highContrastFg};
+  }
+
+  ::placeholder {
+    color: color-mix(in srgb, #{$highContrastFg} 65%, var(--bs-body-bg));
+  }
+}
+
+:is(.platform-win32, .platform-linux) * {
+  &::-webkit-scrollbar-track {
+    --horizon-scrollbar-track-box-shadow: inset 0 0 8px var(--bs-border-color);
+    --horizon-scrollbar-track-border-radius: 10px;
+    box-shadow: var(--horizon-scrollbar-track-box-shadow);
+    border-radius: var(--horizon-scrollbar-track-border-radius);
+  }
+
+  &::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar {
+    --horizon-scrollbar-thickness: 8px;
+    width: var(--horizon-scrollbar-thickness);
+    height: var(--horizon-scrollbar-thickness);
+  }
+
+  &::-webkit-scrollbar-thumb {
+    --horizon-scrollbar-thumb-bg: #{$gray-300};
+    --horizon-scrollbar-thumb-border-radius: 10px;
+    --horizon-scrollbar-thumb-box-shadow: inset 0 0 4px rgba(0, 0, 0, 0.8);
+    --horizon-scrollbar-thumb-display: initial;
+    border-radius: var(--horizon-scrollbar-thumb-border-radius);
+    box-shadow: var(--horizon-scrollbar-thumb-box-shadow);
+    background-color: var(--horizon-scrollbar-thumb-bg);
+    display: var(--horizon-scrollbar-thumb-display);
+    &:hover {
+      --horizon-scrollbar-thumb-bg: #{$gray-500};
+    }
+
+    &:active {
+      --horizon-scrollbar-thumb-bg: #{$gray-700};
+    }
+  }
+
+  .badge-warning {
+    color: black;
+  }
+}
+
+.platform-darwin {
+  .hidden-scrollbar {
+    overflow-y: scroll;
+  }
+}
+
+:is(.platform-win32, .platform-linux) .hidden-scrollbar {
+  --horizon-scrollbar-hidden-width: 8px;
+  overflow-y: scroll;
+  &::-webkit-scrollbar-thumb {
+    --horizon-scrollbar-thumb-display: none;
+  }
+
+  &::-webkit-scrollbar-track {
+    --horizon-scrollbar-track-box-shadow: none;
+  }
+  &::-webkit-scrollbar {
+    --horizon-scrollbar-thickness: var(--horizon-scrollbar-hidden-width);
+  }
+
+  &:hover {
+    //This has no purpose, but for some godawful reason the SCSS compilation breaks if we don't put an additional rule here.
+    //If we don't, for some reason this winds up only displaying the thumb once you hover over it.
+    //So I just picked a rule that has 0 impact on anything else.
+    overflow-y: scroll;
+    &::-webkit-scrollbar-thumb {
+      --horizon-scrollbar-thumb-display: block;
+    }
+  }
+}

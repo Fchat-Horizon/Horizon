@@ -5,7 +5,7 @@ on:
     branches:
       - development
     paths:
-      - 'chat/locales/*.json'
+      - 'packages/client/src/locales/*.json'
   workflow_dispatch:
     inputs:
       before:
