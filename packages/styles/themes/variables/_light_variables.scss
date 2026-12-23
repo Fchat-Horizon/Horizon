@@ -75,3 +75,10 @@ $linkForcedColor: #007bff;
 $tabSecondaryFgColor: rgba(0, 0, 0, 0.4);
 
 @import 'theme_level';
+
+$scoreMatchBg: var(--bs-info-border-subtle);
+$scoreMatchFg: var(--bs-info-text-emphasis);
+$scoreMatchBorder: color-mix(in srgb, var(--bs-info-border-subtle) 75%, black);
+$scoreMatchAccent: var(--bs-info);
+$scoreMatchKinkBg: $scoreMatchBg;
+$scoreMatchKinkFg: $scoreMatchFg;

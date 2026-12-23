@@ -61,7 +61,7 @@ $pagination-active-color: $link-color;
 $text-background-color: $gray-200;
 $text-background-color-disabled: $gray-100;
 
-$scoreMatchBg: color.mix($gray-base, $info, 48%);
+$scoreMatchHue: color.channel($info, 'hue', $space: oklch);
 
 $characterImageWrapperBg: rgba(13, 14, 26, 0.3);
 $characterGuestbookPostBg: rgba(13, 14, 26, 0.25);

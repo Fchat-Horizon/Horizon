@@ -68,7 +68,7 @@
     <div class="row mt-3">
       <div class="col-sm-6 col-lg-3 kink-block-favorite kink-block">
         <div class="card bg-light">
-          <div class="card-header border-bottom border-info">
+          <div class="card-header border-bottom">
             <h5>{{ l('profile.favorites') }}</h5>
           </div>
           <div class="card-body">

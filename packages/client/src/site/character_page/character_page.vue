@@ -724,6 +724,9 @@
   .kink-block .card-header {
     border-bottom-width: 3px !important;
   }
+  .kink-block-favorite .card-header {
+    border-bottom-color: var(--scoreMatchAccent, var(--bs-info)) !important;
+  }
   .character-kinks-block {
     i.fa {
       margin-right: 0.25rem;
@@ -798,8 +801,8 @@
   }
 
   .character-kinks-block .character-kink.stock-kink.comparison-favorite {
-    --characterKinkStockColor: var(--scoreMatchFg);
-    --characterKinkStockHighlightedColor: var(--scoreMatchFg);
+    --characterKinkStockColor: var(--scoreMatchKinkFg);
+    --characterKinkStockHighlightedColor: var(--scoreMatchKinkFg);
   }
 
   .character-kinks-block .character-kink.stock-kink.comparison-yes {
@@ -1076,7 +1079,12 @@
     }
   }
 
-  .character-kinks-block .character-kink.comparison-favorite,
+  .character-kinks-block .character-kink.comparison-favorite {
+    color: var(--scoreMatchKinkFg);
+    background-color: var(--scoreMatchKinkBg);
+    border: solid 1px var(--scoreMatchKinkBorder);
+  }
+
   .match-report .scores .match-score.match,
   .infotag.match {
     color: var(--scoreMatchFg);
