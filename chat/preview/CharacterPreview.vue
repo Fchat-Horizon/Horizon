@@ -486,7 +486,7 @@
 
         const s = this.onlineCharacter.status as string;
 
-        return `${s.substr(0, 1).toUpperCase()}${s.substr(1)}`;
+        return `${s.substring(0, 1).toUpperCase()}${s.substring(1)}`;
       },
       async getCharacterData(characterName: string): Promise<ComplexCharacter> {
         const cache = await core.cache.profileCache.get(characterName);

@@ -55,7 +55,7 @@ function createMessage(
 ): Message {
   if (type === MessageType.Message && isAction(text)) {
     type = MessageType.Action;
-    text = text.substr(text.charAt(4) === ' ' ? 4 : 3);
+    text = text.substring(text.charAt(4) === ' ' ? 4 : 3);
   }
   return new Message(type, sender, text, time);
 }
@@ -616,7 +616,7 @@ class ChannelConversation
         message = new Message(
           MessageType.Warn,
           message.sender,
-          message.text.substr(6),
+          message.text.substring(6),
           message.time
         );
     }
@@ -880,7 +880,7 @@ class State implements Interfaces.State {
     if (key === '_') return this.consoleTab;
     key = key.toLowerCase();
     return key[0] === '#'
-      ? this.channelMap[key.substr(1)]
+      ? this.channelMap[key.substring(1)]
       : this.privateMap[key];
   }
 
@@ -1758,7 +1758,7 @@ export default function (this: any): Interfaces.State {
   connection.onMessage('BRO', async (data, time) => {
     if (data.character !== undefined) {
       const content = decodeHTML(
-        data.message.substr(data.character.length + 24)
+        data.message.substring(data.character.length + 24)
       );
       const char = core.characters.get(data.character);
       const message = new BroadcastMessage(

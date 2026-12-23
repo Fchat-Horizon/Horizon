@@ -8,7 +8,7 @@ import Vue from 'vue';
 log.info('init.about');
 
 const params = <{ [key: string]: string | undefined }>(
-  qs.parse(window.location.search.substr(1))
+  qs.parse(window.location.search.substring(1))
 );
 const settings = <GeneralSettings>JSON.parse(params['settings'] || '{}');
 const appCommit = params['commit'] || process.env.APP_COMMIT || 'unknown';

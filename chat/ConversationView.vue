@@ -291,7 +291,7 @@
           /></a>
         </h5>
         <div>
-          {{ adAutoPostNextAd ? adAutoPostNextAd.substr(0, 100) : '' }}...
+          {{ adAutoPostNextAd ? adAutoPostNextAd.substring(0, 100) : '' }}...
         </div>
       </div>
 
@@ -656,7 +656,7 @@
       isOfficialChannel(): boolean {
         if (!this.isChannel(this.conversation)) return false;
         const conv = <Conversation.ChannelConversation>this.conversation;
-        return conv.channel.id.substr(0, 4) !== 'adh-';
+        return !conv.channel.id.startsWith('adh-');
       },
       viewModeIconClass(): string {
         const baseClasses = ['fas'];
@@ -946,12 +946,12 @@
             this.tabOptionSelection.end =
               this.tabOptionSelection.start + userName.length;
             this.conversation.enteredText =
-              this.conversation.enteredText.substr(
+              this.conversation.enteredText.substring(
                 0,
                 this.tabOptionSelection.start
               ) +
               userName +
-              this.conversation.enteredText.substr(selection.end);
+              this.conversation.enteredText.substring(selection.end);
             ++this.tabOptionsIndex;
           }
         } else {

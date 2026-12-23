@@ -163,7 +163,7 @@ export function fixLogs(character: string): void {
   for (const file of files) {
     if (isFilesystemArtifact(file)) continue;
     const full = path.join(dir, file);
-    if (file.substr(-4) === '.idx') {
+    if (file.endsWith('.idx')) {
       if (!fs.existsSync(full.slice(0, -4))) fs.unlinkSync(full);
       continue;
     }
@@ -232,7 +232,7 @@ function loadIndex(name: string): Index {
   const dir = getLogDir(name);
   const files = fs.readdirSync(dir);
   for (const file of files)
-    if (file.substr(-4) === '.idx' && !isFilesystemArtifact(file))
+    if (file.endsWith('.idx') && !isFilesystemArtifact(file))
       try {
         const content = fs.readFileSync(path.join(dir, file));
         let offset = content.readUInt8(0) + 1;

@@ -2616,7 +2616,7 @@
     async mounted(): Promise<void> {
       this.availableThemes = fs
         .readdirSync(path.join(__dirname, 'themes'))
-        .filter(x => x.substr(-4) === '.css')
+        .filter(x => x.endsWith('.css'))
         .map(x => x.slice(0, -4));
 
       this.loadAvailableSoundThemes();
