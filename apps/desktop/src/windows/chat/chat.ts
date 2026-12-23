@@ -66,7 +66,8 @@ import Notifications from '../../platform/notifications';
 import { handleStartupImport } from '../../main/services';
 import Index from './Index.vue';
 import log from 'electron-log';
-import { WordPosSearch } from '@horizon/client/learn/dictionary/word-pos-search';
+import { WordPosSearch } from './word-lookup/word-pos-search';
+import { cleanLookupTerm, lookupSites } from './word-lookup/sites';
 import { MenuItemConstructorOptions } from 'electron/main';
 import ElectronPlatformService from '../../platform/platform';
 
@@ -85,23 +86,9 @@ document.addEventListener(
       }
 );
 
-/* process.env.SPELLCHECKER_PREFER_HUNSPELL = '1';
-const sc = nativeRequire<{
-    Spellchecker: new() => {
-        add(word: string): void
-        remove(word: string): void
-        isMisspelled(x: string): boolean
-        setDictionary(name: string | undefined, dir: string): void
-        getCorrectionsForMisspelling(word: string): ReadonlyArray<string>
-    }
-}>('spellchecker/build/Release/spellchecker.node');
-const spellchecker = new sc.Spellchecker();*/
-
 Axios.defaults.params = { __fchat: `desktop/${remote.app.getVersion()}` };
 
 if (process.env.NODE_ENV === 'production') {
-  // setupRaven('https://a9239b17b0a14f72ba85e8729b9d1612@sentry.f-list.net/2', remote.app.getVersion());
-
   remote.getCurrentWebContents().on('devtools-opened', () => {
     console.log(
       `%c${l('consoleWarning.head')}`,
@@ -246,16 +233,16 @@ webContents.on('context-menu', (_, props) => {
   const lookupWord = props.selectionText || wordPosSearch.getLastClickedWord();
 
   if (connection.isOpen && connection.character && lookupWord) {
+    const term = cleanLookupTerm(lookupWord);
     menuTemplate.unshift(
       {
         label: `Look up '${lookupWord}'`,
-        click: async () => {
-          EventBus.$emit('word-definition', {
-            lookupWord,
-            x: props.x,
-            y: props.y
-          });
-        }
+        enabled: term !== '',
+        submenu: lookupSites.map(site => ({
+          label: site.label,
+          click: () =>
+            electron.ipcRenderer.send('open-url-externally', site.url(term))
+        }))
       },
       { type: 'separator' }
     );

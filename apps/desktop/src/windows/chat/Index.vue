@@ -255,38 +255,6 @@
         </select>
       </div>
     </modal>
-    <modal
-      :buttons="false"
-      ref="wordDefinitionViewer"
-      dialogClass="word-definition-viewer"
-    >
-      <word-definition
-        :expression="wordDefinitionLookup"
-        ref="wordDefinitionLookup"
-      ></word-definition>
-      <template slot="title">
-        {{ wordDefinitionLookup }}
-        <a
-          class="btn wordDefBtn merriam-webster"
-          @click="openDefinitionWithMerriamWebster"
-          ><i>MW</i></a
-        >
-        <a
-          class="btn wordDefBtn urbandictionary"
-          @click="openDefinitionWithUrbanDictionary"
-          ><i>UD</i></a
-        >
-        <a
-          class="btn wordDefBtn wiktionary"
-          @click="openDefinitionWithWiktionary"
-          ><i>W</i></a
-        >
-
-        <a class="btn" @click="openWordDefinitionInBrowser"
-          ><i class="fa fa-external-link-alt"
-        /></a>
-      </template>
-    </modal>
 
     <logs ref="logsDialog"></logs>
     <settings-view ref="settingsView"> </settings-view>
@@ -327,9 +295,6 @@
   } from '@horizon/client/lib/toast';
   import { SimpleCharacter } from '@horizon/core/interfaces';
   import CharacterPage from '@horizon/client/site/character_page/character_page.vue';
-  import WordDefinition, {
-    DictionaryMode
-  } from '@horizon/client/learn/dictionary/WordDefinition.vue';
   import ProfileAnalysis from '@horizon/client/learn/recommend/ProfileAnalysis.vue';
   import { defaultHost, GeneralSettings } from '../../common/common';
   import {
@@ -400,7 +365,6 @@
       logs: Logs,
       settingsView: SettingsView,
       'ui-test': UITest,
-      'word-definition': WordDefinition,
       BBCodeTester: BBCodeTester,
       bbcode: BBCodeView(core.bbCodeParser),
       'profile-analysis': ProfileAnalysis
@@ -429,7 +393,6 @@
         adName: '',
         fixCharacters: [] as ReadonlyArray<string>,
         fixCharacter: '',
-        wordDefinitionLookup: '',
         profileNameHistory: [] as string[],
         profilePointer: 0,
         isDevMode: (process.env.NODE_ENV !== 'production') as boolean,
@@ -779,15 +742,6 @@
               parent.send('new-message-count', webContents.id, newValue)
           );
           core.connection.onEvent('connected', () => {
-            EventBus.$on('word-definition', (data: any) => {
-              this.wordDefinitionLookup = data.lookupWord;
-
-              if (!!data.lookupWord) {
-                (
-                  this.$refs.wordDefinitionViewer as InstanceType<typeof Modal>
-                ).show();
-              }
-            });
             EventBus.$on('open-settings-menu', this.openSettingsMenu);
           });
           core.connection.onEvent('closed', () => {
@@ -1104,30 +1058,6 @@
       showUiTest(): void {
         (this.$refs['uiTestDialog'] as InstanceType<typeof UITest>).show();
       },
-      async openDefinitionWithMerriamWebster(): Promise<void> {
-        (this.$refs.wordDefinitionLookup as any).setMode(
-          DictionaryMode.MerriamWebster
-        );
-      },
-      async openDefinitionWithUrbanDictionary(): Promise<void> {
-        (this.$refs.wordDefinitionLookup as any).setMode(
-          DictionaryMode.UrbanDictionary
-        );
-      },
-      async openDefinitionWithWiktionary(): Promise<void> {
-        (this.$refs.wordDefinitionLookup as any).setMode(
-          DictionaryMode.Wiktionary
-        );
-      },
-      async openWordDefinitionInBrowser(): Promise<void> {
-        electron.ipcRenderer.send(
-          'open-url-externally',
-          (this.$refs.wordDefinitionLookup as any).getWebUrl()
-        );
-        //await remote.shell.openExternal((this.$refs.wordDefinitionLookup as any).getWebUrl());
-
-        (this.$refs.wordDefinitionViewer as any).hide();
-      },
       unpinUrlPreview(e: Event): void {
         const imagePreview = (this.$refs['chat'] as InstanceType<typeof Chat>)
           ?.getChatView()
@@ -1186,75 +1116,6 @@
         display: block;
         max-height: 3em;
         overflow: auto;
-      }
-    }
-  }
-
-  .btn.wordDefBtn {
-    background-color: red;
-    padding: 0.2rem 0.2rem;
-    line-height: 90%;
-    margin-right: 0.2rem;
-    text-align: center;
-
-    i {
-      font-style: normal !important;
-      color: white;
-      font-weight: bold;
-    }
-
-    &.urbandictionary {
-      background-color: #d96a36;
-
-      i {
-        color: #fadf4b;
-        text-transform: lowercase;
-        font-family: monospace;
-      }
-    }
-
-    &.merriam-webster {
-      background-color: #0f3850;
-      box-shadow: inset 0 0 0 2px #d71920;
-
-      i {
-        font-family: serif;
-      }
-    }
-
-    &.wiktionary {
-      background-color: #ddd8d8;
-
-      i {
-        color: black;
-        font-family: serif;
-      }
-    }
-  }
-
-  .modal {
-    .word-definition-viewer {
-      max-width: 50rem !important;
-      width: 70% !important;
-      min-width: 22rem !important;
-
-      .modal-content {
-        min-height: 75%;
-      }
-
-      .definition-wrapper {
-        position: absolute;
-        left: 0;
-        right: 0;
-        top: 0;
-        bottom: 0;
-        margin-left: 20px;
-        margin-right: 20px;
-
-        webview {
-          height: 100%;
-          padding-bottom: 10px;
-        }
       }
     }
   }

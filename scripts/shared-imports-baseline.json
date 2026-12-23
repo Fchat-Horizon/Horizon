@@ -14,10 +14,6 @@
   "packages/client/src/learn/conversation-draft-cache.ts": [
     "local:apps/desktop/src/platform/filesystem"
   ],
-  "packages/client/src/learn/dictionary/WordDefinition.vue": [
-    "tag:webview",
-    "type:Electron"
-  ],
   "packages/client/src/learn/eicon/store.ts": [
     "module:@electron/remote",
     "module:fs",
