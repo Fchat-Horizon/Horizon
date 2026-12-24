@@ -37,8 +37,17 @@
 $scorePerfectMatchBg: $teal-400 !default;
 //poor contrast. I don't give a fuck.
 $scorePerfectMatchFg: #d2f4ea !default;
-$scoreMatchBg: var(--bs-info-border-subtle) !default;
-$scoreMatchFg: var(--bs-info-text-emphasis) !default;
+$scoreMatchHue: 245 !default;
+$scoreMatchBg: oklch(54% 0.09 $scoreMatchHue) !default;
+$scoreMatchFg: #fff !default;
+$scoreMatchBorder: oklch(46% 0.085 $scoreMatchHue) !default;
+$scoreMatchAccent: $scoreMatchBg !default;
+$scoreMatchKinkBg: unquote(
+  'oklch(from var(--scoreWeakMatchBg) l 0.09 #{$scoreMatchHue})'
+) !default;
+$scoreMatchKinkFg: unquote(
+  'oklch(from var(--bs-body-color) l 0.08 #{$scoreMatchHue})'
+) !default;
 $scoreWeakMatchBg: var(--bs-success-border-subtle) !default;
 $scoreWeakMatchFg: var(--bs-success-text-emphasis) !default;
 $scoreWeakMismatchBg: var(--bs-warning-border-subtle) !default;
@@ -50,26 +59,9 @@ $scoreMinimizeButtonFg: rgba(255, 255, 255, 0.7) !default;
 $scoreMinimizeButtonBg: rgba(0, 0, 0, 0.2) !default;
 $scoreReportBg: rgba(0, 0, 0, 0.2) !default;
 
-$scoreFadedPerfectMatchBg: color-mix(
-  in srgb,
-  #{$scorePerfectMatchBg} 40%,
-  transparent
-);
-$scoreFadedPerfectMatchFg: color-mix(
-  in srgb,
-  #{$scorePerfectMatchFg} 40%,
-  transparent
-);
-$scoreFadedMatchBg: color-mix(in srgb, #{$scoreMatchBg} 40%, transparent);
-$scoreFadedMatchFg: color-mix(in srgb, #{$scoreMatchFg} 40%, transparent);
 $scoreFadedWeakMatchBg: color-mix(
   in srgb,
   #{$scoreWeakMatchBg} 40%,
-  transparent
-);
-$scoreFadedWeakMatchFg: color-mix(
-  in srgb,
-  #{$scoreWeakMatchFg} 40%,
   transparent
 );
 $scoreFadedWeakMismatchBg: color-mix(
@@ -77,13 +69,7 @@ $scoreFadedWeakMismatchBg: color-mix(
   #{$scoreWeakMismatchBg} 40%,
   transparent
 );
-$scoreFadedWeakMismatchFg: color-mix(
-  in srgb,
-  #{$scoreWeakMismatchFg} 40%,
-  transparent
-);
 $scoreFadedMismatchBg: color-mix(in srgb, #{$scoreMismatchBg} 40%, transparent);
-$scoreFadedMismatchFg: color-mix(in srgb, #{$scoreMismatchFg} 40%, transparent);
 
 $scoreStandoutMatchBorderColor: #048a04 !default;
 $scoreStandoutMatchBgColor: rgba(0, 110, 0, 0.47) !default;
@@ -247,6 +233,10 @@ $highContrastNoBg: high-contrast-no-bg();
       opaque($body-bg, $highContrastGreatBg),
       20%
     )};
+  --scoreMatchKinkBg: var(--scoreMatchBg);
+  --scoreMatchKinkFg: var(--scoreMatchFg);
+  --scoreMatchKinkBorder: var(--scoreMatchBorder);
+  --scoreMatchAccent: var(--scoreMatchBg);
   --scoreWeakMatchBg: #{$legacyScoreWeakMatchBg};
   --scoreWeakMatchFg: #{color-contrast(
       opaque($body-bg, $legacyScoreWeakMatchBg),
@@ -291,26 +281,6 @@ $highContrastNoBg: high-contrast-no-bg();
   --scoreMismatchBgFaint: #{color-mix(
       in srgb,
       $highContrastNoBg 25%,
-      transparent
-    )};
-  --scoreFadedMatchBg: #{color-mix(
-      in srgb,
-      $highContrastGreatBg 40%,
-      transparent
-    )};
-  --scoreFadedWeakMatchBg: #{color-mix(
-      in srgb,
-      $legacyScoreWeakMatchBg 40%,
-      transparent
-    )};
-  --scoreFadedWeakMismatchBg: #{color-mix(
-      in srgb,
-      $legacyScoreWeakMismatchBg 40%,
-      transparent
-    )};
-  --scoreFadedMismatchBg: #{color-mix(
-      in srgb,
-      $highContrastNoBg 40%,
       transparent
     )};
 }

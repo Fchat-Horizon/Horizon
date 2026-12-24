@@ -44,6 +44,7 @@ $primary: $dracula-purple;
 $secondary: $gray-400;
 $success: $dracula-green;
 $info: $dracula-cyan;
+$scoreMatchHue: color.channel($info, 'hue', $space: oklch);
 $warning: $dracula-orange;
 $danger: $dracula-red;
 $light: $gray-100;

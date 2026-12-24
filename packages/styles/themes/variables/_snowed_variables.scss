@@ -43,6 +43,12 @@ $warning: $orange-color;
 $danger: $red-color;
 $success: $green-color;
 $info: $blue-color;
+$scoreMatchBg: var(--bs-info-border-subtle);
+$scoreMatchFg: var(--bs-info-text-emphasis);
+$scoreMatchBorder: color-mix(in srgb, var(--bs-info-border-subtle) 75%, black);
+$scoreMatchAccent: var(--bs-info);
+$scoreMatchKinkBg: $scoreMatchBg;
+$scoreMatchKinkFg: $scoreMatchFg;
 
 // Core page element colors
 $body-bg: $gray-base;

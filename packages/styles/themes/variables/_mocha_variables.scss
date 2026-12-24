@@ -39,6 +39,7 @@ $primary: $mocha-lavender;
 $secondary: $gray-100;
 $success: $mocha-green;
 $info: $mocha-blue;
+$scoreMatchHue: color.channel($info, 'hue', $space: oklch);
 $warning: $mocha-orange;
 $danger: $mocha-red;
 $light: $mocha-bg;
