@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig-renderer.json",
+  "include": [
+    "src/windows/chat/chat.ts",
+    "src/windows/frame/window.ts",
+    "src/windows/changelog/changelog.ts",
+    "src/windows/exporter/exporter.ts",
+    "src/windows/about/about.ts",
+    "src/workers/store-worker.ts",
+    "../../**/*.d.ts"
+  ],
+  "vueCompilerOptions": {
+    "target": 2.7
+  }
+}
