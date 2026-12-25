@@ -911,6 +911,7 @@
   "settings.import.zip.summaryFailed_one": "{count} file non riuscito ad importare.",
   "settings.import.zip.summaryFailed_other": "{count} file non riusciti ad importare.",
   "settings.import.zip.title": "Ripristina dati da un backup di Horizon",
+  "settings.import.zip.useCurrentLogLocation": "I registri saranno invece importati dalla tua cartella corrente:",
   "settings.import.zip.useCustomLogLocation": "Importa a posizione personalizzata dei registri",
   "settings.joinMessages": "Mostra messaggi di entrata/uscita nei canali",
   "settings.leaveEmptyNoLimit": "Lascia vuoto per non avere un limite.",
