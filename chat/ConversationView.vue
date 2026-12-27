@@ -424,11 +424,7 @@
         </div>
         <ul
           class="nav nav-pills send-ads-switcher"
-          v-if="
-            isChannel(conversation) &&
-            (conversation.channel.mode === 'both' ||
-              (conversation.channel.mode === 'ads' && adCountdown !== 0))
-          "
+          v-if="showSendAdsSwitcher"
           style="position: relative; z-index: 10; margin-right: 5px"
         >
           <li class="nav-item" v-if="conversation.channel.mode === 'both'">
@@ -643,6 +639,11 @@
       },
       removedBBCodeTags(): string {
         return core.state.removedBBCodeTags;
+      },
+      showSendAdsSwitcher(): boolean {
+        if (!this.isChannel(this.conversation)) return false;
+        const mode = this.conversation.channel.mode;
+        return mode === 'both' || (mode === 'ads' && this.adCountdown !== 0);
       },
       isConsoleTab(): boolean {
         return this.conversation === core.conversations.consoleTab;
@@ -992,6 +993,9 @@
         const filter = core.state.settings.risingFilter;
         const classes: any = {};
         const layout = core.state.settings.chatLayoutMode || 'classic';
+
+        classes['floating-char-count'] =
+          this.settings.enterSend && !this.showSendAdsSwitcher;
 
         if (this.isPrivate(this.conversation)) {
           classes['filter-channel-messages'] = filter.hidePrivateMessages;

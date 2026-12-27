@@ -282,10 +282,11 @@
 // looking ugly somewhere
 @include media-breakpoint-down(md) {
   .bbcode-editor:has(.chat-text-box) .char-count {
-    visibility: invisible;
+    visibility: hidden;
     opacity: 0;
     transform: translate(0px, 1em);
     transition:
+      visibility 0.2s ease,
       opacity 0.2s ease,
       transform 0.2s ease;
     //I agree. Too bad people were complaining about it.
@@ -294,6 +295,24 @@
       visibility: initial;
       opacity: initial;
       transform: initial;
+    }
+  }
+
+  .floating-char-count {
+    padding-bottom: 1.5em;
+
+    & + .bbcode-editor .char-count {
+      z-index: 1;
+      margin-top: -1.5em;
+      padding: 0 0.4em;
+      border-radius: var(--bs-border-radius);
+      background: var(--bs-body-bg);
+      pointer-events: none;
+    }
+
+    // keeps the text out from under the counter
+    & + .bbcode-editor .chat-info-text {
+      padding-right: 7em;
     }
   }
 }
