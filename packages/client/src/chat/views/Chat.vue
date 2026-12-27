@@ -274,7 +274,7 @@
     if (node instanceof Text)
       str +=
         node === range.endContainer
-          ? node.nodeValue!.substr(0, range.endOffset)
+          ? node.nodeValue!.substring(0, range.endOffset)
           : node.nodeValue;
     else if (node instanceof HTMLImageElement) str += node.alt;
     // else if ((node as any)?.__vue__ && (node as any)?.__vue__ instanceof UrlTagView) {

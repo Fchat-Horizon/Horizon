@@ -403,15 +403,18 @@
           start: this.element.selectionStart,
           end: this.element.selectionEnd,
           length,
-          text: this.element.value.substr(this.element.selectionStart, length)
+          text: this.element.value.substring(
+            this.element.selectionStart,
+            this.element.selectionStart + length
+          )
         };
       },
 
       replaceSelection(replacement: string): string {
         const selection = this.getSelection();
         const start =
-          this.element.value.substr(0, selection.start) + replacement;
-        const end = this.element.value.substr(selection.end);
+          this.element.value.substring(0, selection.start) + replacement;
+        const end = this.element.value.substring(selection.end);
         this.element.value = start + end;
         this.element.dispatchEvent(new Event('input'));
         return start + end;
@@ -459,8 +462,8 @@
             );
           }
         } else {
-          const start = this.text.substr(0, selection.start) + startText;
-          const end = endText + this.text.substr(selection.start);
+          const start = this.text.substring(0, selection.start) + startText;
+          const end = endText + this.text.substring(selection.start);
           this.text = start + (withInject || '') + end;
 
           const selectionPoint = withInject

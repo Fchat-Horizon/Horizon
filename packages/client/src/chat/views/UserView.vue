@@ -170,7 +170,7 @@
         channel.owner === character.name
           ? 'fa fa-key'
           : channel.opList.indexOf(character.name) !== -1
-            ? channel.id.substr(0, 4) === 'adh-'
+            ? channel.id.startsWith('adh-')
               ? 'fa fa-shield-alt'
               : 'fa fa-star'
             : null;

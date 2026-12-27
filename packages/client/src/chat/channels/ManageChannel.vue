@@ -7,10 +7,7 @@
     dialogClass="modal-70"
     @open="onOpen"
   >
-    <div
-      class="mb-3"
-      v-show="isChannelOwner && channel.id.substr(0, 4) === 'adh-'"
-    >
+    <div class="mb-3" v-show="isChannelOwner && channel.id.startsWith('adh-')">
       <div class="form-check">
         <input
           class="form-check-input"
