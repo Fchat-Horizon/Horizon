@@ -158,6 +158,14 @@ span.bigText {
 
 span.smallText {
   font-size: 0.8em;
+
+  .reducedTextShrinking & {
+    font-size: 0.9em;
+
+    span.smallText {
+      font-size: 1em;
+    }
+  }
 }
 
 span.leftText {

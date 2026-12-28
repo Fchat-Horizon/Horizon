@@ -318,8 +318,13 @@
     const start = html
       ? `<meta charset="utf-8"><style>body { padding: 10px; }${document.getElementById('themeStyle')!.innerText}${exportCssFix}</style>`
       : '';
+    // Theme CSS is embedded above, so the accessibility class is enough to
+    // carry the setting into the exported file.
+    const rootClass = core.state.generalSettings?.reducedTextShrinking
+      ? 'messages bbcode reducedTextShrinking'
+      : 'messages bbcode';
     return (
-      '<div class="messages bbcode">' +
+      `<div class="${rootClass}">` +
       messages.reduce(
         (accumilated, currentMessage) =>
           accumilated +

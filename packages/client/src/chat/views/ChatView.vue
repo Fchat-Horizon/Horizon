@@ -1284,6 +1284,10 @@
           --bs-badge-padding-x: 0.45em;
           --bs-badge-padding-y: 0.25em;
           --bs-badge-font-size: 0.75em;
+
+          .reducedTextShrinking & {
+            --bs-badge-font-size: 0.85em;
+          }
         }
       }
       .fas {
@@ -1315,6 +1319,10 @@
             bottom: 0;
             right: -1px;
             font-size: 0.8em;
+
+            .reducedTextShrinking & {
+              font-size: 0.9em;
+            }
             min-width: 1.7em;
             height: 1.7em;
             padding: 0 3px;
@@ -1444,6 +1452,10 @@
       white-space: nowrap;
       text-overflow: ellipsis;
       font-size: 0.7rem;
+
+      .reducedTextShrinking & {
+        font-size: 0.85rem;
+      }
     }
 
     .badge {
@@ -1451,6 +1463,10 @@
       top: 2px;
       right: 2px;
       font-size: 0.8em;
+
+      .reducedTextShrinking & {
+        font-size: 0.9em;
+      }
       min-width: 1.6em;
       height: 1.6em;
       padding: 0 4px;
@@ -1543,6 +1559,10 @@
         display: block;
         text-align: center;
         font-size: 0.75rem;
+
+        .reducedTextShrinking & {
+          font-size: 0.85rem;
+        }
         padding: 5px 0;
         opacity: 0.5;
       }

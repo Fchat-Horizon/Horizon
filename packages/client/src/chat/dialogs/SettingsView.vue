@@ -972,6 +972,22 @@
                   class="d-flex p-2 justify-content-between align-items-start"
                 >
                   <div class="w-50">
+                    <label class="control-label" for="reducedTextShrinking">
+                      {{ l('settings.reducedTextShrinking') }}
+                    </label>
+                  </div>
+                  <settings-checkbox
+                    v-model="generalSettings.reducedTextShrinking"
+                    name="reducedTextShrinking"
+                  ></settings-checkbox>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <div
+                  class="d-flex p-2 justify-content-between align-items-start"
+                >
+                  <div class="w-50">
                     <label class="control-label" for="horizonHighContrast">
                       {{ l('settings.horizonHighContrast') }}
                     </label>

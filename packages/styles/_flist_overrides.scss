@@ -131,6 +131,20 @@ sup {
   vertical-align: super;
 }
 
+// Accessibility: keep [sub]/[sup] text close to normal size and stop nested
+// tags from shrinking further.
+.reducedTextShrinking {
+  sub,
+  sup {
+    font-size: 0.9em;
+
+    sub,
+    sup {
+      font-size: 1em;
+    }
+  }
+}
+
 $theme-is-dark: false !default;
 
 input:checked {

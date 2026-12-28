@@ -38,6 +38,7 @@ export interface GeneralSettings {
   customDictionary: string[];
   hwAcceleration: boolean;
   reducedMotion: boolean;
+  reducedTextShrinking: boolean;
   horizonHighContrast: boolean;
   horizonHighContrastMatcher: boolean;
   horizonColorblindMode: ColorblindMode;

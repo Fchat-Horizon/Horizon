@@ -55,6 +55,7 @@ export class GeneralSettings implements GeneralSettingsInterface {
   customDictionary: string[] = [];
   hwAcceleration = true;
   reducedMotion = false;
+  reducedTextShrinking = false;
   horizonHighContrast = false;
   horizonHighContrastMatcher = false;
   horizonColorblindMode: ColorblindMode = 'none';

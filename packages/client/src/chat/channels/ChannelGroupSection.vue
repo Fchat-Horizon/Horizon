@@ -351,6 +351,12 @@
   .channel-group-badge {
     font-size: 0.7em;
   }
+  .reducedTextShrinking .channel-group-header {
+    font-size: 0.9rem;
+  }
+  .reducedTextShrinking .channel-group-badge {
+    font-size: 0.85em;
+  }
   .channel-group-delete {
     --bs-btn-font-size: inherit;
     opacity: 0;

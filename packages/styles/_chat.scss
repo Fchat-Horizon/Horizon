@@ -266,6 +266,10 @@ $bookmark-color: #66cc33 !default;
       font-size: 0.75rem;
       vertical-align: middle;
       pointer-events: none;
+
+      .reducedTextShrinking & {
+        font-size: 0.85rem;
+      }
     }
 
     &:hover .dismiss {
@@ -522,6 +526,10 @@ $bookmark-color: #66cc33 !default;
       opacity: var(--horizon-muted-opacity, 0.8);
       background: none;
       letter-spacing: normal;
+
+      .reducedTextShrinking & {
+        font-size: 0.85em;
+      }
     }
     .message-avatar,
     .message-avatar-spacer {

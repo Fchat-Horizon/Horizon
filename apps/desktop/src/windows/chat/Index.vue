@@ -891,6 +891,7 @@
             vanillaGenderColors: this.settings.horizonVanillaGenderColors,
             ['force-reduced-motion']: this.settings.reducedMotion || false,
             horizonHighContrast: this.settings.horizonHighContrast || false,
+            reducedTextShrinking: this.settings.reducedTextShrinking || false,
             horizonHighContrastMatcher: this.isHighContrastMatcherActive(),
             bbcodeGlow: this.settings.horizonBbcodeGlow,
             disableWindowsHighContrast:
