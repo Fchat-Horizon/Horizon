@@ -1,3 +1,5 @@
+import * as fs from 'fs';
+import * as path from 'path';
 import * as electron from 'electron';
 import * as remote from '@electron/remote';
 import request from 'request-promise';
@@ -16,8 +18,10 @@ import {
   PreviewService,
   SettingsService,
   ShellService,
+  SoundTheme,
   SpellcheckLanguage,
-  SystemService
+  SystemService,
+  ThemeService
 } from '@horizon/client/platform';
 import { formatLanguage } from '@horizon/client/lib/languages';
 import { Dialog } from './dialog';
@@ -134,6 +138,48 @@ class ElectronShellService implements ShellService {
   }
 }
 
+class ElectronThemeService implements ThemeService {
+  async getThemes(): Promise<ReadonlyArray<string>> {
+    try {
+      return fs
+        .readdirSync(path.join(__dirname, 'themes'))
+        .filter(file => file.endsWith('.css'))
+        .map(file => file.slice(0, -4));
+    } catch (error) {
+      console.error('Error loading themes:', error);
+      return [];
+    }
+  }
+
+  async getSoundThemes(): Promise<ReadonlyArray<SoundTheme>> {
+    const themesDir = path.join(__dirname, 'sound-themes');
+    try {
+      return fs
+        .readdirSync(themesDir, { withFileTypes: true })
+        .filter(entry => entry.isDirectory())
+        .map(entry => this.readSoundTheme(themesDir, entry.name))
+        .filter((theme): theme is SoundTheme => theme !== undefined);
+    } catch (error) {
+      console.error('Error loading sound themes:', error);
+      return [];
+    }
+  }
+
+  // A single broken theme shouldn't take the other ones down with it.
+  private readSoundTheme(
+    themesDir: string,
+    id: string
+  ): SoundTheme | undefined {
+    try {
+      const file = path.join(themesDir, id, 'sound.json');
+      return { ...JSON.parse(fs.readFileSync(file, 'utf8')), id };
+    } catch (error) {
+      console.warn(`Failed to load sound theme "${id}":`, error);
+      return undefined;
+    }
+  }
+}
+
 export default class ElectronPlatformService implements PlatformServices {
   readonly settings = new ElectronSettingsService();
   readonly dialogs = new ElectronDialogService();
@@ -141,4 +187,5 @@ export default class ElectronPlatformService implements PlatformServices {
   readonly previews = new ElectronPreviewService();
   readonly http = new ElectronHttpService();
   readonly shell = new ElectronShellService();
+  readonly themes = new ElectronThemeService();
 }

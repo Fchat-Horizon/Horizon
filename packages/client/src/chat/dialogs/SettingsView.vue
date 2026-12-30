@@ -343,77 +343,81 @@
           </div>
 
           <div v-show="selectedTab === 'app.look'">
-            <h5>
-              {{ l('settings.theme') }}
-            </h5>
-            <div class="mb-3">
-              <div class="d-flex p-2 justify-content-between align-items-start">
-                <div class="w-50">
-                  <label class="control-label" for="themeSystemSync">
-                    {{ l('settings.theme.sync') }}
+            <template v-if="availableThemes.length > 0">
+              <h5>
+                {{ l('settings.theme') }}
+              </h5>
+              <div class="mb-3">
+                <div
+                  class="d-flex p-2 justify-content-between align-items-start"
+                >
+                  <div class="w-50">
+                    <label class="control-label" for="themeSystemSync">
+                      {{ l('settings.theme.sync') }}
+                    </label>
+                  </div>
+                  <settings-checkbox
+                    v-model="generalSettings.themeSync"
+                    name="themeSystemSync"
+                  ></settings-checkbox>
+                </div>
+              </div>
+              <div class="mb-3 p-2" v-if="!generalSettings.themeSync">
+                <label class="control-label" for="theme" style="width: 24ch">
+                  {{ l('settings.theme.app') }}
+                  <filterable-select
+                    v-model="generalSettings.theme"
+                    :options="availableThemes"
+                    :placeholder="l('filter')"
+                    :title="l('settings.theme')"
+                  >
+                    <template v-slot="s">
+                      {{ capitalizeThemeName(s.option) }}
+                    </template>
+                  </filterable-select>
+                </label>
+              </div>
+              <div class="mb-3 p-2 d-flex flex-wrap gap-3" v-else>
+                <div>
+                  <label
+                    class="control-label"
+                    for="themeSyncLight"
+                    style="width: 24ch"
+                  >
+                    {{ l('settings.theme.app.light') }}
+                    <filterable-select
+                      v-model="generalSettings.themeSyncLight"
+                      :options="availableThemes"
+                      :placeholder="l('filter')"
+                      :title="l('settings.theme')"
+                    >
+                      <template v-slot="s">
+                        {{ capitalizeThemeName(s.option) }}
+                      </template>
+                    </filterable-select>
                   </label>
                 </div>
-                <settings-checkbox
-                  v-model="generalSettings.themeSync"
-                  name="themeSystemSync"
-                ></settings-checkbox>
-              </div>
-            </div>
-            <div class="mb-3 p-2" v-if="!generalSettings.themeSync">
-              <label class="control-label" for="theme" style="width: 24ch">
-                {{ l('settings.theme.app') }}
-                <filterable-select
-                  v-model="generalSettings.theme"
-                  :options="availableThemes"
-                  :placeholder="l('filter')"
-                  :title="l('settings.theme')"
-                >
-                  <template v-slot="s">
-                    {{ capitalizeThemeName(s.option) }}
-                  </template>
-                </filterable-select>
-              </label>
-            </div>
-            <div class="mb-3 p-2 d-flex flex-wrap gap-3" v-else>
-              <div>
-                <label
-                  class="control-label"
-                  for="themeSyncLight"
-                  style="width: 24ch"
-                >
-                  {{ l('settings.theme.app.light') }}
-                  <filterable-select
-                    v-model="generalSettings.themeSyncLight"
-                    :options="availableThemes"
-                    :placeholder="l('filter')"
-                    :title="l('settings.theme')"
+                <div>
+                  <label
+                    class="control-label"
+                    for="themeSyncDark"
+                    style="width: 24ch"
                   >
-                    <template v-slot="s">
-                      {{ capitalizeThemeName(s.option) }}
-                    </template>
-                  </filterable-select>
-                </label>
+                    {{ l('settings.theme.app.dark') }}
+                    <filterable-select
+                      v-model="generalSettings.themeSyncDark"
+                      :options="availableThemes"
+                      :placeholder="l('filter')"
+                      :title="l('settings.theme')"
+                    >
+                      <template v-slot="s">
+                        {{ capitalizeThemeName(s.option) }}
+                      </template>
+                    </filterable-select>
+                  </label>
+                </div>
               </div>
-              <div>
-                <label
-                  class="control-label"
-                  for="themeSyncDark"
-                  style="width: 24ch"
-                >
-                  {{ l('settings.theme.app.dark') }}
-                  <filterable-select
-                    v-model="generalSettings.themeSyncDark"
-                    :options="availableThemes"
-                    :placeholder="l('filter')"
-                    :title="l('settings.theme')"
-                  >
-                    <template v-slot="s">
-                      {{ capitalizeThemeName(s.option) }}
-                    </template>
-                  </filterable-select>
-                </label>
-              </div>
-            </div>
+            </template>
 
             <h5>
               {{ l('settings.theme.textColors') }}
@@ -475,130 +479,136 @@
             class="card-body settings-content"
             style="height: 100%; width: 100%"
           >
-            <h5>{{ l('settings.sounds') }}</h5>
-            <div class="form-group p-2">
-              <label class="control-label" for="soundTheme" style="width: 24ch">
-                {{ l('settings.soundTheme') }}
-                <filterable-select
-                  v-model="generalSettings.soundTheme"
-                  :options="availableSoundThemes"
-                  style="flex: 1; margin-right: 10px"
-                  :title="l('settings.soundTheme')"
-                  :placeholder="l('filter')"
+            <template v-if="availableSoundThemes.length > 0">
+              <h5>{{ l('settings.sounds') }}</h5>
+              <div class="form-group p-2">
+                <label
+                  class="control-label"
+                  for="soundTheme"
+                  style="width: 24ch"
                 >
-                  <template v-slot="s">
-                    {{ capitalizeThemeName(s.option) }}
-                  </template>
-                </filterable-select>
-              </label>
-            </div>
-
-            <div class="sound-theme-details">
-              <div
-                class="d-flex"
-                style="justify-content: space-between; align-items: center"
-              >
-                <div>
-                  <h5 style="margin: 0">
-                    {{ capitalizeThemeName(generalSettings.soundTheme) }}
-                  </h5>
-                  <div class="text-muted" v-if="currentSoundThemeDetails">
-                    <div>{{ currentSoundThemeDetails.description }}</div>
-                    <div v-if="currentSoundThemeDetails.author">
-                      {{
-                        l('settings.soundTheme.by', {
-                          name: currentSoundThemeDetails.author
-                        })
-                      }}
-                    </div>
-                    <div class="small">
-                      {{
-                        l('settings.soundTheme.version', {
-                          version: currentSoundThemeDetails.version
-                        })
-                      }}
-                    </div>
-                  </div>
-                  <div v-else class="text-muted small">
-                    {{ l('settings.soundTheme.noMetadata') }}
-                  </div>
-                </div>
-                <div>
-                  <div style="display: flex; gap: 8px; align-items: center">
-                    <button
-                      class="btn btn-outline-primary"
-                      @click.prevent.stop="
-                        soundListCollapsed = !soundListCollapsed
-                      "
-                      :title="l('settings.soundTheme.toggleList')"
-                    >
-                      {{
-                        l(
-                          soundListCollapsed
-                            ? 'settings.soundTheme.show'
-                            : 'settings.soundTheme.hide'
-                        )
-                      }}
-                    </button>
-                  </div>
-                </div>
-              </div>
-              <div
-                v-if="
-                  currentSoundThemeDetails && currentSoundThemeDetails.sounds
-                "
-                class="mt-3"
-              >
-                <div v-if="!soundListCollapsed" class="mt-2">
-                  <div
-                    v-for="sound in Object.keys(
-                      currentSoundThemeDetails.sounds
-                    )"
-                    :key="sound"
-                    class="sound-row d-flex flex-row mb-3 align-items-center"
+                  {{ l('settings.soundTheme') }}
+                  <filterable-select
+                    v-model="generalSettings.soundTheme"
+                    :options="soundThemeIds"
+                    style="flex: 1; margin-right: 10px"
+                    :title="l('settings.soundTheme')"
+                    :placeholder="l('filter')"
                   >
-                    <div
-                      style="width: 14ch; text-transform: capitalize"
-                      class="p-2"
-                    >
-                      {{ sound }}
+                    <template v-slot="s">
+                      {{ capitalizeThemeName(s.option) }}
+                    </template>
+                  </filterable-select>
+                </label>
+              </div>
+
+              <div class="sound-theme-details">
+                <div
+                  class="d-flex"
+                  style="justify-content: space-between; align-items: center"
+                >
+                  <div>
+                    <h5 style="margin: 0">
+                      {{ capitalizeThemeName(generalSettings.soundTheme) }}
+                    </h5>
+                    <div class="text-muted" v-if="currentSoundThemeDetails">
+                      <div>{{ currentSoundThemeDetails.description }}</div>
+                      <div v-if="currentSoundThemeDetails.author">
+                        {{
+                          l('settings.soundTheme.by', {
+                            name: currentSoundThemeDetails.author
+                          })
+                        }}
+                      </div>
+                      <div class="small">
+                        {{
+                          l('settings.soundTheme.version', {
+                            version: currentSoundThemeDetails.version
+                          })
+                        }}
+                      </div>
                     </div>
-                    <input
-                      type="range"
-                      class="form-range p-2 flex-grow-1"
-                      min="0"
-                      max="1"
-                      step="0.01"
-                      v-model.number="liveVolumeMap[sound]"
-                      @input="onVolumeChange(sound)"
-                      style="width: unset"
-                    />
-                    <div class="input-group p-2" style="width: unset">
-                      <input
-                        type="number"
-                        class="form-control"
-                        min="0"
-                        max="100"
-                        step="1"
-                        style="text-align: right"
-                        :value="Math.round((liveVolumeMap[sound] ?? 1) * 100)"
-                        @input="handlePercentInput($event, sound)"
-                      />
+                    <div v-else class="text-muted small">
+                      {{ l('settings.soundTheme.noMetadata') }}
+                    </div>
+                  </div>
+                  <div>
+                    <div style="display: flex; gap: 8px; align-items: center">
                       <button
-                        class="btn btn-sm btn-outline-primary p-2"
-                        @click.prevent.stop="previewSound(sound)"
-                        :title="l('settings.soundTheme.preview')"
+                        class="btn btn-outline-primary"
+                        @click.prevent.stop="
+                          soundListCollapsed = !soundListCollapsed
+                        "
+                        :title="l('settings.soundTheme.toggleList')"
                       >
-                        <span class="fas fa-play"></span>
+                        {{
+                          l(
+                            soundListCollapsed
+                              ? 'settings.soundTheme.show'
+                              : 'settings.soundTheme.hide'
+                          )
+                        }}
                       </button>
                     </div>
                   </div>
                 </div>
+                <div
+                  v-if="
+                    currentSoundThemeDetails && currentSoundThemeDetails.sounds
+                  "
+                  class="mt-3"
+                >
+                  <div v-if="!soundListCollapsed" class="mt-2">
+                    <div
+                      v-for="sound in Object.keys(
+                        currentSoundThemeDetails.sounds
+                      )"
+                      :key="sound"
+                      class="sound-row d-flex flex-row mb-3 align-items-center"
+                    >
+                      <div
+                        style="width: 14ch; text-transform: capitalize"
+                        class="p-2"
+                      >
+                        {{ sound }}
+                      </div>
+                      <input
+                        type="range"
+                        class="form-range p-2 flex-grow-1"
+                        min="0"
+                        max="1"
+                        step="0.01"
+                        v-model.number="liveVolumeMap[sound]"
+                        @input="onVolumeChange(sound)"
+                        style="width: unset"
+                      />
+                      <div class="input-group p-2" style="width: unset">
+                        <input
+                          type="number"
+                          class="form-control"
+                          min="0"
+                          max="100"
+                          step="1"
+                          style="text-align: right"
+                          :value="Math.round((liveVolumeMap[sound] ?? 1) * 100)"
+                          @input="handlePercentInput($event, sound)"
+                        />
+                        <button
+                          class="btn btn-sm btn-outline-primary p-2"
+                          @click.prevent.stop="previewSound(sound)"
+                          :title="l('settings.soundTheme.preview')"
+                        >
+                          <span class="fas fa-play"></span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div v-else class="mt-2 text-muted small">
+                  {{ l('settings.soundTheme.noSounds') }}
+                </div>
               </div>
-              <div v-else class="mt-2 text-muted small">
-                {{ l('settings.soundTheme.noSounds') }}
-              </div>
-            </div>
+            </template>
             <h5>
               {{ l('settings.notifications.badges') }}
             </h5>
@@ -1655,7 +1665,7 @@
                 "
               />
             </div>
-            <div class="mb-3 p-2">
+            <div class="mb-3 p-2" v-if="availableThemes.length > 0">
               <label class="control-label" for="risingCharacterTheme">
                 {{ l('settings.overrideCharacterTheme') }}
               </label>
@@ -2557,8 +2567,6 @@
 </template>
 
 <script lang="ts">
-  import * as fs from 'fs';
-  import * as path from 'path';
   import CustomDialog from '@horizon/client/components/custom_dialog';
   import Modal from '@horizon/client/components/Modal.vue';
   import { Editor } from '../core/bbcode';
@@ -2574,6 +2582,7 @@
   import { UserInterfaceBBCodeParser } from '@horizon/client/bbcode/user-interface';
   import { Settings as DefaultSettings } from '@horizon/client/lib/common';
   import core from '../core/core';
+  import { addSoundSources } from '../core/sounds';
   import {
     Settings as SettingsInterface,
     Character,
@@ -2586,7 +2595,11 @@
     setLanguage
   } from '@horizon/client/lib/localize';
   import { formatLanguage } from '@horizon/client/lib/languages';
-  import { PlatformOS, SpellcheckLanguage } from '@horizon/client/platform';
+  import {
+    PlatformOS,
+    SoundTheme,
+    SpellcheckLanguage
+  } from '@horizon/client/platform';
   import {
     SmartFilterSettings,
     SmartFilterSelection
@@ -2626,19 +2639,9 @@
       'settings-select-override': SettingsSelectOverride
     },
     async mounted(): Promise<void> {
-      this.availableThemes = fs
-        .readdirSync(path.join(__dirname, 'themes'))
-        .filter(x => x.endsWith('.css'))
-        .map(x => x.slice(0, -4));
-
-      this.loadAvailableSoundThemes();
       this.$watch(
         () => this.generalSettings && this.generalSettings.soundTheme,
-        async () => {
-          if (this.generalSettings) {
-            await this.loadSelectedSoundThemeDetails();
-          }
-        }
+        () => this.loadSelectedSoundThemeDetails()
       );
 
       this.platform = core.platform.system.getCurrentOS();
@@ -2665,8 +2668,8 @@
         risingFilter: {} as any as SmartFilterSettings,
         hiddenFilter: '',
         platform: 'unknown' as PlatformOS | 'unknown',
-        availableSoundThemes: [] as ReadonlyArray<string>,
-        currentSoundThemeDetails: null as any | null,
+        availableSoundThemes: [] as ReadonlyArray<SoundTheme>,
+        currentSoundThemeDetails: undefined as SoundTheme | undefined,
         liveVolumeMap: {} as { [sound: string]: number },
         soundListCollapsed: true as boolean,
         soundPreviewAudio: null as HTMLAudioElement | null,
@@ -2701,6 +2704,9 @@
       },
       currentCharacter(): string {
         return core.connection.character;
+      },
+      soundThemeIds(): ReadonlyArray<string> {
+        return this.availableSoundThemes.map(theme => theme.id);
       },
       risingCharacterThemeOptions(): ReadonlyArray<{
         value: string;
@@ -2839,16 +2845,16 @@
         this.selectedLang = this.getSafeSpellcheckLanguages(
           generalSettings.spellcheckLang
         );
+        this.availableThemes = await core.platform.themes.getThemes();
+        this.availableSoundThemes = await core.platform.themes.getSoundThemes();
         setLanguage(generalSettings.displayLanguage);
 
         for (const [key, value] of Object.entries(defaultSettings)) {
           if (globalSettings[key] === undefined) globalSettings[key] = value;
         }
 
-        console.log(this.availableThemes);
-
         this.settings = _.cloneDeep(globalSettings);
-        await this.loadSelectedSoundThemeDetails();
+        this.loadSelectedSoundThemeDetails();
         this.availableImports = (
           await core.settingsStore.getAvailableCharacters()
         ).filter(x => x !== core.connection.character);
@@ -3108,40 +3114,15 @@
           )
           .join(' ');
       },
-      loadAvailableSoundThemes(): void {
-        try {
-          const soundThemesPath = path.join(__dirname, 'sound-themes');
-          this.availableSoundThemes = fs
-            .readdirSync(soundThemesPath, { withFileTypes: true })
-            .filter(dirent => dirent.isDirectory())
-            .map(dirent => dirent.name)
-            .filter(name =>
-              fs.existsSync(path.join(soundThemesPath, name, 'sound.json'))
-            );
-        } catch (error) {
-          console.error('Error loading sound themes:', error);
-          this.availableSoundThemes = ['default'];
-        }
-      },
-      async loadSelectedSoundThemeDetails(): Promise<void> {
+      loadSelectedSoundThemeDetails(): void {
         const generalSettings = this.generalSettings;
         if (!generalSettings) return;
 
         const theme = generalSettings.soundTheme || 'default';
 
-        try {
-          const themeJsonPath = path.join(
-            __dirname,
-            'sound-themes',
-            theme,
-            'sound.json'
-          );
-          this.currentSoundThemeDetails = JSON.parse(
-            fs.readFileSync(themeJsonPath, 'utf8')
-          );
-        } catch (error) {
-          this.currentSoundThemeDetails = null;
-        }
+        this.currentSoundThemeDetails = this.availableSoundThemes.find(
+          ({ id }) => id === theme
+        );
 
         const saved = generalSettings.soundThemeSoundVolumes?.[theme] || {};
         const newMap: { [sound: string]: number } = {};
@@ -3182,9 +3163,6 @@
         this.onVolumeChange(sound);
       },
       previewSound(sound: string): void {
-        const generalSettings = this.generalSettings;
-        if (!generalSettings) return;
-
         if (this.soundPreviewAudio) {
           this.soundPreviewAudio.pause();
           this.soundPreviewAudio.remove();
@@ -3195,41 +3173,7 @@
         audio.preload = 'auto';
         audio.volume = this.liveVolumeMap[sound] ?? 1;
 
-        const theme = this.currentSoundThemeDetails;
-        if (theme?.sounds?.[sound]) {
-          const formats = [
-            theme.formats?.preferred,
-            ...(theme.formats?.fallback || [])
-          ];
-          const extensions: { [format: string]: string } = {
-            ogg: 'ogg',
-            mpeg: 'mp3',
-            wav: 'wav'
-          };
-
-          for (const format of formats) {
-            if (!extensions[format]) continue;
-            const source = document.createElement('source');
-            source.type = `audio/${format}`;
-            source.src = `./sound-themes/${generalSettings.soundTheme}/${theme.sounds[sound]}.${extensions[format]}`;
-            audio.appendChild(source);
-          }
-        } else {
-          const extensions = ['ogg', 'mp3', 'wav'];
-          for (const extension of extensions) {
-            try {
-              const source = document.createElement('source');
-              source.type = `audio/${extension === 'mp3' ? 'mpeg' : extension}`;
-              source.src = require(`../assets/${sound}.${extension}`);
-              audio.appendChild(source);
-            } catch (error) {
-              console.warn(
-                `Failed to load fallback sound: ${sound}.${extension}`,
-                error
-              );
-            }
-          }
-        }
+        addSoundSources(audio, sound, this.currentSoundThemeDetails);
 
         audio.addEventListener('ended', () => {
           audio.remove();

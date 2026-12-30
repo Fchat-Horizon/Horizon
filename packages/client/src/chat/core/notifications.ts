@@ -1,26 +1,19 @@
+import { SoundTheme } from '@horizon/client/platform';
 import core from './core';
 import { Conversation, Notifications as Interface } from './interfaces';
+import { addSoundSources } from './sounds';
 
-const SUPPORTED_AUDIO_CODECS: { [key: string]: string } = {
-  ogg: 'ogg',
-  mpeg: 'mp3',
-  wav: 'wav'
-};
-
-interface SoundTheme {
-  name: string;
-  version: string;
-  description: string;
-  author: string;
-  license?: string;
-  sounds: {
-    [key: string]: string;
-  };
-  formats: {
-    preferred: string;
-    fallback: string[];
-  };
-}
+// Every sound the app can play, named after its entry in a sound theme.
+const SOUNDS: ReadonlyArray<string> = [
+  'attention',
+  'login',
+  'logout',
+  'modalert',
+  'newnote',
+  //this isnt really a sound, but it exists so we can play notificatiosn that don't play a sound
+  //If this still exists after issue 876 is done, we should be ashamed of ourselves
+  'silence'
+];
 
 export default class Notifications implements Interface {
   isInBackground = false;
@@ -96,7 +89,7 @@ export default class Notifications implements Interface {
     audio.play().catch(e => console.error(e));
   }
 
-  async initSounds(sounds: ReadonlyArray<string>): Promise<void> {
+  async initSounds(): Promise<void> {
     const soundTheme = this.getSoundTheme();
     const theme = await this.loadSoundTheme(soundTheme);
     const preloadPromises: Promise<void>[] = [];
@@ -109,18 +102,17 @@ export default class Notifications implements Interface {
       this.audioElements = [];
     }
 
-    for (const sound of sounds) {
+    for (const sound of SOUNDS) {
       const audio = this.createAudioElement(sound);
       if (!audio) continue;
 
-      this.setupAudioSources(audio, theme, soundTheme, sound);
+      addSoundSources(audio, sound, theme);
       // Apply saved volume if available before preloading
       const volume = this.getSoundVolume(soundTheme, sound);
       audio.volume = volume;
       document.body.appendChild(audio);
 
-      const playPromise = this.preloadAudio(audio);
-      if (playPromise) preloadPromises.push(playPromise);
+      preloadPromises.push(this.preloadAudio(audio));
       this.audioElements.push(audio);
     }
 
@@ -133,33 +125,12 @@ export default class Notifications implements Interface {
   }
 
   private getSoundTheme(): string {
-    return (
-      (core.state as any).generalSettings?.soundTheme ||
-      core.state.settings.soundTheme ||
-      'default'
-    );
+    return core.state.generalSettings?.soundTheme || 'default';
   }
 
-  private async loadSoundTheme(soundTheme: string): Promise<SoundTheme | null> {
-    try {
-      const fs = (window as any).require?.('fs');
-      const path = (window as any).require?.('path');
-
-      if (!fs || !path) return null;
-
-      const themeJsonPath = path.join(
-        __dirname,
-        'sound-themes',
-        soundTheme,
-        'sound.json'
-      );
-
-      const themeData = JSON.parse(fs.readFileSync(themeJsonPath, 'utf8'));
-      return themeData;
-    } catch (error) {
-      console.warn(`Failed to load sound theme "${soundTheme}":`, error);
-      return null;
-    }
+  private async loadSoundTheme(id: string): Promise<SoundTheme | undefined> {
+    const themes = await core.platform.themes.getSoundThemes();
+    return themes.find(theme => theme.id === id);
   }
 
   private createAudioElement(sound: string): HTMLAudioElement | null {
@@ -172,75 +143,19 @@ export default class Notifications implements Interface {
     return audio;
   }
 
-  private setupAudioSources(
-    audio: HTMLAudioElement,
-    theme: SoundTheme | null,
-    soundTheme: string,
-    sound: string
-  ): void {
-    // Try themed sound first
-    if (theme?.sounds[sound]) {
-      const soundPath = theme.sounds[sound];
-      const formats = [theme.formats.preferred, ...theme.formats.fallback];
-
-      for (const format of formats) {
-        if (SUPPORTED_AUDIO_CODECS[format]) {
-          const src = document.createElement('source');
-          src.type = `audio/${format}`;
-          src.src = `./sound-themes/${soundTheme}/${soundPath}.${SUPPORTED_AUDIO_CODECS[format]}`;
-          audio.appendChild(src);
-        }
-      }
-      return;
-    }
-
-    // Fallback to default sounds
-    for (const [format, extension] of Object.entries(SUPPORTED_AUDIO_CODECS)) {
-      try {
-        const src = document.createElement('source');
-        src.type = `audio/${format}`;
-        src.src = require(`../assets/${sound}.${extension}`);
-        audio.appendChild(src);
-      } catch (error) {
-        console.warn(
-          `Failed to load fallback sound: ${sound}.${extension}`,
-          error
-        );
-      }
-    }
-  }
-
-  private preloadAudio(audio: HTMLAudioElement): Promise<void> | null {
-    // Mute briefly to allow preload without audible output. volume is restored when played.
+  private async preloadAudio(audio: HTMLAudioElement): Promise<void> {
     audio.muted = true;
-
-    const promise = audio.play();
-    if (promise instanceof Promise) {
-      return promise
-        .catch(e => console.error('Audio preload failed:', e))
-        .finally(() => {
-          // Keep element muted until actual playback to avoid noise during preload
-        });
+    try {
+      await audio.play();
+    } catch (e) {
+      console.error('Audio preload failed:', e);
     }
-    return null;
   }
 
   private getSoundVolume(themeName: string, sound: string): number {
-    try {
-      const gen = (core.state as any).generalSettings;
-      const perTheme =
-        gen?.soundThemeSoundVolumes ||
-        core.state.settings.soundThemeSoundVolumes;
-      const themeVolumes = perTheme?.[themeName];
-      if (themeVolumes && typeof themeVolumes[sound] === 'number') {
-        const v = themeVolumes[sound];
-        // Clamp between 0 and 1
-        if (isFinite(v)) return Math.max(0, Math.min(1, v));
-      }
-    } catch (err) {
-      // ignore
-    }
-    return 1;
+    const volumes = core.state.generalSettings?.soundThemeSoundVolumes;
+    const volume = volumes?.[themeName]?.[sound] ?? 1;
+    return Math.max(0, Math.min(1, volume));
   }
 
   async requestPermission(): Promise<void> {
