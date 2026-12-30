@@ -522,14 +522,7 @@
               'settings.update.index.reinitSounds',
               settings.soundTheme
             );
-            core.notifications.initSounds([
-              'attention',
-              'login',
-              'logout',
-              'modalert',
-              'newnote',
-              'silence'
-            ]);
+            core.notifications.initSounds();
           }
         }
       );

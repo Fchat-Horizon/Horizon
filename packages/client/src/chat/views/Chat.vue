@@ -605,14 +605,7 @@
         this.connecting = true;
 
         // skipping await
-        core.notifications.initSounds([
-          'attention',
-          'login',
-          'logout',
-          'modalert',
-          'newnote',
-          'silence'
-        ]);
+        core.notifications.initSounds();
 
         core.connection.connect(this.selectedCharacter.name);
       },

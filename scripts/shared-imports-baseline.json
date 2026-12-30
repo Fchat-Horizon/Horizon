@@ -1,16 +1,5 @@
 {
-  "packages/client/src/chat/core/notifications.ts": [
-    "global:__dirname",
-    "global:window.require",
-    "module:fs",
-    "module:path"
-  ],
   "packages/client/src/chat/dialogs/Logs.vue": ["module:adm-zip"],
-  "packages/client/src/chat/dialogs/SettingsView.vue": [
-    "global:__dirname",
-    "module:fs",
-    "module:path"
-  ],
   "packages/client/src/learn/conversation-draft-cache.ts": [
     "local:apps/desktop/src/platform/filesystem"
   ],

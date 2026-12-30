@@ -360,10 +360,6 @@ export namespace Settings {
     readonly risingFilter: SmartFilterSettings;
 
     readonly risingCharacterTheme: string | undefined;
-    readonly soundTheme: string;
-    readonly soundThemeSoundVolumes: {
-      readonly [theme: string]: { readonly [sound: string]: number };
-    };
   }
 
   /**
@@ -397,7 +393,7 @@ export interface Notifications {
   ): Promise<void>;
   playSound(sound: string): void;
   requestPermission(): Promise<void>;
-  initSounds(sounds: ReadonlyArray<string>): Promise<void>;
+  initSounds(): Promise<void>;
   alert(message: string): void;
 }
 

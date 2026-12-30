@@ -202,6 +202,67 @@ export interface ShellService {
 }
 
 /**
+ * A sound theme's metadata, along with the sounds it provides.
+ */
+export interface SoundTheme {
+  /** Identifies the theme in the settings and in its asset URLs. */
+  id: string;
+  /**
+   * Human-readable name of the theme, for displaying in UI.
+   */
+  name: string;
+  /**
+   * Version number of the theme.
+   */
+  version: string;
+  /**
+   * Human-readable description of the theme, for displaying in UI.
+   */
+  description: string;
+  /**
+   * The author of the theme, for displaying in UI.
+   */
+  author: string;
+  /**
+   * The license of the theme, for displaying in UI.
+   */
+  license?: string;
+  /** Maps each sound's name to its file within the theme, without the extension. */
+  sounds: Record<string, string>;
+  /** The audio formats the sounds come in, e.g., `ogg` or `mpeg`. */
+  formats: {
+    /**
+     * The preferred format for this theme, which should be used if the platform supports it.
+     * If the platform does not support it, the fallback formats are tried in order.
+     * If none of the formats are supported, the theme's sounds cannot be played.
+     */
+    preferred: string;
+    /**
+     * The fallback formats for this theme, which are tried in order if the preferred format is not supported.
+     */
+    fallback: string[];
+  };
+}
+
+/**
+ * Finding the CSS and sound themes that come with the app.
+ */
+export interface ThemeService {
+  /**
+   * Returns the names of the available CSS themes.
+   * @returns A promise that resolves to an array of theme names.
+   * If the platform does not support choosing a theme, the promise resolves to an empty array.
+   */
+  getThemes(): Promise<ReadonlyArray<string>>;
+  /**
+   * Returns the available sound themes, including their metadata.
+   * @returns A promise that resolves to an array of SoundTheme objects.
+   * If the platform does not support sound themes, the promise resolves to an empty array.
+   */
+  getSoundThemes(): Promise<ReadonlyArray<SoundTheme>>;
+}
+
+/**
  * The platform-specific services a build target (e.g., Electron, web, etc.) provides to the shared chat code.
  * Each target builds one object implementing this interface and passes it to core at init.
  * Services are split into groups by the capability they provide; add new functionality to the group it fits,
@@ -214,4 +275,5 @@ export interface PlatformServices {
   readonly previews: PreviewService;
   readonly http: HttpService;
   readonly shell: ShellService;
+  readonly themes: ThemeService;
 }
