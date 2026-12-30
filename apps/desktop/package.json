@@ -107,6 +107,7 @@
     "watch": "node ../../scripts/webpack watch",
     "start": "electron app",
     "typecheck": "tsc -p tsconfig-main.json --noEmit && tsc -p tsconfig-renderer.json --noEmit",
+    "typecheck:vue": "vue-tsc -p tsconfig-vue.json --noEmit",
     "startDebugMain": "ELECTRON_ENABLE_LOGGING=1 electron --serve --inspect-brk=9229 .",
     "startDebugRender": "ELECTRON_ENABLE_LOGGING=1 electron --remote-debugging-port=9229 .",
     "build:win": "pnpm run webpack:prod && node build/build.mjs --os windows --format nsis",
