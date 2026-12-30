@@ -424,7 +424,7 @@
         'user-css-updated',
         async (
           _e: Electron.IpcRendererEvent,
-          styleSheet: string,
+          _styleSheet: string,
           useCustomCSS: boolean
         ) => {
           for (const tab of this.tabs) {
@@ -774,17 +774,19 @@
       openSettingsMenu(): void {
         this.activeTab!.view.webContents.send('settings-menu');
       },
-      onTabBeforeEnter(el: HTMLElement): void {
+      onTabBeforeEnter(element: Element): void {
         if (this.isClosing) return;
+        const el = element as HTMLElement;
         el.style.opacity = '0';
         el.style.transform = 'translateX(-100%)';
       },
-      onTabEnter(el: HTMLElement, done: () => void): void {
+      onTabEnter(element: Element, done: () => void): void {
         if (this.isClosing) {
           done();
           return;
         }
 
+        const el = element as HTMLElement;
         // Use requestAnimationFrame for smooth animation
         requestAnimationFrame(() => {
           el.style.transition = 'all 0.15s ease-out';
@@ -794,12 +796,13 @@
           setTimeout(done, 150);
         });
       },
-      onTabLeave(el: HTMLElement, done: () => void): void {
+      onTabLeave(element: Element, done: () => void): void {
         if (this.isClosing) {
           done();
           return;
         }
 
+        const el = element as HTMLElement;
         el.style.transition = 'opacity 0.1s ease-in';
         el.style.opacity = '0';
 

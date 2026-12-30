@@ -196,7 +196,6 @@
   import { BBCodeParser } from './parser';
   import { default as IconView } from './IconView.vue';
   import { default as EIconSelector } from './EIconSelector.vue';
-  import Modal from '../components/Modal.vue';
   import l from '../lib/localize';
 
   export default Vue.extend({
@@ -490,11 +489,15 @@
       },
 
       dismissEIconSelector(): void {
-        (this.$refs['eIconSelector'] as Modal).hide();
+        (
+          this.$refs['eIconSelector'] as InstanceType<typeof EIconSelector>
+        ).hide();
       },
 
       showEIconSelector(): void {
-        (this.$refs['eIconSelector'] as Modal).show();
+        (
+          this.$refs['eIconSelector'] as InstanceType<typeof EIconSelector>
+        ).show();
         setTimeout(() => (this.$refs['eIconSelector'] as any).setFocus(), 50);
       },
 
@@ -730,10 +733,8 @@
           e.preventDefault();
           //we only replace the brackets instead of trying to force the whole path to be escaped because
           //these two characters give us trouble with BBCode and the rest can just be picked up by the browser anyway
-          //Oh, and if your TS compiler cries about it, don't worry.  Chromium's JS engine supports it...
-          //And the problem is just that as of writing (27 nov 2025) we are still, somehow, using es2017 as our target.
           this.applyText(
-            `[url=${data.replaceAll('[', '%5B').replaceAll(']', '%5D')}]`,
+            `[url=${data.replace(/\[/g, '%5B').replace(/\]/g, '%5D')}]`,
             '[/url]'
           );
         }

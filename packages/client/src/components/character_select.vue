@@ -6,7 +6,7 @@
     :filterFunc="filterCharacter"
     :placeholder="l('filter')"
   >
-    <template slot-scope="s">
+    <template v-slot="s">
       <template v-if="s.option">
         <img
           :src="avatarUrl(s.option.name)"

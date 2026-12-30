@@ -10,8 +10,8 @@
     @mouseenter.prevent="show()"
     @mouseleave.prevent="dismiss()"
     @click.middle.prevent.stop="toggleStickyness()"
-    @click.right.passive="dismiss(true)"
-    @click.left.passive="dismiss(true)"
+    @click.right.passive="dismiss()"
+    @click.left.passive="dismiss()"
     ><img v-if="!!avatar" :src="safeAvatarUrl" class="user-avatar" /><span
       v-if="isMarkerShown"
       :class="genderClass"

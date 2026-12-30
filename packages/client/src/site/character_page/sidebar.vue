@@ -110,7 +110,7 @@
             href="#"
             v-if="!oldApi"
             @click.prevent="showReport()"
-            :title="l('userProfile.report')"
+            :title="l('user.report')"
             class="report-link btn btn-outline-warning col-3"
           >
             <i class="fa fa-fw fa-exclamation-triangle"></i>

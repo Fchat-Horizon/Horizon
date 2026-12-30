@@ -32,7 +32,7 @@
           :placeholder="l('filter')"
           @input="loadCharacter"
         >
-          <template slot-scope="s">
+          <template v-slot="s">
             <template v-if="s.option">
               <img
                 :src="getAvatarUrl(s.option)"
@@ -74,7 +74,7 @@
           :filterFunc="filterConversation"
           :placeholder="l('filter')"
         >
-          <template slot-scope="s">
+          <template v-slot="s">
             <template v-if="s.option">
               <i
                 v-if="s.option.key === '_'"
@@ -102,7 +102,7 @@
                   margin-right: 6px;
                   object-fit: contain;
                 "
-                @error="$event.target.style.display = 'none'"
+                @error="hideBrokenAvatar"
                 loading="lazy"
               />
               {{ (s.option.key[0] == '#' ? '#' : '') + s.option.name }}
@@ -163,7 +163,7 @@
       @near-top="onNearTop"
       @keydown.native.page-up="onPageUp"
     >
-      <template slot-scope="{ item, index, isScrolling }">
+      <template v-slot="{ item, index, isScrolling }">
         <div v-if="!isScrolling" class="message-container">
           <span
             v-if="pendingFilter.length > 0"
@@ -460,6 +460,9 @@
         clearTimeout(this.nearTopDebounce);
     },
     methods: {
+      hideBrokenAvatar(event: Event): void {
+        (event.target as HTMLImageElement).style.display = 'none';
+      },
       async loadCharacter(): Promise<void> {
         this.selectedConversation = undefined;
         return this.loadConversations();
@@ -662,7 +665,7 @@
         }
         this.download(
           `${this.sanitizeConversationName(this.selectedConversation.name)}.zip`,
-          URL.createObjectURL(new Blob([zip.toBuffer()]))
+          URL.createObjectURL(new Blob([zip.toBuffer() as BlobPart]))
         );
       },
 
@@ -701,7 +704,7 @@
         }
         this.download(
           `${this.selectedCharacter}.zip`,
-          URL.createObjectURL(new Blob([zip.toBuffer()]))
+          URL.createObjectURL(new Blob([zip.toBuffer() as BlobPart]))
         );
       },
 

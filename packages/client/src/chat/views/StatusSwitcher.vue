@@ -12,7 +12,7 @@
       <dropdown linkClass="form-select">
         <span slot="title"
           ><span class="fa fa-fw" :class="getStatusIcon(status)"></span
-          >{{ l('status.' + status) }}</span
+          >{{ l(`status.${status}`) }}</span
         >
         <a
           href="#"
@@ -21,7 +21,7 @@
           @click.prevent="status = item"
         >
           <span class="fa fa-fw" :class="getStatusIcon(item)"></span
-          >{{ l('status.' + item) }}
+          >{{ l(`status.${item}`) }}
         </a>
       </dropdown>
     </div>
@@ -164,7 +164,7 @@
         await core.settingsStore.set('statusHistory', newHistory);
       },
       showStatusPicker(): void {
-        (<StatusPicker>this.$refs['statusPicker']).show();
+        (<InstanceType<typeof StatusPicker>>this.$refs['statusPicker']).show();
       }
     }
   });

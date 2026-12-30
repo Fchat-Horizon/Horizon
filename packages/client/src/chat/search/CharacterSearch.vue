@@ -19,7 +19,7 @@
           :filterFunc="filterKink"
           :options="options.kinks"
         >
-          <template slot-scope="s">{{ s.option.name }}</template>
+          <template v-slot="s">{{ s.option.name }}</template>
         </filterable-select>
         <filterable-select
           v-for="item in listItems"
@@ -27,7 +27,7 @@
           :multiple="true"
           v-model="data[item]"
           :placeholder="l('filter')"
-          :title="l('characterSearch.' + item)"
+          :title="l(`characterSearch.${item}`)"
           :options="options[item]"
           :key="item"
         >
@@ -42,7 +42,7 @@
           :title="l('characterSearch.species')"
           :options="options.species"
         >
-          <template slot-scope="s"
+          <template v-slot="s"
             >{{ s.option.shortName }}
             <small>{{ s.option.details }}</small></template
           >
@@ -161,15 +161,12 @@
   import CharacterSearchHistory from './CharacterSearchHistory.vue';
   import { Matcher } from '@horizon/core/learn/matcher';
   import {
-    Gender,
     kinkMatchScoreMap,
     kinkMatchWeights,
     nonAnthroSpecies,
-    Orientation,
     Species,
     speciesMapping,
-    speciesNames,
-    TagId
+    speciesNames
   } from '@horizon/core/learn/matcher-types';
   import { CharacterCacheRecord } from '@horizon/client/learn/profile-cache';
   import Bluebird from 'bluebird';
@@ -450,10 +447,10 @@
 
         console.log('Done!');
       },
-      resort(results = this.results) {
+      resort(results?: SearchResult[]): void {
         this.results = (
           _.filter(
-            results,
+            results ?? this.results,
             x =>
               this.isSpeciesMatch(x) &&
               this.isBodyTypeMatch(x) &&
@@ -558,10 +555,10 @@
 
         return _.sortBy(species, 'name');
       },
-      countPendingResults(names?: string[], results = this.results): number {
+      countPendingResults(names?: string[], results?: SearchResult[]): number {
         if (!this.shouldShowMatch) return 0;
         return _.reduce(
-          results,
+          results ?? this.results,
           (accum: number, result: SearchResult) => {
             if (!!result.profile) {
               return accum;
@@ -656,7 +653,9 @@
         this.updateSearchHistory(this.data);
       },
       showHistory(): void {
-        (<CharacterSearchHistory>this.$refs.searchHistory).show();
+        (<InstanceType<typeof CharacterSearchHistory>>(
+          this.$refs.searchHistory
+        )).show();
       },
       async updateSearchHistory(data: ExtendedSearchData): Promise<void> {
         const history = (await core.settingsStore.get('searchHistory')) || [];

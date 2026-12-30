@@ -5,7 +5,7 @@ export abstract class ImagePreviewHelper {
 
   protected visible = false;
   protected url: string | undefined = 'about:blank';
-  protected parent: ImagePreview;
+  protected parent: InstanceType<typeof ImagePreview>;
   protected debug: boolean;
   protected ratio: number | null = null;
 
@@ -54,7 +54,7 @@ export abstract class ImagePreviewHelper {
     }
   }
 
-  constructor(parent: ImagePreview) {
+  constructor(parent: InstanceType<typeof ImagePreview>) {
     if (!parent) {
       throw new Error('Empty parent!');
     }

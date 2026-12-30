@@ -26,7 +26,7 @@
       }}</label>
       <select v-model="mode" class="form-select" id="mode">
         <option v-for="mode in modes" :value="mode">
-          {{ l('channel.mode.' + mode) }}
+          {{ l(`channel.mode.${mode}`) }}
         </option>
       </select>
     </div>

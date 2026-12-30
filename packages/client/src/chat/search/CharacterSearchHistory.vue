@@ -3,7 +3,7 @@
     ref="dialog"
     :action="l('searchHistory.title')"
     :buttonText="l('action.select')"
-    @open="onMounted()"
+    @open="loadHistory"
     @submit="selectStatus"
     dialogClass="w-100 modal-70"
   >
@@ -48,6 +48,7 @@
 </template>
 
 <script lang="ts">
+  import { PropType } from 'vue';
   import Modal from '@horizon/client/components/Modal.vue';
   import Dropdown from '@horizon/client/components/Dropdown.vue';
   import CustomDialog from '@horizon/client/components/custom_dialog';
@@ -64,7 +65,10 @@
       bbcode: BBCodeView(core.bbCodeParser)
     },
     props: {
-      callback: { required: true as const },
+      callback: {
+        type: Function as PropType<(data: ExtendedSearchData) => void>,
+        required: true as const
+      },
       curSearch: { required: true as const }
     },
     data() {
@@ -74,24 +78,27 @@
         selectedSearch: null as number | null
       };
     },
-    async mounted(): Promise<void> {
-      this.history = (await core.settingsStore.get('searchHistory')) || [];
-      this.selectedSearch = null;
-
-      if (this.curSearch) {
-        const cleanedSearch = JSON.stringify(this.curSearch, null, 0);
-
-        const index = _.findIndex(
-          this.history,
-          c => JSON.stringify(c, null, 0) === cleanedSearch
-        );
-
-        if (index >= 0) {
-          this.selectedSearch = index;
-        }
-      }
+    mounted(): void {
+      void this.loadHistory();
     },
     methods: {
+      async loadHistory(): Promise<void> {
+        this.history = (await core.settingsStore.get('searchHistory')) || [];
+        this.selectedSearch = null;
+
+        if (this.curSearch) {
+          const cleanedSearch = JSON.stringify(this.curSearch, null, 0);
+
+          const index = _.findIndex(
+            this.history,
+            c => JSON.stringify(c, null, 0) === cleanedSearch
+          );
+
+          if (index >= 0) {
+            this.selectedSearch = index;
+          }
+        }
+      },
       selectStatus(): void {
         if (this.selectedSearch !== null) {
           this.callback(
@@ -103,7 +110,7 @@
         }
       },
       submit(e: Event): void {
-        (<Modal>this.$refs.dialog).submit(e);
+        (<InstanceType<typeof Modal>>this.$refs.dialog).submit(e);
       },
       describeSearch(searchData: SearchData | ExtendedSearchData): string {
         return _.join(

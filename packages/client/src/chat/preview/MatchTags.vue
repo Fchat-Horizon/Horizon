@@ -14,7 +14,10 @@
   export default Vue.extend({
     components: {},
     props: {
-      match: { required: true as const }
+      match: {
+        type: Object as () => MatchReport,
+        required: true as const
+      }
     },
     data() {
       return {

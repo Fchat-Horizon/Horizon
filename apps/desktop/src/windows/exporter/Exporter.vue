@@ -191,7 +191,7 @@
                           class="form-control form-control-sm"
                           type="time"
                           :value="time"
-                          @input="setCronTime(idx, $event.target.value)"
+                          @input="setCronTime(idx, $event)"
                           style="max-width: 140px"
                         />
                         <button
@@ -1035,18 +1035,8 @@
                         type="text"
                         id="vanillaImportBaseDir"
                         v-model="settings.vanillaCustomBaseDir"
-                        @keyup.enter="
-                          () =>
-                            normalizeVanillaBaseDir(
-                              settings.vanillaCustomBaseDir
-                            )
-                        "
-                        @blur="
-                          () =>
-                            normalizeVanillaBaseDir(
-                              settings.vanillaCustomBaseDir
-                            )
-                        "
+                        @keyup.enter="normalizeVanillaBaseDir()"
+                        @blur="normalizeVanillaBaseDir()"
                         :disabled="vanillaImportInProgress"
                       />
                       <button
@@ -1319,7 +1309,7 @@
                           type="text"
                           readonly
                           :value="syncPayloadText"
-                          @focus="$event.target.select()"
+                          @focus="selectInputText"
                         />
                         <button
                           class="btn"
@@ -1429,7 +1419,8 @@
           | 'vanilla'
           | 'device-sync',
         isMac: process.platform === 'darwin',
-        platform: process.platform,
+        // The only platforms Horizon is built for
+        platform: process.platform as 'darwin' | 'linux' | 'win32',
 
         vanillaContext: undefined as VanillaContext | undefined,
         vanillaImportAvailable: false,
@@ -1948,12 +1939,16 @@
           ...this.settings.autoBackupTriggers
         ];
       },
-      setCronTime(idx: number, value: string): void {
+      setCronTime(idx: number, event: Event): void {
         if (!Array.isArray(this.settings.autoBackupCronTimes)) return;
+        const value = (event.target as HTMLInputElement).value;
         this.settings.autoBackupCronTimes.splice(idx, 1, value);
         this.settings.autoBackupCronTimes = [
           ...this.settings.autoBackupCronTimes
         ];
+      },
+      selectInputText(event: FocusEvent): void {
+        (event.target as HTMLInputElement).select();
       },
       removeCronTime(idx: number): void {
         if (!Array.isArray(this.settings.autoBackupCronTimes)) return;

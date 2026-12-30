@@ -617,8 +617,10 @@
         core.connection.connect(this.selectedCharacter.name);
       },
 
-      getChatView(): ChatView | undefined {
-        return this.$refs['chatview'] as typeof ChatView;
+      getChatView(): InstanceType<typeof ChatView> | undefined {
+        return this.$refs['chatview'] as
+          | InstanceType<typeof ChatView>
+          | undefined;
       }
     }
   });

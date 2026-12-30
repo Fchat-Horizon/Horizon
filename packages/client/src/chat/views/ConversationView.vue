@@ -76,7 +76,7 @@
             user-select: text;
           "
         >
-          {{ l('status.' + conversation.character.status) }}
+          {{ l(`status.${conversation.character.status}`) }}
           <span v-show="conversation.character.statusText">
             – <bbcode :text="conversation.character.statusText"></bbcode
           ></span>
@@ -155,7 +155,7 @@
               type="button"
               @click="setMode(mode)"
             >
-              {{ l('channel.mode.' + mode) }}
+              {{ l(`channel.mode.${mode}`) }}
             </button>
           </dropdown>
 
@@ -384,7 +384,7 @@
           :isMarkerShown="shouldShowMarker"
         ></user
         >&nbsp;{{
-          l('chat.typing.' + conversation.typingStatus, {
+          l(`chat.typing.${conversation.typingStatus}`, {
             character: ''
           }).trim()
         }}
@@ -561,7 +561,10 @@
       modal: Modal
     },
     props: {
-      reportDialog: { required: true as const }
+      reportDialog: {
+        type: Object as () => InstanceType<typeof ReportDialog>,
+        required: true as const
+      }
     },
     data() {
       return {
@@ -662,12 +665,14 @@
       },
       viewModeIconClass(): string {
         const baseClasses = ['fas'];
+        const conversation = this.conversation;
+        if (!Conversation.isChannel(conversation)) return baseClasses.join(' ');
 
-        if (this.conversation.mode === 'chat') {
+        if (conversation.mode === 'chat') {
           baseClasses.push('fa-comments');
-        } else if (this.conversation.mode === 'ads') {
+        } else if (conversation.mode === 'ads') {
           baseClasses.push('fa-ad');
-        } else if (this.conversation.mode === 'both') {
+        } else if (conversation.mode === 'both') {
           baseClasses.push('fa-asterisk');
         }
 
@@ -687,7 +692,7 @@
       'conversation.infoText'(newValue: string, oldValue: string): void {
         if (oldValue.length === 0 && newValue.length > 0) this.keepScroll();
       },
-      'conversation.typingStatus'(str: string, oldValue: string): void {
+      'conversation.typingStatus'(_newValue: string, oldValue: string): void {
         if (oldValue === 'clear') this.keepScroll();
       }
     },
@@ -705,7 +710,8 @@
           titleKey: 'editor.help',
           tag: '?',
           icon: 'fa-question',
-          handler: () => (<CommandHelp>this.$refs['helpDialog']).show()
+          handler: () =>
+            (<InstanceType<typeof CommandHelp>>this.$refs['helpDialog']).show()
         }
       ];
       window.addEventListener(
@@ -1034,27 +1040,33 @@
       },
 
       showLogs(): void {
-        (<Logs>this.$refs['logsDialog']).show();
+        (<InstanceType<typeof Logs>>this.$refs['logsDialog']).show();
       },
 
       showSettings(): void {
-        (<ConversationSettings>this.$refs['settingsDialog']).show();
+        (<InstanceType<typeof ConversationSettings>>(
+          this.$refs['settingsDialog']
+        )).show();
       },
 
       showAdSettings(): void {
-        (<ConversationAdSettings>this.$refs['adSettingsDialog']).show();
+        (<InstanceType<typeof ConversationAdSettings>>(
+          this.$refs['adSettingsDialog']
+        )).show();
       },
 
       showManage(): void {
-        (<ManageChannel>this.$refs['manageDialog']).show();
+        (<InstanceType<typeof ManageChannel>>this.$refs['manageDialog']).show();
       },
 
       showAds(): void {
-        (<CharacterAdView>this.$refs['adViewer']).show();
+        (<InstanceType<typeof CharacterAdView>>this.$refs['adViewer']).show();
       },
 
       showChannels(): void {
-        (<CharacterChannelList>this.$refs['channelList']).show();
+        (<InstanceType<typeof CharacterChannelList>>(
+          this.$refs['channelList']
+        )).show();
       },
 
       isAutopostingAds(): boolean {
@@ -1169,7 +1181,7 @@
 
           this.editorMemo = '';
 
-          (<Modal>this.$refs['userMemoEditor']).show();
+          (<InstanceType<typeof Modal>>this.$refs['userMemoEditor']).show();
 
           try {
             this.memoManager = new MemoManager(c.name);

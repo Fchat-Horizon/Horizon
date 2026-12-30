@@ -187,7 +187,7 @@
       'message-view': MessageView
     },
     props: {
-      id: {}
+      id: { type: Number }
     },
     data() {
       return {

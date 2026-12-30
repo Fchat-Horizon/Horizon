@@ -25,7 +25,7 @@
             {{ displayName || character.name }}
           </h4>
           <span class="userInfo-status">{{
-            l('status.' + character.status)
+            l(`status.${character.status}`)
           }}</span>
         </div>
       </div>
@@ -232,8 +232,7 @@
           },
           {
             label: this.l(
-              'user.' +
-                (this.character.isBookmarked ? 'unbookmark' : 'bookmark')
+              this.character.isBookmarked ? 'user.unbookmark' : 'user.bookmark'
             ),
             iconClass: this.character.isBookmarked
               ? 'fa fa-fw fa-bookmark'
@@ -256,7 +255,7 @@
 
         if (!this.isChatOp) {
           items.push({
-            label: this.l('user.' + (this.isHidden ? 'unhide' : 'hide')),
+            label: this.l(this.isHidden ? 'user.unhide' : 'user.hide'),
             iconClass: 'fa fa-fw fa-eye-slash',
             onClick: () => {
               this.setHidden();
@@ -277,7 +276,7 @@
           },
           {
             label: this.l(
-              'user.' + (this.character.isIgnored ? 'unignore' : 'ignore')
+              this.character.isIgnored ? 'user.unignore' : 'user.ignore'
             ),
             iconClass: 'fa fa-fw fa-minus-circle',
             onClick: () => {

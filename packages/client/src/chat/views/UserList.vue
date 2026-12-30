@@ -23,7 +23,7 @@
       :keyFunc="rowKey"
       :preserveAnchor="true"
     >
-      <template slot-scope="{ item: row }">
+      <template v-slot="{ item: row }">
         <h4 v-if="row.kind === 'header'">{{ row.label }}</h4>
         <div
           v-else
@@ -61,7 +61,7 @@
         :keyFunc="memberKey"
         :preserveAnchor="true"
       >
-        <template slot-scope="{ item: member }">
+        <template v-slot="{ item: member }">
           <div
             class="userlist-item"
             :class="{ dimmed: member.character.isIgnored }"
@@ -125,7 +125,7 @@
                   @click.stop
                 />
                 <span class="form-check-label" style="margin-left: 6px">{{
-                  l('users.filters.sort.' + s)
+                  l(`users.filters.sort.${s}`)
                 }}</span>
               </label>
             </div>
@@ -261,7 +261,7 @@
       :keyFunc="rowKey"
       :preserveAnchor="true"
     >
-      <template slot-scope="{ item: row }">
+      <template v-slot="{ item: row }">
         <h4 v-if="row.kind === 'header'">{{ row.label }}</h4>
         <div
           v-else
@@ -367,7 +367,7 @@
           'idle',
           'away',
           'busy'
-        ] as string[],
+        ] as Character.Status[],
         selectedStatuses: [] as string[],
         l: l,
         sorter: (x: Character, y: Character) =>

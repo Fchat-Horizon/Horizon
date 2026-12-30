@@ -51,13 +51,16 @@
     <div class="mb-3 ad-list" v-for="(_, index) in ads">
       <label :for="'ad' + conversation.key + '-' + index" class="control-label"
         >{{ l('admgr.adNumber', { count: index + 1 }) }}
-        <a v-if="index > 0" @click="moveAdUp(index)" :title="l('admgr.moveUp')"
+        <a
+          v-if="index > 0"
+          @click="moveAdUp(index)"
+          :title="l('action.move.up')"
           ><i class="fa fa-arrow-up"></i
         ></a>
         <a
           v-if="index < ads.length - 1"
           @click="moveAdDown(index)"
-          :title="l('admgr.moveDown')"
+          :title="l('action.move.down')"
           ><i class="fa fa-arrow-down"></i
         ></a>
         <a @click="removeAd(index)" :title="l('admgr.removeAd')"

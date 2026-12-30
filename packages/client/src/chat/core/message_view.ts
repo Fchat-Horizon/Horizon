@@ -4,7 +4,6 @@ import {
   VNode,
   VNodeChildrenArrayContents
 } from 'vue';
-import { Channel } from '@horizon/core/fchat';
 import { Score } from '@horizon/core/learn/matcher';
 import { BBCodeView } from '@horizon/client/bbcode/view';
 import { formatTime } from '@horizon/client/lib/common';
@@ -310,7 +309,7 @@ export default Vue.extend({
 
     if (isModern) {
       if (modernInner && modernInner.children) {
-        let messagePrefix = '';
+        let messagePrefix: VNode | string = '';
         switch (message.type) {
           case Conversation.Message.Type.Action:
             messagePrefix = createElement('i', {
@@ -370,7 +369,10 @@ export default Vue.extend({
     return node;
   },
   props: {
-    message: { required: true as const },
+    message: {
+      type: Object as () => Conversation.Message,
+      required: true as const
+    },
     classes: {},
     channel: {},
     logs: {},

@@ -829,7 +829,7 @@
                     @click="openLogDir()"
                     :title="
                       l('platform.open', {
-                        name: l(`platform.fileExplorer.${platform}`)
+                        name: fileExplorerName
                       })
                     "
                   >
@@ -845,12 +845,8 @@
               </div>
               <div id="logDirNote" class="form-text text-muted">
                 <a
-                  href="#"
-                  @click="
-                    externalUrlHandler(
-                      `https://horizn.moe/docs/guides/backup.html`
-                    )
-                  "
+                  href="https://horizn.moe/docs/guides/backup.html"
+                  target="_blank"
                   ><localized-text k="settings.logDir.guide">
                     <template #icon>
                       <i class="fa-solid fa-arrow-up-right-from-square"></i>
@@ -1224,12 +1220,8 @@
 
                 <a
                   class="fa-solid fa-arrow-up-right-from-square"
-                  href="#"
-                  @click="
-                    externalUrlHandler(
-                      'https://support.apple.com/guide/terminal/execute-commands-and-run-tools-apdb66b5242-0d18-49fc-9c47-a2498b7c91d5/mac'
-                    )
-                  "
+                  href="https://support.apple.com/guide/terminal/execute-commands-and-run-tools-apdb66b5242-0d18-49fc-9c47-a2498b7c91d5/mac"
+                  target="_blank"
                 ></a>
                 <p>
                   <span>
@@ -1313,7 +1305,7 @@
                   id="customCss"
                   v-model="generalSettings.horizonCustomCss"
                   :disabled="!generalSettings.horizonCustomCssEnabled"
-                  :rows="countLines(generalSettings.horizonCustomCss || 0) + 3"
+                  :rows="countLines(generalSettings.horizonCustomCss || '') + 3"
                   @keydown.tab.prevent="handleTab"
                 ></textarea>
                 <small class="form-text text-warning">{{
@@ -1401,7 +1393,6 @@
             <settings-override
               :label="l('settings.horizonUseColorPicker')"
               :globalValue="settings.horizonUseColorPicker"
-              :description="settings.horizonUseColorPicker.note"
               :overrideValue="characterOverrides.horizonUseColorPicker"
               :usingGlobal="isUsingGlobal()"
               name="horizonUseColorPicker"
@@ -2079,7 +2070,7 @@
                   keyField="name"
                   :resetKey="hiddenFilter"
                 >
-                  <template slot-scope="{ item: entry }">
+                  <template v-slot="{ item: entry }">
                     <div>
                       <span
                         class="fa fa-times"
@@ -2691,10 +2682,20 @@
       };
     },
     computed: {
+      fileExplorerName(): string {
+        switch (this.platform) {
+          case 'windows':
+            return l('platform.fileExplorer.win32');
+          case 'macos':
+            return l('platform.fileExplorer.darwin');
+          default:
+            return l('platform.fileExplorer.linux');
+        }
+      },
       highContrastMatcherLocked(): boolean {
-        const mode = this.generalSettings.horizonColorblindMode;
+        const mode = this.generalSettings?.horizonColorblindMode;
         return (
-          !!this.generalSettings.horizonHighContrast ||
+          !!this.generalSettings?.horizonHighContrast ||
           (mode !== undefined && mode !== 'none')
         );
       },
@@ -3237,6 +3238,23 @@
         document.body.appendChild(audio);
         this.soundPreviewAudio = audio;
         audio.play().catch(error => console.warn('Preview play failed', error));
+      },
+      handleTab(e: KeyboardEvent): void {
+        if (!this.generalSettings) return;
+
+        const target = e.target as HTMLTextAreaElement;
+        const start = target.selectionStart;
+        const end = target.selectionEnd;
+
+        // Get the current value and insert tab at cursor position
+        const value = target.value;
+        this.generalSettings.horizonCustomCss =
+          value.substring(0, start) + '\t' + value.substring(end);
+
+        // Move cursor after tab
+        this.$nextTick(() => {
+          target.selectionStart = target.selectionEnd = start + 1;
+        });
       },
       countLines(text: string): number {
         let pointer = 0;

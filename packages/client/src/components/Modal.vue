@@ -108,14 +108,14 @@
   type Modal = InstanceType<typeof Modal>;
   const Modal = Vue.extend({
     props: {
-      action: { default: '' },
+      action: { type: String, default: '' },
       dialogClass: {},
       buttons: { default: true },
       buttonClass: { default: () => ({ 'btn-primary': true }) },
-      disabled: {},
+      disabled: { type: Boolean },
       showCancel: { default: true },
-      cancelText: { default: '' },
-      buttonText: {},
+      cancelText: { type: String, default: '' },
+      buttonText: { type: String },
       iconClass: {}
     },
     data() {

@@ -298,7 +298,7 @@
 
       previewType: {
         type: String as () => ProfileViewerGalleryType,
-        default: 'thumbnail'
+        default: 'thumbnail' as ProfileViewerGalleryType
       },
       animatedThumbs: { type: Boolean, default: false }
     },

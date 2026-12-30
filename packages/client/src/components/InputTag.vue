@@ -74,7 +74,8 @@
        * for Backspace even when the field is empty, whatever key code the
        * keyboard sends.
        */
-      onBeforeInput(e: InputEvent): void {
+      onBeforeInput(event: Event): void {
+        const e = event as InputEvent;
         if (
           e.inputType === 'deleteContentBackward' &&
           !e.isComposing &&
@@ -83,8 +84,9 @@
         )
           this.$emit('input', this.value.slice(0, -1));
       },
-      onTextInput(e: InputEvent): void {
-        if (!this.composing && !e.isComposing) this.addTags(false);
+      onTextInput(e: Event): void {
+        if (!this.composing && !(e as InputEvent).isComposing)
+          this.addTags(false);
       },
       onCompositionEnd(): void {
         this.composing = false;

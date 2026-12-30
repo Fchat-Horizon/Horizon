@@ -21,13 +21,16 @@ export interface PreviewManagerHelper {
 }
 
 export class PreviewManager {
-  private parent: ImagePreview;
+  private parent: InstanceType<typeof ImagePreview>;
 
   private helpers: PreviewManagerHelper[];
 
   private debugMode = false;
 
-  constructor(parent: ImagePreview, helperInstances: ImagePreviewHelper[]) {
+  constructor(
+    parent: InstanceType<typeof ImagePreview>,
+    helperInstances: ImagePreviewHelper[]
+  ) {
     this.parent = parent;
     this.helpers = _.map(helperInstances, helper => ({
       helper,

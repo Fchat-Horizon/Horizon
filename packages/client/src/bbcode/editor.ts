@@ -1,8 +1,9 @@
 import Vue from 'vue';
 import { Keys } from '@horizon/core/keys';
+import { LocaleKey } from '../lib/localize';
 
 export interface EditorButton {
-  titleKey: string;
+  titleKey: LocaleKey;
   tag: string;
   icon: string;
   key?: Keys;

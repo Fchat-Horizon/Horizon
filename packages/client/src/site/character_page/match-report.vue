@@ -28,8 +28,7 @@
 
         <ul>
           <li
-            v-for="score in getScores(characterMatch.you)"
-            v-if="shouldShowScore(score)"
+            v-for="score in getVisibleScores(characterMatch.you)"
             :class="getScoreClass(score)"
             v-html="score.description"
           ></li>
@@ -52,8 +51,7 @@
 
         <ul>
           <li
-            v-for="score in getScores(characterMatch.them)"
-            v-if="shouldShowScore(score)"
+            v-for="score in getVisibleScores(characterMatch.them)"
             :class="getScoreClass(score)"
             v-html="score.description"
           ></li>
@@ -115,6 +113,10 @@
 
   const getScores = (result: MatchResult): Score[] => {
     return _.map(result.scores, (s: Score) => s);
+  };
+
+  const getVisibleScores = (result: MatchResult): Score[] => {
+    return getScores(result).filter(shouldShowScore);
   };
 
   const getSpeciesStr = (m: MatchResult): string => {
