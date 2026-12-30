@@ -427,10 +427,24 @@
           v-if="showSendAdsSwitcher"
           style="position: relative; z-index: 10; margin-right: 5px"
         >
-          <li class="nav-item" v-if="conversation.channel.mode === 'both'">
+          <!--
+        We only need to run this check in the v-if, since the element will not render otherwise.
+        That means this ugly casting is safe technically. (Even if we can't guarantee isChannel()'s implementation from this component :^) )
+        -->
+          <li
+            class="nav-item"
+            v-if="
+              isChannel(conversation) &&
+              (conversation as Conversation.ChannelConversation).channel
+                .mode === 'both'
+            "
+          >
             <a
               href="#"
-              :class="{ active: !conversation.isSendingAds }"
+              :class="{
+                active: !(conversation as Conversation.ChannelConversation)
+                  .isSendingAds
+              }"
               class="nav-link"
               @click.prevent="setSendingAds(false)"
               >{{ l('channel.mode.chat') }}</a
@@ -439,7 +453,10 @@
           <li class="nav-item">
             <a
               href="#"
-              :class="{ active: conversation.isSendingAds }"
+              :class="{
+                active: (conversation as Conversation.ChannelConversation)
+                  .isSendingAds
+              }"
               class="nav-link"
               @click.prevent="setSendingAds(true)"
               >{{ adsMode }}</a
