@@ -424,7 +424,7 @@
         </div>
         <ul
           class="nav nav-pills send-ads-switcher"
-          v-if="showSendAdsSwitcher"
+          v-if="isChannel(conversation) && showSendAdsSwitcher"
           style="position: relative; z-index: 10; margin-right: 5px"
         >
           <!--
