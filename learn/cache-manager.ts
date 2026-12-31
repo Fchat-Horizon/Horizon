@@ -25,12 +25,10 @@ import { Character } from '../fchat/interfaces';
 import { emptyMap } from '../fchat/common';
 import Bluebird from 'bluebird';
 import ChatMessage = Conversation.ChatMessage;
-import { GeneralSettings } from '../electron/common';
+import { GeneralSettings } from '../chat/general-settings';
 import { Gender } from './matcher-types';
 import { WorkerStore } from './store/worker';
 import { PermanentIndexedStore } from './store/types';
-import * as path from 'path';
-// import * as electron from 'electron';
 
 import log from 'electron-log';
 import { testSmartFilterForPrivateMessage } from '../chat/conversations'; //tslint:disable-line:match-default-export-name
@@ -332,7 +330,9 @@ export class CacheManager {
     await this.stop();
 
     this.profileStore = await WorkerStore.open(
-      path.join(/*electron.remote.app.getAppPath(),*/ 'storeWorkerEndpoint.js')
+      //This might have been used at some point, but for now we don't care.
+      //path.join(/*electron.remote.app.getAppPath(),*/ 'storeWorkerEndpoint.js')
+      'storeWorkerEndpoint.js'
     ); // await IndexedStore.open();
 
     this.profileCache.setStore(this.profileStore);

@@ -30,11 +30,7 @@
   "components/Modal.vue": ["global:process.platform"],
   "fchat/connection.ts": ["module:electron-log"],
   "helpers/dialog.ts": ["module:@electron/remote"],
-  "learn/cache-manager.ts": [
-    "local:electron/common",
-    "module:electron-log",
-    "module:path"
-  ],
+  "learn/cache-manager.ts": ["module:electron-log"],
   "learn/conversation-draft-cache.ts": ["local:electron/filesystem"],
   "learn/dictionary/WordDefinition.vue": [
     "module:electron-log",
