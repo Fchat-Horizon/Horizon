@@ -594,6 +594,7 @@
   "profile.guestbook.unableLoad": "Unable to load guestbook posts.",
   "profile.guestbook.unablePost": "Unable to post new guestbook post.",
   "profile.guestbook.unapprovedOnly": "Unapproved only:",
+  "profile.images.all": "All images",
   "profile.images.loading": "Loading images.",
   "profile.images.none": "No images.",
   "profile.images.unableRefresh": "Unable to refresh images.",

@@ -27,6 +27,7 @@ export interface CharacterImageNew {
   description: string;
   hash: string;
   sort_order: number | null;
+  gallery_id?: number | null;
 }
 
 export interface CharacterImageOld {
@@ -38,6 +39,13 @@ export interface CharacterImageOld {
   description: string;
   sort_order: number | null;
   url: string;
+  gallery_id?: number | null;
+}
+
+export interface CharacterGallery {
+  gallery_id: number;
+  name: string;
+  count: number;
 }
 
 export type InfotagType = 'number' | 'text' | 'list';

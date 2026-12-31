@@ -8,7 +8,11 @@ import {
 } from '@horizon/client/site/character_page/interfaces';
 import { CharacterAnalysis } from '@horizon/core/learn/matcher';
 import { PermanentIndexedStore, ProfileRecord } from './types';
-import { CharacterImage, SimpleCharacter } from '@horizon/core/interfaces';
+import {
+  CharacterGallery,
+  CharacterImage,
+  SimpleCharacter
+} from '@horizon/core/interfaces';
 
 async function promisifyRequest<T>(req: IDBRequest): Promise<T> {
   return new Promise<T>((resolve, reject) => {
@@ -134,6 +138,7 @@ export class IndexedStore implements PermanentIndexedStore {
       lastMetaFetched: null,
       guestbook: null,
       images: null,
+      galleries: null,
       friends: null,
       groups: null
 
@@ -157,6 +162,7 @@ export class IndexedStore implements PermanentIndexedStore {
             'lastMetaFetched',
             'guestbook',
             'images',
+            'galleries',
             'friends',
             'groups'
           ])
@@ -210,6 +216,7 @@ export class IndexedStore implements PermanentIndexedStore {
   async updateProfileMeta(
     name: string,
     images: CharacterImage[] | null,
+    galleries: CharacterGallery[] | null,
     guestbook: Guestbook | null,
     friends: SimpleCharacter[] | null,
     groups: CharacterGroup[] | null
@@ -228,7 +235,8 @@ export class IndexedStore implements PermanentIndexedStore {
       guestbook,
       friends,
       groups,
-      images
+      images,
+      galleries
     };
 
     const tx = this.db.transaction(IndexedStore.STORE_NAME, 'readwrite');

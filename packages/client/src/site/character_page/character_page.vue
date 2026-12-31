@@ -125,69 +125,75 @@
                   ></character-infotags>
                 </div>
                 <div role="tabpanel" v-show="tab === '2'">
-                  <div
-                    v-if="!loading"
-                    class="btn-group image-gallery-selector"
-                    role="group"
-                    :aria-label="l('settings.profileViewerGalleryType')"
-                  >
-                    <input
-                      type="radio"
-                      class="btn-check"
-                      name="btnradio"
-                      id="btnRadioCarousel"
-                      autocomplete="off"
-                      :checked="previewType === 'thumbnail'"
-                    />
-                    <label
-                      class="btn btn-sm btn-outline-primary"
-                      for="btnRadioCarousel"
-                      @click="updateGalleryType('thumbnail')"
-                      :title="l('settings.profileViewerGalleryType.thumbnail')"
-                      ><i
-                        class="fa-solid fa-up-right-and-down-left-from-center"
-                      ></i>
-                    </label>
-                    <input
-                      type="radio"
-                      class="btn-check"
-                      name="btnradio"
-                      id="btnRadioHover"
-                      autocomplete="off"
-                      :checked="previewType === 'hover'"
-                    />
-                    <label
-                      class="btn btn-sm btn-outline-primary"
-                      for="btnRadioHover"
-                      @click="updateGalleryType('hover')"
-                      :title="l('settings.profileViewerGalleryType.hover')"
-                    >
-                      <i class="fa-solid fa-picture-in-picture"></i>
-                    </label>
-                    <input
-                      type="radio"
-                      class="btn-check"
-                      name="btnradio"
-                      id="btnRadioFull"
-                      autocomplete="off"
-                      :checked="previewType === 'full'"
-                    />
-                    <label
-                      class="btn btn-sm btn-outline-primary"
-                      for="btnRadioFull"
-                      @click="updateGalleryType('full')"
-                      :title="l('settings.profileViewerGalleryType.full')"
-                    >
-                      <i class="fa-solid fa-images"></i>
-                    </label>
-                  </div>
                   <character-images
                     :character="character"
                     ref="tab2"
                     :previewType="previewType"
                     :animated-thumbs="animatedThumbs"
                     :injected-images="images"
-                  ></character-images>
+                    :injected-galleries="galleries"
+                  >
+                    <template #controls>
+                      <div
+                        v-if="!loading"
+                        class="btn-group image-gallery-selector"
+                        role="group"
+                        :aria-label="l('settings.profileViewerGalleryType')"
+                      >
+                        <input
+                          type="radio"
+                          class="btn-check"
+                          name="btnradio"
+                          id="btnRadioCarousel"
+                          autocomplete="off"
+                          :checked="previewType === 'thumbnail'"
+                        />
+                        <label
+                          class="btn btn-sm btn-outline-primary"
+                          for="btnRadioCarousel"
+                          @click="updateGalleryType('thumbnail')"
+                          :title="
+                            l('settings.profileViewerGalleryType.thumbnail')
+                          "
+                          ><i
+                            class="fa-solid fa-up-right-and-down-left-from-center"
+                          ></i>
+                        </label>
+                        <input
+                          type="radio"
+                          class="btn-check"
+                          name="btnradio"
+                          id="btnRadioHover"
+                          autocomplete="off"
+                          :checked="previewType === 'hover'"
+                        />
+                        <label
+                          class="btn btn-sm btn-outline-primary"
+                          for="btnRadioHover"
+                          @click="updateGalleryType('hover')"
+                          :title="l('settings.profileViewerGalleryType.hover')"
+                        >
+                          <i class="fa-solid fa-picture-in-picture"></i>
+                        </label>
+                        <input
+                          type="radio"
+                          class="btn-check"
+                          name="btnradio"
+                          id="btnRadioFull"
+                          autocomplete="off"
+                          :checked="previewType === 'full'"
+                        />
+                        <label
+                          class="btn btn-sm btn-outline-primary"
+                          for="btnRadioFull"
+                          @click="updateGalleryType('full')"
+                          :title="l('settings.profileViewerGalleryType.full')"
+                        >
+                          <i class="fa-solid fa-images"></i>
+                        </label>
+                      </div>
+                    </template>
+                  </character-images>
                 </div>
                 <div
                   v-if="character.settings.guestbook"
@@ -262,7 +268,11 @@
   import { MatchReport } from '@horizon/core/learn/matcher';
   import MatchReportView from './match-report.vue';
   import ProfileAnalysis from '@horizon/client/learn/recommend/ProfileAnalysis.vue';
-  import { CharacterImage, SimpleCharacter } from '@horizon/core/interfaces';
+  import {
+    CharacterGallery,
+    CharacterImage,
+    SimpleCharacter
+  } from '@horizon/core/interfaces';
   import l from '@horizon/client/lib/localize';
   import { ProfileViewerGalleryType } from '../utils';
 
@@ -315,6 +325,7 @@
         friends: null as SimpleCharacter[] | null,
         groups: null as CharacterGroup[] | null,
         images: null as CharacterImage[] | null,
+        galleries: null as CharacterGallery[] | null,
         l: l,
         selfCharacter: undefined as Character | undefined,
         characterMatch: undefined as MatchReport | undefined
@@ -509,20 +520,23 @@
         try {
           if (!this.character) {
             this.images = null;
+            this.galleries = null;
             return;
           }
 
-          const fetchedImages = await methods.imagesGet(
+          const { images, galleries } = await methods.imagesGet(
             this.character.character.id
           );
 
           if (this.name !== expectedName) return;
 
-          this.images = fetchedImages;
+          this.images = images;
+          this.galleries = galleries;
         } catch (err) {
           if (this.name !== expectedName) return;
           console.error('Update images', err);
           this.images = null;
+          this.galleries = null;
         }
       },
       async updateMeta(name: string): Promise<void> {
@@ -540,7 +554,8 @@
           groups: this.groups,
           friends: this.friends,
           guestbook: this.guestbook,
-          images: this.images
+          images: this.images,
+          galleries: this.galleries
         });
       },
       memo(memo: { id: number; memo: string | null }): void {
@@ -580,6 +595,7 @@
         this.groups = null;
         this.guestbook = null;
         this.images = null;
+        this.galleries = null;
 
         if (!this.name) {
           return;
@@ -606,6 +622,7 @@
           this.friends = cache.meta.friends;
           this.groups = cache.meta.groups;
           this.images = cache.meta.images;
+          this.galleries = cache.meta.galleries;
         }
 
         if (
@@ -613,6 +630,8 @@
           !skipCache &&
           cache.meta &&
           cache.meta.lastMetaFetched &&
+          // * profiles cached before gallery tabs existed don't have these, so grab them again
+          cache.meta.galleries &&
           Date.now() - cache.meta.lastMetaFetched.getTime() <
             CHARACTER_META_CACHE_EXPIRE
         ) {

@@ -21,13 +21,18 @@ import {
 import { AsyncCache } from './async-cache';
 import { Matcher, MatchReport } from '@horizon/core/learn/matcher';
 import { PermanentIndexedStore } from './store/types';
-import { CharacterImage, SimpleCharacter } from '@horizon/core/interfaces';
+import {
+  CharacterGallery,
+  CharacterImage,
+  SimpleCharacter
+} from '@horizon/core/interfaces';
 import { Scoring } from '@horizon/core/learn/matcher-types';
 import { matchesSmartFilters } from '@horizon/core/learn/filter/smart-filter';
 import log from '@horizon/core/log';
 
 export interface MetaRecord {
   images: CharacterImage[] | null;
+  galleries: CharacterGallery[] | null;
   groups: CharacterGroup[] | null;
   friends: SimpleCharacter[] | null;
   guestbook: Guestbook | null;
@@ -138,6 +143,9 @@ export class ProfileCache extends AsyncCache<CharacterCacheRecord> {
     if (record.meta) {
       if (record.meta.images) {
         (record.meta as any).images = null;
+      }
+      if (record.meta.galleries) {
+        (record.meta as any).galleries = null;
       }
       if (record.meta.groups) {
         (record.meta as any).groups = null;
@@ -260,6 +268,7 @@ export class ProfileCache extends AsyncCache<CharacterCacheRecord> {
       groups: pd.groups,
       friends: pd.friends,
       images: pd.images,
+      galleries: pd.galleries,
       guestbook: pd.guestbook
     };
 
@@ -358,6 +367,7 @@ export class ProfileCache extends AsyncCache<CharacterCacheRecord> {
       await this.store.updateProfileMeta(
         name,
         meta.images,
+        meta.galleries,
         meta.guestbook,
         meta.friends,
         meta.groups

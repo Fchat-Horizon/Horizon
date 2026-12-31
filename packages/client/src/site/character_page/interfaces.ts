@@ -1,5 +1,6 @@
 import {
   Character as CharacterInfo,
+  CharacterGallery,
   CharacterImage,
   CharacterSettings,
   KinkChoice,
@@ -91,7 +92,7 @@ export interface StoreMethods {
 
   hasPermission?(permission: string): boolean;
 
-  imagesGet(id: number): Promise<CharacterImage[]>;
+  imagesGet(id: number): Promise<CharacterImages>;
   imageUrl(image: CharacterImage): string;
   imageThumbUrl(image: CharacterImage): string;
 
@@ -143,6 +144,11 @@ export interface CharacterGroup {
   myPermissions: GroupPermissions;
   character: SimpleCharacter;
   owner: boolean;
+}
+
+export interface CharacterImages {
+  images: CharacterImage[];
+  galleries: CharacterGallery[];
 }
 
 export interface CharacterMemo {

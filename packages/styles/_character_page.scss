@@ -232,6 +232,40 @@
 }
 
 // Character Images
+.gallery-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.gallery-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  min-width: 0;
+}
+
+.gallery-tab {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+
+  &:not(.btn-primary) {
+    color: var(--bs-body-color);
+    border-color: var(--bs-border-color);
+
+    &:hover {
+      background-color: var(--bs-secondary-bg);
+    }
+  }
+}
+
+.gallery-tab-count {
+  margin-left: 0.25rem;
+  font-size: 0.85em;
+  opacity: 0.7;
+}
+
 .character-images {
   &.thumbnails {
     display: flex;
@@ -269,8 +303,8 @@
 }
 
 .image-gallery-selector {
-  width: 100%;
-  justify-content: flex-end;
+  flex-shrink: 0;
+  margin-left: auto;
   .btn,
   .btn-check {
     flex-grow: 0;

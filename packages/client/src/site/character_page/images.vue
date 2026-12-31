@@ -1,243 +1,268 @@
 <template>
-  <!--    <div class="character-images row">-->
-  <div
-    class="character-images"
-    :class="
-      previewType === 'thumbnail' || previewType === 'hover' ? 'thumbnails' : ''
-    "
-  >
-    <div v-show="loading && images.length === 0" class="w-100 alert alert-info">
-      {{ l('profile.images.loading') }}
-    </div>
-    <template v-if="!loading">
-      <template v-if="previewType === 'thumbnail' || previewType === 'hover'">
-        <div
-          v-for="image in images"
-          :key="image.id"
-          class="character-image-thumb-wrapper"
+  <div>
+    <div class="gallery-header">
+      <div v-if="!loading && tabs.length" class="gallery-tabs">
+        <button
+          v-for="gallery in tabs"
+          :key="gallery.gallery_id"
+          type="button"
+          class="btn btn-sm gallery-tab"
+          :class="{ 'btn-primary': gallery === activeGallery }"
+          :aria-pressed="gallery === activeGallery ? 'true' : 'false'"
+          @click="selectedGalleryId = gallery.gallery_id"
         >
-          <template v-if="previewType === 'thumbnail'">
-            <a
-              @click="handleImageClick($event, image)"
-              target="_blank"
-              :href="imageUrl(image)"
-              :title="image.description"
-            >
-              <img :src="thumbUrl(image)" class="img-thumbnail expandable" />
-            </a>
-          </template>
-          <template v-else>
-            <a
-              :href="imageUrl(image)"
-              target="_blank"
-              :title="image.description"
-              @mouseover.prevent="showHoverPreview(image)"
-              @mouseenter.prevent="showHoverPreview(image)"
-              @mouseleave.prevent="hideHoverPreview(image)"
-              @click.middle.prevent.stop="toggleStickyness()"
-            >
-              <img :src="thumbUrl(image)" class="img-thumbnail" />
-            </a>
-          </template>
-        </div>
-      </template>
-
-      <template v-else>
-        <div
-          v-for="image in images"
-          :key="image.id"
-          class="character-image-wrapper"
-        >
-          <a :href="imageUrl(image)" target="_blank">
-            <img :src="imageUrl(image)" class="character-image" />
-          </a>
-          <div class="image-description" v-if="!!image.description">
-            {{ image.description }}
-          </div>
-        </div>
-      </template>
-    </template>
-    <div v-if="!loading && !images.length" class="alert alert-info w-100">
-      {{ l('profile.images.none') }}
+          {{ gallery.name }}
+          <span class="gallery-tab-count">{{ gallery.count }}</span>
+        </button>
+      </div>
+      <slot name="controls"></slot>
     </div>
     <div
-      class="image-preview"
-      v-if="previewImage !== undefined"
-      @click="handlePreviewClick($event)"
+      class="character-images"
+      :class="
+        previewType === 'thumbnail' || previewType === 'hover'
+          ? 'thumbnails'
+          : ''
+      "
     >
       <div
-        class="image-preview-scroll-area"
-        ref="previewScrollArea"
-        :class="isPanning ? 'is-panning' : ''"
-        @pointerdown="startPreviewPan"
-        @pointermove="movePreviewPan"
-        @pointerup="endPreviewPan"
-        @pointercancel="cancelPreviewPan"
-        @lostpointercapture="cancelPreviewPan"
+        v-show="loading && images.length === 0"
+        class="w-100 alert alert-info"
       >
-        <div class="image-preview-stage">
-          <a
-            :href="imageUrl(previewImage)"
-            target="_blank"
-            class="image-preview-link"
-            @dragstart.prevent
-            :style="getPreviewLinkStyle()"
+        {{ l('profile.images.loading') }}
+      </div>
+      <template v-if="!loading">
+        <template v-if="previewType === 'thumbnail' || previewType === 'hover'">
+          <div
+            v-for="image in images"
+            :key="image.id"
+            class="character-image-thumb-wrapper"
           >
-            <div
-              v-if="previewLoading"
-              class="position-fixed top-50 start-50 spinner-border text-dark"
-              role="status"
-              aria-label="Loading"
-            ></div>
+            <template v-if="previewType === 'thumbnail'">
+              <a
+                @click="handleImageClick($event, image)"
+                target="_blank"
+                :href="imageUrl(image)"
+                :title="image.description"
+              >
+                <img :src="thumbUrl(image)" class="img-thumbnail expandable" />
+              </a>
+            </template>
+            <template v-else>
+              <a
+                :href="imageUrl(image)"
+                target="_blank"
+                :title="image.description"
+                @mouseover.prevent="showHoverPreview(image)"
+                @mouseenter.prevent="showHoverPreview(image)"
+                @mouseleave.prevent="hideHoverPreview(image)"
+                @click.middle.prevent.stop="toggleStickyness()"
+              >
+                <img :src="thumbUrl(image)" class="img-thumbnail" />
+              </a>
+            </template>
+          </div>
+        </template>
 
-            <img
-              v-if="previewLoading"
-              class="blurred"
-              :src="thumbUrl(previewImage)"
-              draggable="false"
-            />
-
-            <img
-              v-if="!previewLoading && previewSrc"
-              :src="previewSrc"
-              @load="onPreviewLoad"
-              @error="onPreviewError"
-              draggable="false"
-            />
-          </a>
-        </div>
+        <template v-else>
+          <div
+            v-for="image in images"
+            :key="image.id"
+            class="character-image-wrapper"
+          >
+            <a :href="imageUrl(image)" target="_blank">
+              <img :src="imageUrl(image)" class="character-image" />
+            </a>
+            <div class="image-description" v-if="!!image.description">
+              {{ image.description }}
+            </div>
+          </div>
+        </template>
+      </template>
+      <div v-if="!loading && !images.length" class="alert alert-info w-100">
+        {{ l('profile.images.none') }}
       </div>
       <div
-        class="image-preview-buttons-container d-flex flex-grow-1"
-        v-if="images.length > 1"
+        class="image-preview"
+        v-if="previewImage !== undefined"
+        @click="handlePreviewClick($event)"
       >
         <div
-          class="preview-buttons-left preview-buttons"
-          @click.stop="previewPrev()"
-          role="button"
-          :title="l('action.backForward.previous')"
+          class="image-preview-scroll-area"
+          ref="previewScrollArea"
+          :class="isPanning ? 'is-panning' : ''"
+          @pointerdown="startPreviewPan"
+          @pointermove="movePreviewPan"
+          @pointerup="endPreviewPan"
+          @pointercancel="cancelPreviewPan"
+          @lostpointercapture="cancelPreviewPan"
         >
-          <i class="fa-solid fa-arrow-left preview-arrow"></i>
-        </div>
-        <div class="preview-buttons-spacer flex-grow-1"></div>
-        <div
-          class="preview-buttons-right preview-buttons"
-          @click.stop="previewNext()"
-          role="button"
-          :title="l('action.backForward.next')"
-        >
-          <i class="fa-solid fa-arrow-right preview-arrow"></i>
-        </div>
-      </div>
-      <div class="image-preview-close-outer">
-        <button
-          class="btn btn-close preview-close"
-          @click="hidePreview()"
-        ></button>
-      </div>
-      <div class="image-preview-info-outer d-flex align-items-end">
-        <div
-          class="image-preview-info d-flex flex-grow-1"
-          @click.stop
-          :class="forceShowInfo ? 'force-show-info' : ''"
-        >
-          <p class="info-description">
-            <span v-if="previewImage.description">
-              {{ previewImage.description }}
-            </span>
-            <i v-else> {{ l('profile.noDescription') }} </i>
-          </p>
+          <div class="image-preview-stage">
+            <a
+              :href="imageUrl(previewImage)"
+              target="_blank"
+              class="image-preview-link"
+              @dragstart.prevent
+              :style="getPreviewLinkStyle()"
+            >
+              <div
+                v-if="previewLoading"
+                class="position-fixed top-50 start-50 spinner-border text-dark"
+                role="status"
+                aria-label="Loading"
+              ></div>
 
-          <div class="d-flex info-buttons flex-wrap">
-            <div class="input-group w-auto buttons-numbers">
-              <span
-                class="image-preview-numbers input-group-text bg-body-tertiary font-monospace"
-                v-if="images.length > 1"
-              >
-                {{ `${images.indexOf(previewImage) + 1}/${images.length}` }}
+              <img
+                v-if="previewLoading"
+                class="blurred"
+                :src="thumbUrl(previewImage)"
+                draggable="false"
+              />
+
+              <img
+                v-if="!previewLoading && previewSrc"
+                :src="previewSrc"
+                @load="onPreviewLoad"
+                @error="onPreviewError"
+                draggable="false"
+              />
+            </a>
+          </div>
+        </div>
+        <div
+          class="image-preview-buttons-container d-flex flex-grow-1"
+          v-if="images.length > 1"
+        >
+          <div
+            class="preview-buttons-left preview-buttons"
+            @click.stop="previewPrev()"
+            role="button"
+            :title="l('action.backForward.previous')"
+          >
+            <i class="fa-solid fa-arrow-left preview-arrow"></i>
+          </div>
+          <div class="preview-buttons-spacer flex-grow-1"></div>
+          <div
+            class="preview-buttons-right preview-buttons"
+            @click.stop="previewNext()"
+            role="button"
+            :title="l('action.backForward.next')"
+          >
+            <i class="fa-solid fa-arrow-right preview-arrow"></i>
+          </div>
+        </div>
+        <div class="image-preview-close-outer">
+          <button
+            class="btn btn-close preview-close"
+            @click="hidePreview()"
+          ></button>
+        </div>
+        <div class="image-preview-info-outer d-flex align-items-end">
+          <div
+            class="image-preview-info d-flex flex-grow-1"
+            @click.stop
+            :class="forceShowInfo ? 'force-show-info' : ''"
+          >
+            <p class="info-description">
+              <span v-if="previewImage.description">
+                {{ previewImage.description }}
               </span>
-              <a
-                :href="imageUrl(previewImage)"
-                class="btn btn-outline-secondary"
-                :title="l('action.openBrowser')"
-              >
-                <i class="fa-solid fa-fw fa-arrow-up-right-from-square"></i>
-              </a>
-              <button
-                type="button"
-                class="btn"
-                :class="copySuccess ? 'btn-success' : 'btn-outline-primary'"
-                @click.stop="copyImageLink(previewImage)"
-                :title="
-                  copySuccess ? l('action.copy.success') : l('action.copyLink')
-                "
-              >
-                <i
-                  class="fa-fw"
-                  :class="
-                    copySuccess ? 'fa-check fa-solid' : 'fa-regular fa-copy'
-                  "
-                ></i>
-              </button>
-            </div>
-            <div class="input-group w-auto zoom-controls">
-              <button
-                class="btn btn-outline-secondary zoom-btn out"
-                type="button"
-                @click="zoomOutClicked"
-                :disabled="zoomLevel <= getZoomMin()"
-                :title="l('action.zoom.out')"
-              >
-                <i class="fa-solid fa-magnifying-glass-minus"></i>
-              </button>
+              <i v-else> {{ l('profile.noDescription') }} </i>
+            </p>
 
-              <label
-                class="input-group-text bg-body-tertiary zoom-number font-monospace placeholder-glow"
-              >
-                <span v-if="previewLoading" class="placeholder w-100"></span>
-                <span v-else>{{ `${displayedZoomPercent()}%` }}</span>
-              </label>
-              <label
-                class="input-group-text bg-body-tertiary zoom-range-container placeholder-glow"
-              >
+            <div class="d-flex info-buttons flex-wrap">
+              <div class="input-group w-auto buttons-numbers">
                 <span
-                  v-if="previewLoading"
-                  class="placeholder zoom-range-placeholder"
-                ></span>
-                <input
-                  type="range"
-                  class="form-range zoom-range"
-                  :class="previewLoading ? 'invisible' : ''"
-                  :min="getZoomMin()"
-                  :max="getZoomMax()"
-                  v-model.number="zoomLevel"
-              /></label>
+                  class="image-preview-numbers input-group-text bg-body-tertiary font-monospace"
+                  v-if="images.length > 1"
+                >
+                  {{ `${images.indexOf(previewImage) + 1}/${images.length}` }}
+                </span>
+                <a
+                  :href="imageUrl(previewImage)"
+                  class="btn btn-outline-secondary"
+                  :title="l('action.openBrowser')"
+                >
+                  <i class="fa-solid fa-fw fa-arrow-up-right-from-square"></i>
+                </a>
+                <button
+                  type="button"
+                  class="btn"
+                  :class="copySuccess ? 'btn-success' : 'btn-outline-primary'"
+                  @click.stop="copyImageLink(previewImage)"
+                  :title="
+                    copySuccess
+                      ? l('action.copy.success')
+                      : l('action.copyLink')
+                  "
+                >
+                  <i
+                    class="fa-fw"
+                    :class="
+                      copySuccess ? 'fa-check fa-solid' : 'fa-regular fa-copy'
+                    "
+                  ></i>
+                </button>
+              </div>
+              <div class="input-group w-auto zoom-controls">
+                <button
+                  class="btn btn-outline-secondary zoom-btn out"
+                  type="button"
+                  @click="zoomOutClicked"
+                  :disabled="zoomLevel <= getZoomMin()"
+                  :title="l('action.zoom.out')"
+                >
+                  <i class="fa-solid fa-magnifying-glass-minus"></i>
+                </button>
 
-              <button
-                class="btn btn-outline-secondary zoom-btn"
-                type="button"
-                @click="zoomInClicked"
-                :disabled="zoomLevel >= getZoomMax()"
-                :title="l('action.zoom.in')"
-              >
-                <i class="fa-solid fa-magnifying-glass-plus"></i>
-              </button>
+                <label
+                  class="input-group-text bg-body-tertiary zoom-number font-monospace placeholder-glow"
+                >
+                  <span v-if="previewLoading" class="placeholder w-100"></span>
+                  <span v-else>{{ `${displayedZoomPercent()}%` }}</span>
+                </label>
+                <label
+                  class="input-group-text bg-body-tertiary zoom-range-container placeholder-glow"
+                >
+                  <span
+                    v-if="previewLoading"
+                    class="placeholder zoom-range-placeholder"
+                  ></span>
+                  <input
+                    type="range"
+                    class="form-range zoom-range"
+                    :class="previewLoading ? 'invisible' : ''"
+                    :min="getZoomMin()"
+                    :max="getZoomMax()"
+                    v-model.number="zoomLevel"
+                /></label>
+
+                <button
+                  class="btn btn-outline-secondary zoom-btn"
+                  type="button"
+                  @click="zoomInClicked"
+                  :disabled="zoomLevel >= getZoomMax()"
+                  :title="l('action.zoom.in')"
+                >
+                  <i class="fa-solid fa-magnifying-glass-plus"></i>
+                </button>
+              </div>
             </div>
           </div>
         </div>
+        <div class="modal-backdrop show"></div>
       </div>
-      <div class="modal-backdrop show"></div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
   import log from '@horizon/core/log';
-  import { onUnmounted, ref, watch } from 'vue';
-  import { CharacterImage } from '@horizon/core/interfaces';
+  import { computed, onUnmounted, ref, watch } from 'vue';
+  import { CharacterGallery, CharacterImage } from '@horizon/core/interfaces';
   import * as Utils from '../utils';
   import { methods } from './data_store';
-  import { Character } from './interfaces';
+  import { Character, CharacterImages } from './interfaces';
   import core from '@horizon/client/chat/core/core';
   import _ from 'lodash';
   import l from '@horizon/client/lib/localize';
@@ -251,6 +276,7 @@
     previewType: ProfileViewerGalleryType;
     animatedThumbs?: boolean;
     injectedImages?: CharacterImage[] | null;
+    injectedGalleries?: CharacterGallery[] | null;
   }>();
 
   /**
@@ -277,6 +303,10 @@
    * The minimum distance (in pixels) the pointer must move to be considered a pan gesture when dragging the preview image, to prevent accidental pans when trying to click.
    */
   const PAN_DRAG_THRESHOLD = 5;
+  /**
+   * Made-up gallery id for the "All images" tab, since the API doesn't send one.
+   */
+  const ALL_IMAGES_ID = -1;
 
   const shown = ref(false);
   const previewImage = ref<CharacterImage>();
@@ -292,7 +322,9 @@
   const fitPercent = ref(100);
   const forceShowInfo = ref(false);
   const copySuccess = ref(false);
-  const images = ref<CharacterImage[]>([]);
+  const allImages = ref<CharacterImage[]>([]);
+  const galleries = ref<CharacterGallery[]>([]);
+  const selectedGalleryId = ref<number>();
   const loading = ref(true);
   const error = ref('');
   const isPanning = ref(false);
@@ -304,6 +336,35 @@
   const panHasMoved = ref(false);
   const ignoreNextClick = ref(false);
 
+  const tabs = computed<CharacterGallery[]>(() =>
+    galleries.value.length > 1
+      ? [
+          ...galleries.value,
+          {
+            gallery_id: ALL_IMAGES_ID,
+            name: l('profile.images.all'),
+            count: allImages.value.length
+          }
+        ]
+      : []
+  );
+  const activeGallery = computed<CharacterGallery | undefined>(
+    () =>
+      tabs.value.find(g => g.gallery_id === selectedGalleryId.value) ??
+      tabs.value[0]
+  );
+  const images = computed(() => {
+    const id = activeGallery.value?.gallery_id;
+    return id === undefined || id === ALL_IMAGES_ID
+      ? allImages.value
+      : allImages.value.filter(i => i.gallery_id === id);
+  });
+
+  const setImages = (result: CharacterImages): void => {
+    allImages.value = result.images;
+    galleries.value = result.galleries;
+  };
+
   watch(
     () => props.character,
     () => {
@@ -311,7 +372,7 @@
 
       hidePreview();
       shown.value = false;
-      images.value = [];
+      setImages({ images: [], galleries: [] });
       loading.value = true;
       //The character prop can sometimes update while the image tab is active (ie, with automated periodic profile data refreshes).
       //This resolves the issue where images are permanently shown as 'loading' after this refresh by re-resolving the image list.
@@ -336,13 +397,16 @@
       : methods.imageThumbUrl(image);
   };
 
-  const resolveImages = (): CharacterImage[] => {
+  const resolveImages = (): CharacterImages => {
     log.debug('profile.images.sync.injected', {
       count: props.injectedImages ? props.injectedImages.length : 0
     });
 
     if (props.injectedImages && props.injectedImages.length) {
-      return props.injectedImages;
+      return {
+        images: props.injectedImages,
+        galleries: props.injectedGalleries ?? []
+      };
     }
 
     const c = core.cache.profileCache.getSync(props.character.character.name);
@@ -352,19 +416,25 @@
     });
 
     if (c && c.meta && c.meta.images) {
-      return c.meta.images;
+      return {
+        images: c.meta.images,
+        galleries: c.meta.galleries ?? []
+      };
     }
 
-    return [];
+    return { images: [], galleries: [] };
   };
 
-  const resolveImagesAsync = async (): Promise<CharacterImage[]> => {
+  const resolveImagesAsync = async (): Promise<CharacterImages> => {
     log.debug('profile.images.async.injected', {
       count: props.injectedImages ? props.injectedImages.length : 0
     });
 
     if (props.injectedImages && props.injectedImages.length) {
-      return props.injectedImages;
+      return {
+        images: props.injectedImages,
+        galleries: props.injectedGalleries ?? []
+      };
     }
 
     const c = await core.cache.profileCache.get(props.character.character.name);
@@ -374,12 +444,17 @@
     });
 
     if (c && c.meta && c.meta.images) {
-      return c.meta.images;
+      return {
+        images: c.meta.images,
+        galleries: c.meta.galleries ?? []
+      };
     }
 
     const fetchedImages = await methods.imagesGet(props.character.character.id);
 
-    log.debug('profile.images.async.api', { count: fetchedImages.length });
+    log.debug('profile.images.async.api', {
+      count: fetchedImages.images.length
+    });
 
     return fetchedImages;
   };
@@ -421,7 +496,7 @@
         shown.value = false;
         return;
       }
-      images.value = result;
+      setImages(result);
     } catch (err) {
       if (props.character.character.name !== expectedName) return;
       shown.value = false;
@@ -442,9 +517,9 @@
       return;
     }
 
-    images.value = resolveImages();
+    setImages(resolveImages());
 
-    if (images.value.length > 0) {
+    if (allImages.value.length > 0) {
       loading.value = false;
     }
 

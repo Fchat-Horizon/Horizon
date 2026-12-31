@@ -4,7 +4,11 @@ import {
   Guestbook
 } from '@horizon/client/site/character_page/interfaces';
 import { PermanentIndexedStore, ProfileRecord } from './types';
-import { CharacterImage, SimpleCharacter } from '@horizon/core/interfaces';
+import {
+  CharacterGallery,
+  CharacterImage,
+  SimpleCharacter
+} from '@horizon/core/interfaces';
 
 import { WorkerClient } from './worker/client';
 import log from '@horizon/core/log';
@@ -70,6 +74,7 @@ export class WorkerStore implements PermanentIndexedStore {
   async updateProfileMeta(
     name: string,
     images: CharacterImage[] | null,
+    galleries: CharacterGallery[] | null,
     guestbook: Guestbook | null,
     friends: SimpleCharacter[] | null,
     groups: CharacterGroup[] | null
@@ -77,6 +82,7 @@ export class WorkerStore implements PermanentIndexedStore {
     return this.workerClient.request('update-meta', {
       name,
       images,
+      galleries,
       guestbook,
       friends,
       groups

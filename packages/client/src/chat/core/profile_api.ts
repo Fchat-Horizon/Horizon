@@ -30,6 +30,7 @@ import {
 } from '@horizon/client/site/character_page/data_store';
 import {
   Character,
+  CharacterImages,
   CharacterKink,
   Friend,
   FriendRequest,
@@ -509,13 +510,14 @@ async function friendsGet(id: number): Promise<SimpleCharacter[]> {
   ).friends;
 }
 
-async function imagesGet(id: number): Promise<CharacterImage[]> {
-  return (
-    await core.connection.queryApi<{ images: CharacterImage[] }>(
-      'character-images.php',
-      { id }
-    )
-  ).images;
+async function imagesGet(id: number): Promise<CharacterImages> {
+  const { images, galleries } = await core.connection.queryApi<CharacterImages>(
+    'character-images.php',
+    {
+      id
+    }
+  );
+  return { images, galleries };
 }
 
 // if anybody has more than 100 *pages* of guestbook posts (1500+ posts), i'll be stunned

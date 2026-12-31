@@ -6,7 +6,11 @@ import {
   CharacterGroup,
   Guestbook
 } from '@horizon/client/site/character_page/interfaces';
-import { CharacterImage, SimpleCharacter } from '@horizon/core/interfaces';
+import {
+  CharacterGallery,
+  CharacterImage,
+  SimpleCharacter
+} from '@horizon/core/interfaces';
 import {
   FurryPreference,
   Gender,
@@ -37,6 +41,7 @@ export interface ProfileRecord {
   lastMetaFetched: number | null;
   guestbook: Guestbook | null;
   images: CharacterImage[] | null;
+  galleries: CharacterGallery[] | null;
   friends: SimpleCharacter[] | null;
   groups: CharacterGroup[] | null;
 }
@@ -51,6 +56,7 @@ export interface PermanentIndexedStore {
   updateProfileMeta(
     name: string,
     images: CharacterImage[] | null,
+    galleries: CharacterGallery[] | null,
     guestbook: Guestbook | null,
     friends: SimpleCharacter[] | null,
     groups: CharacterGroup[] | null

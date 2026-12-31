@@ -44,6 +44,7 @@ const generateMessageProcessor = () => {
       indexed.updateProfileMeta(
         params.name,
         params.images,
+        params.galleries,
         params.guestbook,
         params.friends,
         params.groups
