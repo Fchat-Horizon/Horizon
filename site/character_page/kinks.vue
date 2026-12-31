@@ -1,31 +1,26 @@
 <template>
   <div class="character-kinks-block">
-    <div
-      class="compare-highlight-block row justify-content-between align-items-stretch"
-    >
-      <div class="expand-custom-kinks-block col-12 col-lg-4 col-xl-2 d-flex">
-        <button
-          class="btn btn-primary form-control"
-          @click="toggleExpandedCustomKinks"
-          :disabled="loading"
-        >
-          <i
-            class="fa-solid"
-            :class="expandedCustoms ? 'fa-chevron-up' : 'fa-chevron-down'"
-          ></i>
-          {{ expandedCustoms ? l('profile.collapse') : l('profile.expand') }}
-        </button>
+    <div class="compare-highlight-block kink-toolbar">
+      <div class="kink-toolbar-search input-group">
+        <span class="input-group-text"
+          ><span class="fas fa-search"></span
+        ></span>
+        <input
+          class="form-control"
+          v-model="search"
+          :placeholder="l('filter')"
+          type="text"
+        />
       </div>
+
       <div
         v-if="shared.authenticated"
-        class="input-group quick-compare-block col-12 col-lg-6 col-xl-3 w-md-100"
+        class="kink-toolbar-compare quick-compare-block input-group"
       >
         <character-select v-model="characterToCompare"></character-select>
-
-        <!-- small filter icon merged into compare area; highlighted when active -->
         <button
           type="button"
-          class="btn"
+          class="kink-toolbar-sort btn"
           :class="
             sortByViewerPriorities ? 'btn-primary' : 'btn-outline-secondary'
           "
@@ -38,15 +33,14 @@
           "
         >
           <i
-            class="fa-solid"
+            class="fa-solid fa-fw"
             :class="`fa-${sortByViewerPriorities ? 'arrow-up-wide-short' : 'arrow-up-a-z'}`"
-            style="font-size: 1.5em"
           ></i>
         </button>
-
-        <!-- Compare / Refresh button (highlights when comparison is active) -->
         <button
-          :class="comparing ? 'btn btn-primary' : 'btn btn-outline-secondary'"
+          type="button"
+          class="btn"
+          :class="comparing ? 'btn-primary' : 'btn-outline-secondary'"
           @click="onCompareClick"
           :disabled="loading || !characterToCompare"
         >
@@ -54,30 +48,24 @@
         </button>
       </div>
 
-      <div class="col-12 col-lg-6 col-xl-2 d-flex">
-        <select v-model="highlightGroup" class="form-select">
-          <option :value="undefined">{{ l('profile.none') }}</option>
-          <option v-for="group in kinkGroups" :value="group.id" :key="group.id">
-            {{ group.name }}
-          </option>
-        </select>
-      </div>
-
-      <div class="col-12 col-lg-6 col-xl-2 d-flex">
-        <div class="input-group w-100">
-          <span class="input-group-text"
-            ><span class="fas fa-search"></span
-          ></span>
-          <input
-            class="form-control"
-            v-model="search"
-            :placeholder="l('filter')"
-            type="text"
-          />
-        </div>
-      </div>
+      <button
+        type="button"
+        class="kink-toolbar-expand btn"
+        :class="expandedCustoms ? 'btn-primary' : 'btn-outline-secondary'"
+        @click="toggleExpandedCustomKinks"
+        :disabled="loading"
+        :aria-pressed="expandedCustoms"
+      >
+        <i
+          class="fa-solid fa-fw"
+          :class="expandedCustoms ? 'fa-chevron-up' : 'fa-chevron-down'"
+        ></i>
+        <span class="kink-toolbar-expand-label">{{
+          expandedCustoms ? l('profile.collapse') : l('profile.expand')
+        }}</span>
+      </button>
     </div>
-    <div class="row mt-3" :class="{ highlighting: !!highlightGroup }">
+    <div class="row mt-3">
       <div class="col-sm-6 col-lg-3 kink-block-favorite kink-block">
         <div class="card bg-light">
           <div class="card-header border-bottom border-info">
@@ -88,7 +76,6 @@
               v-for="kink in groupedKinks['favorite']"
               :kink="kink"
               :key="kink.key"
-              :highlights="highlighting"
               :expandedCustom="expandedCustoms"
               :comparisons="comparison"
             ></kink>
@@ -105,7 +92,6 @@
               v-for="kink in groupedKinks['yes']"
               :kink="kink"
               :key="kink.key"
-              :highlights="highlighting"
               :expandedCustom="expandedCustoms"
               :comparisons="comparison"
             ></kink>
@@ -122,7 +108,6 @@
               v-for="kink in groupedKinks['maybe']"
               :kink="kink"
               :key="kink.key"
-              :highlights="highlighting"
               :expandedCustom="expandedCustoms"
               :comparisons="comparison"
             ></kink>
@@ -139,7 +124,6 @@
               v-for="kink in groupedKinks['no']"
               :kink="kink"
               :key="kink.key"
-              :highlights="highlighting"
               :expandedCustom="expandedCustoms"
               :comparisons="comparison"
             ></kink>
@@ -162,7 +146,7 @@
   } from 'vue';
   import core from '../../chat/core';
   import { kinkComparisonSwaps } from '../../learn/matcher-types';
-  import { Kink, KinkChoice, KinkGroup } from '../../interfaces';
+  import { Kink, KinkChoice } from '../../interfaces';
   import * as Utils from '../utils';
   import { methods, Store } from './data_store';
   import { Character, CharacterKink, DisplayKink } from './interfaces';
@@ -190,12 +174,10 @@
     setup(props) {
       const shared = Store;
       const characterToCompare = ref(Utils.settings.defaultCharacter);
-      const highlightGroup = ref<number | undefined>(undefined);
       const search = ref('');
       const sortByViewerPriorities = ref(false);
       const loading = ref(false);
       const comparing = ref(false);
-      const highlighting = ref<{ [key: string]: boolean }>({});
       const comparison = ref<{ [key: string]: KinkChoice }>({});
       const expandedCustoms = ref(false);
 
@@ -263,26 +245,6 @@
           loading.value = false;
         }
       };
-
-      const highlightKinks = (group: number | null): void => {
-        highlighting.value = {};
-        if (group === null) return;
-        const toAssign: { [key: string]: boolean } = {};
-        for (const kinkId in Store.shared.kinks) {
-          const kink = Store.shared.kinks[kinkId];
-          if (kink.kink_group === group) toAssign[kinkId] = true;
-        }
-        highlighting.value = toAssign;
-      };
-
-      const kinkGroups = computed((): KinkGroup[] => {
-        const groups = Store.shared.kinkGroups;
-
-        return _.sortBy(
-          _.filter(groups, g => !_.isUndefined(g)),
-          'name'
-        ) as KinkGroup[];
-      });
 
       const compareButtonText = computed((): string => {
         if (loading.value) return l('common.loading');
@@ -493,10 +455,6 @@
         }
       );
 
-      watch(highlightGroup, (group: number | undefined) => {
-        highlightKinks(group ?? null);
-      });
-
       // Auto-compare when user selects a character to compare
       watch(characterToCompare, async (val: any) => {
         if (!val) {
@@ -520,12 +478,10 @@
       return {
         shared,
         characterToCompare,
-        highlightGroup,
         search,
         sortByViewerPriorities,
         loading,
         comparing,
-        highlighting,
         comparison,
         expandedCustoms,
         l,
@@ -535,7 +491,6 @@
         clearComparison,
         onCompareClick,
         compareKinks,
-        kinkGroups,
         compareButtonText,
         groupedKinks
       };
@@ -544,37 +499,76 @@
 </script>
 
 <style scoped>
-  .compare-highlight-block > .col-12.d-flex,
-  .compare-highlight-block > .col-12 {
-    display: flex;
+  .character-kinks-block {
+    container-type: inline-size;
+  }
+
+  .kink-toolbar {
+    display: grid;
+    gap: 0.5rem;
+    /*-Oh my fucking god
+      */
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'search expand'
+      'compare compare';
     align-items: stretch;
+    margin-bottom: 0;
   }
 
-  .compare-highlight-block .d-flex > .btn,
-  .compare-highlight-block .d-flex > .form-select,
-  .compare-highlight-block .input-group > .form-control,
-  .compare-highlight-block .input-group > .input-group-text,
-  .compare-highlight-block .quick-compare-block > character-select,
-  .compare-highlight-block .quick-compare-block > button {
-    height: 100%;
+  .kink-toolbar-search {
+    grid-area: search;
+  }
+  .kink-toolbar-compare {
+    grid-area: compare;
+  }
+  .kink-toolbar-expand {
+    grid-area: expand;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    white-space: nowrap;
   }
 
-  .compare-highlight-block .input-group .input-group-text {
+  .kink-toolbar > .input-group {
+    flex-wrap: nowrap;
+    width: auto;
+  }
+
+  .kink-toolbar .input-group-text {
     display: flex;
     align-items: center;
     justify-content: center;
+    width: 2.5rem;
   }
 
-  .quick-compare-block {
-    display: flex;
-    width: 100%;
-    align-items: center; /* center children so avatar doesn't stretch the row */
-  }
-  .quick-compare-block > character-select {
+  .kink-toolbar-compare > :deep(.character-select-component) {
     flex: 1 1 auto;
     min-width: 0;
   }
-  .quick-compare-block > button {
+  .kink-toolbar-compare > :deep(.character-select-component) > .form-select {
+    height: 100%;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+  .kink-toolbar-compare > .btn {
     flex: 0 0 auto;
+    margin-left: 0 !important;
+  }
+  .kink-toolbar-sort i {
+    font-size: 1.25em;
+  }
+
+  @container (min-width: 700px) {
+    .kink-toolbar {
+      /*
+         Sorry I couldnt get this shit working with bootstrap columns in a way I liked
+           Have fun
+      */
+      grid-template-columns: minmax(0, 20rem) minmax(0, 14rem) auto;
+      grid-template-areas: 'compare search expand';
+      justify-content: space-between;
+    }
   }
 </style>

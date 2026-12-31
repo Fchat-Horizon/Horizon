@@ -207,10 +207,6 @@
     @include comparison-active;
     background-color: $quick-compare-no-bg;
   }
-
-  &.highlighted {
-    font-weight: bolder;
-  }
 }
 
 #character-page-sidebar {
