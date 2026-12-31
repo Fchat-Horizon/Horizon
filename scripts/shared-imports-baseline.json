@@ -1,14 +1,8 @@
 {
-  "bbcode/Editor.vue": ["global:process.platform"],
   "chat/Chat.vue": ["module:electron-log"],
-  "chat/ChatView.vue": ["global:process.platform", "module:console"],
+  "chat/ChatView.vue": ["module:console"],
   "chat/Logs.vue": ["module:adm-zip"],
-  "chat/SettingsView.vue": [
-    "global:__dirname",
-    "global:process.platform",
-    "module:fs",
-    "module:path"
-  ],
+  "chat/SettingsView.vue": ["global:__dirname", "module:fs", "module:path"],
   "chat/WebSocket.ts": ["module:electron-log"],
   "chat/ads/ad-coordinator-guest.ts": [
     "module:electron",
@@ -26,8 +20,6 @@
   "chat/preview/ImagePreview.vue": ["tag:webview", "type:Electron"],
   "chat/preview/assets/browser.pre.js": ["module:electron"],
   "chat/preview/image-dom-mutator.ts": ["module:url"],
-  "chat/tips.ts": ["global:process.platform"],
-  "components/Modal.vue": ["global:process.platform"],
   "fchat/connection.ts": ["module:electron-log"],
   "helpers/dialog.ts": ["module:@electron/remote"],
   "learn/cache-manager.ts": [
