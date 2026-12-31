@@ -69,6 +69,7 @@
             ><span class="fas fa-search"></span
           ></span>
           <input
+            ref="searchInput"
             class="form-control"
             v-model="search"
             :placeholder="l('filter')"
@@ -192,6 +193,7 @@
       const characterToCompare = ref(Utils.settings.defaultCharacter);
       const highlightGroup = ref<number | undefined>(undefined);
       const search = ref('');
+      const searchInput = ref<HTMLInputElement | null>(null);
       const sortByViewerPriorities = ref(false);
       const loading = ref(false);
       const comparing = ref(false);
@@ -522,6 +524,7 @@
         characterToCompare,
         highlightGroup,
         search,
+        searchInput,
         sortByViewerPriorities,
         loading,
         comparing,
