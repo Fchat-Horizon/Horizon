@@ -1,0 +1,176 @@
+import _ from 'lodash';
+import log from '@horizon/core/log';
+import throat from 'throat';
+import { NoteChecker } from './note-checker';
+import {
+  HttpRequest,
+  HttpResponse,
+  HttpService,
+  HttpSession
+} from '../platform';
+
+const SITE_URL = 'https://www.f-list.net';
+
+export interface SiteSessionInterface {
+  start(): Promise<void>;
+  stop(): Promise<void>;
+}
+
+export interface SiteSessionInterfaceCollection extends Record<
+  string,
+  SiteSessionInterface
+> {
+  notes: NoteChecker;
+}
+
+export class SiteSession {
+  private readonly sessionThroat = throat(1);
+
+  readonly interfaces: SiteSessionInterfaceCollection = {
+    notes: new NoteChecker(this)
+  };
+
+  private state: 'active' | 'inactive' = 'inactive';
+  private account = '';
+  private password = '';
+
+  private http: HttpSession;
+
+  private csrf = '';
+
+  constructor(private readonly httpService: HttpService) {
+    this.http = httpService.createSession();
+  }
+
+  setCredentials(account: string, password: string): void {
+    this.account = account;
+    this.password = password;
+  }
+
+  async start(): Promise<void> {
+    try {
+      await this.stop();
+      await this.init();
+      await this.login();
+
+      this.state = 'active';
+
+      await Promise.all(_.map(this.interfaces, i => i.start()));
+    } catch (err) {
+      this.state = 'inactive';
+      log.error('sitesession.start.error', err);
+    }
+  }
+
+  async stop(): Promise<void> {
+    try {
+      await Promise.all(_.map(this.interfaces, i => i.stop()));
+    } catch (err) {
+      log.error('sitesession.stop.error', err);
+    }
+
+    this.csrf = '';
+    this.state = 'inactive';
+  }
+
+  private async init(): Promise<void> {
+    log.debug('sitesession.init');
+
+    this.http = this.httpService.createSession();
+    this.csrf = '';
+
+    const res = await this.get('/');
+
+    if (res.status !== 200) {
+      throw new Error(`SiteSession.init: Invalid status code: ${res.status}`);
+    }
+
+    const input = res.body.match(/<input.*?csrf_token.*?>/);
+
+    if (!input || input.length < 1) {
+      throw new Error('SiteSession.init: Missing csrf token');
+    }
+
+    const csrf = input[0].match(/value="([a-zA-Z0-9]+)"/);
+
+    if (!csrf || csrf.length < 2) {
+      throw new Error('SiteSession.init: Missing csrf token value');
+    }
+
+    this.csrf = csrf[1];
+  }
+
+  private async login(): Promise<void> {
+    log.debug('sitesession.login');
+
+    if (this.password === '' || this.account === '') {
+      throw new Error('User credentials not set');
+    }
+
+    const res = await this.post(
+      '/action/script_login.php',
+      {
+        username: this.account,
+        password: this.password,
+        csrf_token: this.csrf
+      },
+      false,
+      { followRedirects: false }
+    );
+
+    if (res.status !== 302) {
+      throw new Error(`SiteSession.login: Invalid status code: ${res.status}`);
+    }
+
+    log.debug('sitesession.login.success');
+  }
+
+  private async ensureLogin(): Promise<void> {
+    if (this.state !== 'active') {
+      throw new Error('Site session not active');
+    }
+  }
+
+  private async send(
+    request: HttpRequest,
+    mustBeLoggedIn: boolean
+  ): Promise<HttpResponse> {
+    return this.sessionThroat(async () => {
+      if (mustBeLoggedIn) {
+        await this.ensureLogin();
+      }
+
+      return this.http.request(request);
+    });
+  }
+
+  async get(
+    path: string,
+    mustBeLoggedIn: boolean = false
+  ): Promise<HttpResponse> {
+    return this.send(
+      { method: 'GET', url: `${SITE_URL}${path}` },
+      mustBeLoggedIn
+    );
+  }
+
+  async post(
+    path: string,
+    form: Record<string, string>,
+    mustBeLoggedIn: boolean = false,
+    options: Pick<HttpRequest, 'followRedirects'> = {}
+  ): Promise<HttpResponse> {
+    return this.send(
+      { method: 'POST', url: `${SITE_URL}${path}`, form, ...options },
+      mustBeLoggedIn
+    );
+  }
+
+  async onConnectionClosed(): Promise<void> {
+    await this.stop();
+  }
+
+  async onConnectionEstablished(): Promise<void> {
+    await this.start();
+  }
+}

@@ -31,6 +31,8 @@ jobs:
 
       - run: pnpm typecheck
 
+      - run: pnpm typecheck:vue
+
   shared-imports:
     name: Shared module imports
     runs-on: ubuntu-latest
