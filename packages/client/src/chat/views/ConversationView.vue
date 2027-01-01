@@ -434,16 +434,13 @@
           <li
             class="nav-item"
             v-if="
-              isChannel(conversation) &&
-              (conversation as Conversation.ChannelConversation).channel
-                .mode === 'both'
+              isChannel(conversation) && conversation.channel.mode === 'both'
             "
           >
             <a
               href="#"
               :class="{
-                active: !(conversation as Conversation.ChannelConversation)
-                  .isSendingAds
+                active: !conversation.isSendingAds
               }"
               class="nav-link"
               @click.prevent="setSendingAds(false)"
@@ -454,8 +451,7 @@
             <a
               href="#"
               :class="{
-                active: (conversation as Conversation.ChannelConversation)
-                  .isSendingAds
+                active: conversation.isSendingAds
               }"
               class="nav-link"
               @click.prevent="setSendingAds(true)"
