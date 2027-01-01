@@ -16,10 +16,9 @@ import l from '@horizon/client/lib/localize';
 
 /**
  * @constant
- * The maximum number of tabs that can be opened in the application. In production, this is set to 3, while in development it is set to 5.
- * This does not change tha amount of connections to the live server, it's used so that we can connect more sessions to the test server during development.
+ * The maximum number of tabs that can be opened in the application. Matches F-List's connection limit.
  */
-const maxTabCount = process.env.NODE_ENV === 'production' ? 3 : 5;
+const maxTabCount = 5;
 
 /**
  * Hint to the renderer process about which importer to trigger on startup.
